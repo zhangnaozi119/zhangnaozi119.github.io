@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>硬件开发 · 张脑子</title>
+<meta name="description" content="硬件开发模块：M5Stack StopWatch 改造的无线空中鼠标 M5 Air Mouse。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23FFD400'/><text x='50' y='70' font-size='48' text-anchor='middle' fill='%230A1230' font-family='sans-serif' font-weight='bold'>HW</text></svg>">
+<link rel="stylesheet" href="../_assets/site.css">
+<script>
+window.PAGE_DICT = {
+  zh:{
+    page_title:'硬件开发 · 张脑子',
+    hw_eyebrow:'Hardware', hw_h:'焊过的东西', hw_p:'从一块 M5Stack 手表开始，做一个真正能用的无线空中鼠标。固件开源，平台io 构建。',
+    p_t:'M5 Air Mouse', p_s:'M5Stack StopWatch Dev Kit · ESP32-S3 · v0.2.4',
+    p_d:'把圆形 AMOLED 手表变成双模无线指针设备：陀螺仪模式像挥动鼠标，加速度计模式像摇杆。两种模式下屏幕都能当拇指触控板用。长按 A+B 切换模式，无需驱动、无需接收器，作为标准蓝牙鼠标配对。',
+    f_title:'核心特性',
+    f1:'双模指向：陀螺仪角速度 / 加速度计倾斜，两种手感',
+    f2:'世界坐标系投影：用重力把陀螺向量投到世界轴，任何握姿下方向都对',
+    f3:'八向轴校准：4 次旋转 × 2 次镜像，运行时长按 B 切换',
+    f4:'拇指触控板：上下滑动带惯性滚动、左右滑动横向滚动、轻点左键、快滑前进后退',
+    f5:'五键鼠标 + 语音输入：长按 A 发送 Ctrl+Win 唤起输入法',
+    f6:'轴锁：一个手势只驱动一个轴，斜划不抖',
+    f7:'屏幕诊断：配对状态、报告计数、三秒陀螺峰值，不用串口也能调',
+    hw_title:'硬件规格',
+    h1:'开发板',h1v:'M5Stack StopWatch Dev Kit（SKU C152）',
+    h2:'SoC',h2v:'ESP32-S3R8，16 MB Flash，8 MB PSRAM',
+    h3:'屏幕',h3v:'1.75 英寸圆形 AMOLED，466×466（CO5300）',
+    h4:'触控',h4v:'CST820B 电容触控',
+    h5:'IMU',h5v:'BMI270 六轴',
+    h6:'按键 / 音频',h6v:'A、B + 电源键；ES8311 编解码与扬声器',
+    h7:'其他',h7v:'振动马达；USB-Serial/JTAG（303A:1001）',
+    build_title:'构建与烧录',
+    build_p:'需要 PlatformIO。仓库里有完整的配置、changelog 与中英文 README。',
+    usage_title:'上手三步',
+    u1:'开机后静止约 1 秒，屏幕显示校准条，测量陀螺零偏。',
+    u2:'电脑上：蓝牙 → 添加设备 → M5 AirMouse。',
+    u3:'配对成功后屏幕显示「已连接」，长按 A+B 切换模式。',
+    repo:'查看开源仓库', repo_note:'MIT License · PlatformIO · ESP32-S3',
+    more_title:'还在做的', more_p:'硬件这条线继续围绕「把小设备做成好用工具」展开：输入设备、传感器交互、低功耗与无线协议。'
+  },
+  en:{
+    page_title:'Hardware · Zhang Naozi',
+    hw_eyebrow:'Hardware', hw_h:'Things I soldered', hw_p:'Starting with an M5Stack watch: a genuinely usable wireless air mouse. Open firmware, built with PlatformIO.',
+    p_t:'M5 Air Mouse', p_s:'M5Stack StopWatch Dev Kit · ESP32-S3 · v0.2.4',
+    p_d:'Turns a round AMOLED watch into a two-mode pointer. Air mode uses the gyroscope — stop moving, cursor stops. Level mode uses the accelerometer — tilt to move, level to stop. In both modes the screen doubles as a thumb touchpad. Hold A+B for 0.6 s to switch; no drivers, no dongle, just a standard BLE mouse.',
+    f_title:'Key features',
+    f1:'Two pointing modes driven by different sensors',
+    f2:'World-frame projection: the gyro vector is projected onto world axes using gravity, so direction stays correct in any grip',
+    f3:'Eight-way axis calibration (4 rotations × 2 mirrors), cycled at runtime with a long press of B',
+    f4:'Thumb touchpad: vertical scroll with inertia, horizontal scroll (AC Pan), tap for left click, fast swipe for back/forward',
+    f5:'Five-button mouse and voice input: hold A to send Ctrl+Win for IME activation',
+    f6:'Axis lock: one gesture drives one axis only, so diagonal swipes do not jitter',
+    f7:'On-screen diagnostics: pairing state, sent-report counter, rolling 3-second gyro peak — debug without a serial cable',
+    hw_title:'Hardware specs',
+    h1:'Board',h1v:'M5Stack StopWatch Dev Kit (SKU C152)',
+    h2:'SoC',h2v:'ESP32-S3R8, 16 MB flash, 8 MB PSRAM',
+    h3:'Display',h3v:'1.75-inch round AMOLED, 466×466 (CO5300)',
+    h4:'Touch',h4v:'CST820B capacitive',
+    h5:'IMU',h5v:'BMI270 6-axis',
+    h6:'Buttons / audio',h6v:'A, B + power; ES8311 codec and speaker',
+    h7:'Others',h7v:'Vibration motor; USB-Serial/JTAG (VID:PID 303A:1001)',
+    build_title:'Build & flash',
+    build_p:'Requires PlatformIO. The repository includes full configuration, changelog, and bilingual READMEs.',
+    usage_title:'Three steps to start',
+    u1:'Power on and hold still for about 1 second — the screen shows a calibration bar while measuring gyro bias.',
+    u2:'On your computer: Bluetooth → Add device → M5 AirMouse.',
+    u3:'Once paired, the screen shows connected; hold A+B to switch modes.',
+    repo:'View the open-source repo', repo_note:'MIT License · PlatformIO · ESP32-S3',
+    more_title:'What’s next', more_p:'The hardware line keeps circling one idea: turning small devices into genuinely useful tools — input, sensor interaction, low power, and wireless protocols.'
+  }
+};
+</script>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">脑</span><span>张脑子<small data-i18n="site_sub">ZHANGNAOZI · PERSONAL SITE</small></span></a>
+  <div class="nav-links">
+    <a href="../index.html" data-i18n="nav_home">首页</a><a href="../brain/index.html" data-i18n="nav_website">网站</a>
+    <a href="../books/index.html" data-i18n="nav_books">书库</a><a href="../software/index.html" data-i18n="nav_software">软件开发</a>
+    <a href="index.html" class="active" data-i18n="nav_hardware">硬件开发</a><a href="../business/index.html" data-i18n="nav_business">商业思路</a>
+  </div>
+  <div class="nav-tools"><button class="tool" data-theme-toggle>☾ 深色</button>
+    <button class="tool lang-toggle" data-lang-toggle aria-label="Switch to English"><span class="zh">EN</span><span class="en">中</span></button>
+    <button class="menu-btn" data-menu aria-label="menu">☰</button></div>
+</div></nav>
+
+<div class="page-head"><div class="wrap"><span class="eyebrow" data-i18n="hw_eyebrow">Hardware</span>
+  <h1 data-i18n="hw_h">焊过的东西</h1><p data-i18n="hw_p">从一块 M5Stack 手表开始，做一个真正能用的无线空中鼠标。</p></div></div>
+
+<section class="section"><div class="wrap">
+  <div class="project"><div class="top"><div class="ic" style="background:rgba(255,212,0,.3);color:#8a6d00">⌚</div>
+    <div><h3 data-i18n="p_t">M5 Air Mouse</h3><div class="sub" data-i18n="p_s">M5Stack StopWatch Dev Kit · ESP32-S3 · v0.2.4</div></div></div>
+    <div class="body"><p data-i18n="p_d">把圆形 AMOLED 手表变成双模无线指针设备。</p>
+      <div class="chips"><span class="chip">ESP32-S3</span><span class="chip">BLE HID</span><span class="chip">BMI270</span><span class="chip">AMOLED</span><span class="chip">PlatformIO</span><span class="chip">MIT</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="https://github.com/zhangnaozi119/m5stack-stopwatch-airmouse" target="_blank" rel="noopener" data-i18n="repo">查看开源仓库</a><span class="tag" data-i18n="repo_note">MIT License · PlatformIO · ESP32-S3</span></div>
+    </div></div>
+
+  <div class="g2" style="margin-top:26px">
+    <div class="card"><h3 style="margin-top:0" data-i18n="f_title">核心特性</h3>
+      <ul style="padding-left:18px;font-size:13.5px;color:var(--ink-2);line-height:2">
+        <li data-i18n="f1">双模指向</li><li data-i18n="f2">世界坐标系投影</li><li data-i18n="f3">八向轴校准</li>
+        <li data-i18n="f4">拇指触控板</li><li data-i18n="f5">五键鼠标 + 语音输入</li><li data-i18n="f6">轴锁</li><li data-i18n="f7">屏幕诊断</li>
+      </ul></div>
+    <div class="card"><h3 style="margin-top:0" data-i18n="hw_title">硬件规格</h3>
+      <table class="spec"><tbody>
+        <tr><td data-i18n="h1">开发板</td><td data-i18n="h1v">M5Stack StopWatch Dev Kit（SKU C152）</td></tr>
+        <tr><td data-i18n="h2">SoC</td><td data-i18n="h2v">ESP32-S3R8，16 MB Flash，8 MB PSRAM</td></tr>
+        <tr><td data-i18n="h3">屏幕</td><td data-i18n="h3v">1.75 英寸圆形 AMOLED，466×466</td></tr>
+        <tr><td data-i18n="h4">触控</td><td data-i18n="h4v">CST820B 电容触控</td></tr>
+        <tr><td data-i18n="h5">IMU</td><td data-i18n="h5v">BMI270 六轴</td></tr>
+        <tr><td data-i18n="h6">按键 / 音频</td><td data-i18n="h6v">A、B + 电源键；ES8311 编解码</td></tr>
+        <tr><td data-i18n="h7">其他</td><td data-i18n="h7v">振动马达；USB-Serial/JTAG</td></tr>
+      </tbody></table></div>
+  </div>
+
+  <div class="g2" style="margin-top:26px">
+    <div class="card"><h3 style="margin-top:0" data-i18n="build_title">构建与烧录</h3>
+      <p class="muted" style="font-size:13px" data-i18n="build_p">需要 PlatformIO。</p>
+      <pre style="background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:12px;overflow:auto;color:var(--ink-2)">git clone https://github.com/zhangnaozi119/m5stack-stopwatch-airmouse.git
+cd m5stack-stopwatch-airmouse
+pio run
+pio run -t upload</pre></div>
+    <div class="card"><h3 style="margin-top:0" data-i18n="usage_title">上手三步</h3>
+      <ol style="padding-left:20px;font-size:13.5px;color:var(--ink-2);line-height:1.9">
+        <li data-i18n="u1">开机后静止约 1 秒，测量陀螺零偏。</li>
+        <li data-i18n="u2">电脑上：蓝牙 → 添加设备 → M5 AirMouse。</li>
+        <li data-i18n="u3">配对成功后长按 A+B 切换模式。</li>
+      </ol></div>
+  </div>
+
+  <div class="idea" style="margin-top:34px"><h4 data-i18n="more_title">还在做的</h4><p data-i18n="more_p">把小设备做成好用工具。</p></div>
+</div></section>
+
+<footer><div class="wrap"><div class="foot-grid">
+  <div><h4>🔧 <span data-i18n="nav_hardware">硬件开发</span></h4><p style="opacity:.7;margin:0" data-i18n="footer_slogan">把想法做成东西，把日子过成作品。</p></div>
+  <div><h4 data-i18n="footer_modules">站点模块</h4><ul><li><a href="../brain/index.html" data-i18n="nav_website">网站</a></li><li><a href="../books/index.html" data-i18n="nav_books">书库</a></li><li><a href="../software/index.html" data-i18n="nav_software">软件开发</a></li><li><a href="index.html" data-i18n="nav_hardware">硬件开发</a></li><li><a href="../business/index.html" data-i18n="nav_business">商业思路</a></li></ul></div>
+  <div><h4 data-i18n="footer_elsewhere">Elsewhere</h4><ul><li><a href="https://github.com/zhangnaozi119">GitHub</a></li><li><a href="mailto:284530777@qq.com">Email</a></li></ul></div>
+</div><div class="foot-bottom"><span>© 2026 <span data-i18n="foot_made">坎总 · hy4flash 合著</span></span><span data-i18n="foot_rights">保留所有权利</span></div></div></footer>
+<script src="../_assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏长脑子 · 快快长脑子</title>
+<meta name="description" content="记忆翻牌、舒尔特方格、24 点速算、反应力测试——四个能直接玩的脑力小游戏。">
+<meta name="theme-color" content="#002FA7">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23002FA7'/><text x='50' y='70' font-size='58' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'>脑</text></svg>">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div style="background:#001B63;color:#fff;text-align:center;font-size:12px;letter-spacing:.06em;padding:7px 16px">
+  <a href="../index.html" style="color:#FFD400;font-weight:700">← 返回张脑子主站</a>
+  <span style="opacity:.55;margin-left:10px">长脑子快乐网站 · 原站点完整保留</span>
+</div>
+
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">脑</span>
+      <span class="logo-text">快快长脑子<small>KLEIN BLUE BRAIN</small></span>
+    </a>
+    <button class="nav-toggle" aria-label="菜单">☰</button>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="games.html">游戏长脑子</a>
+      <a href="learn.html">学习长脑子</a>
+      <a href="jokes.html">笑话长脑子</a>
+      <a href="play.html">长脑子好玩</a>
+    </div>
+  </div>
+</nav>
+
+<header class="phead">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">首页</a> / 游戏长脑子</div>
+    <h1>🎮 游戏长脑子</h1>
+    <p>十六个小游戏，分别练记忆力、注意力、计算力、反应力、逻辑推理、空间认知和策略。成绩只存在你自己的手机或电脑里。</p>
+  </div>
+</header>
+
+<div class="wrap" data-tabs>
+  <div class="tabs">
+    <button class="tab on" data-target="g-memo">🃏 记忆翻牌</button>
+    <button class="tab" data-target="g-schulte">🔢 舒尔特方格</button>
+    <button class="tab" data-target="g-24">➗ 24 点</button>
+    <button class="tab" data-target="g-react">⚡ 反应力测试</button>
+    <button class="tab" data-target="g-slide">🧩 滑块拼图</button>
+    <button class="tab" data-target="g-guess">🔢 猜数字</button>
+    <button class="tab" data-target="g-stroop">🎨 颜色反应</button>
+    <button class="tab" data-target="g-type">⌨️ 打字小将</button>
+    <button class="tab" data-target="g-sudoku">🔢 数独迷你</button>
+    <button class="tab" data-target="g-span">🧠 数字广度</button>
+    <button class="tab" data-target="g-seq">🎯 找规律</button>
+    <button class="tab" data-target="g-simon">🟥 颜色记忆</button>
+    <button class="tab" data-target="g-diff">🔍 找不同</button>
+    <button class="tab" data-target="g-ttt">❌ 圈叉棋</button>
+    <button class="tab" data-target="g-word">🔤 拼字游戏</button>
+    <button class="tab" data-target="g-maze">🌀 走迷宫</button>
+  </div>
+
+  <!-- 记忆翻牌 -->
+  <section class="panel on" id="g-memo">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>记忆翻牌</h3>
+        <span class="hint">把 8 对图案全部配对。练的是「工作记忆」。</span>
+        <span class="spacer"></span>
+        <span class="stat">步数 <b id="memoSteps">0</b></span>
+        <span class="stat">用时 <b id="memoTime">0</b>s</span>
+        <span class="stat">最好 <b id="memoBest">—</b></span>
+        <button class="btn sm" id="memoNew">重新开始</button>
+      </div>
+      <div class="memo-grid" id="memoGrid"></div>
+      <div class="feedback center" id="memoFb"></div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">翻牌时你要在脑子里临时「存」住刚看过的位置和图案，这块能力叫<b>工作记忆</b>，上课记老师说的步骤、心算多位数加法，用的都是它。步数越少说明存得越准。</p>
+    </div>
+  </section>
+
+  <!-- 舒尔特方格 -->
+  <section class="panel" id="g-schulte">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>舒尔特方格</h3>
+        <span class="hint">从 1 按顺序点到最后一个数字，越快越好。</span>
+        <span class="spacer"></span>
+        <span class="stat">下一个 <b id="scNext">1</b></span>
+        <span class="stat">用时 <b id="scTime">0.0</b>s</span>
+        <span class="stat">最好 <b id="scBest">—</b></span>
+        <select id="scSize" class="btn ghost sm" style="padding:8px 14px">
+          <option value="3">3 × 3 简单</option>
+          <option value="4" selected>4 × 4 普通</option>
+          <option value="5">5 × 5 困难</option>
+          <option value="6">6 × 6 地狱</option>
+        </select>
+        <button class="btn sm" id="scNew">重新开始</button>
+      </div>
+      <div class="schulte" id="scGrid"></div>
+      <div class="feedback center" id="scFb"></div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">这是飞行员和宇航员用来测<b>注意力广度</b>的经典训练。诀窍是眼睛盯住方格中心不动，用「余光」去找数字——练久了看书一眼能扫到的字会变多。</p>
+    </div>
+  </section>
+
+  <!-- 24点 -->
+  <section class="panel" id="g-24">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>24 点</h3>
+        <span class="hint">用四个数字各一次，加减乘除算出 24。</span>
+        <span class="spacer"></span>
+        <span class="stat">已解 <b id="p24Score">0</b></span>
+        <span class="stat">连对 <b id="p24Streak">0</b></span>
+        <button class="btn sm" id="p24New">换一组</button>
+      </div>
+      <div class="num-row" id="p24Nums"></div>
+      <div class="center">
+        <input class="answer-input" id="p24Input" placeholder="例如：(3+3)*(8-4)  然后回车" autocomplete="off">
+        <div class="row mt16">
+          <button class="btn sm" id="p24Check">检查答案</button>
+          <button class="btn ghost sm" id="p24Show">看看怎么算</button>
+        </div>
+        <div class="feedback" id="p24Fb"></div>
+      </div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">24 点逼你在脑子里同时试好几条路——这叫<b>心算 + 搜索能力</b>。小技巧：先想能不能凑出 <code>4×6</code>、<code>3×8</code>、<code>12×2</code>、<code>24+0</code>，命中率一下子就高了。</p>
+    </div>
+  </section>
+
+  <!-- 反应力 -->
+  <section class="panel" id="g-react">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>反应力测试</h3>
+        <span class="hint">变绿的瞬间点一下，测你的神经有多快。</span>
+        <span class="spacer"></span>
+        <span class="stat">本次 <b id="rtNow">—</b></span>
+        <span class="stat">最快 <b id="rtBest">—</b></span>
+        <span class="stat">平均 <b id="rtAvg">—</b></span>
+      </div>
+      <div class="react-pad" id="rtPad">点这里开始</div>
+      <div class="feedback center" id="rtFb"></div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">从眼睛看到绿色，到手指按下去，信号要跑完「视网膜 → 大脑 → 脊髓 → 手指」一整圈。人类平均约 <b>250 毫秒</b>，运动员能到 <b>180 毫秒</b>。低于 100ms 基本是抢跑，不算数。</p>
+    </div>
+  </section>
+
+  <!-- 滑块拼图 -->
+  <section class="panel" id="g-slide">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>滑块拼图</h3>
+        <span class="hint">把数字按 1 → 8 排好，空格归位。练空间逻辑。</span>
+        <span class="spacer"></span>
+        <span class="stat">步数 <b id="slSteps">0</b></span>
+        <span class="stat">用时 <b id="slTime">0</b>s</span>
+        <span class="stat">最好 <b id="slBest">—</b></span>
+        <button class="btn sm" id="slNew">重新开始</button>
+      </div>
+      <div class="slide-grid" id="slGrid"></div>
+      <div class="feedback center" id="slFb"></div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">这是经典「15 数码」问题的迷你版。每一步你都得在脑子里预演「挪这块会不会堵路」，这叫<b>计划与空间推理</b>，解几何题、拼乐高、走迷宫都靠它。</p>
+    </div>
+  </section>
+
+  <!-- 猜数字 -->
+  <section class="panel" id="g-guess">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>猜数字</h3>
+        <span class="hint">我心里想了 1–100 里的一个数，用二分法最快 7 次就能中。</span>
+        <span class="spacer"></span>
+        <span class="stat">次数 <b id="gsTries">0</b></span>
+        <span class="stat">范围 <b id="gsRange">1-100</b></span>
+        <span class="stat">最少 <b id="gsBest">—</b></span>
+        <button class="btn sm" id="gsNew">重新开始</button>
+      </div>
+      <div class="center">
+        <input class="answer-input" id="gsInput" type="number" placeholder="输入你猜的数，回车提交" autocomplete="off">
+        <div class="row mt16">
+          <button class="btn sm" id="gsGo">猜！</button>
+        </div>
+        <div class="feedback" id="gsFb"></div>
+      </div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">它偷偷在练<b>二分查找</b>——每次都猜中间值，把范围砍掉一半。计算机在海量数据里找东西也用这招，7 次就能从 100 个数里锁定 1 个。</p>
+    </div>
+  </section>
+
+  <!-- 颜色反应 -->
+  <section class="panel" id="g-stroop">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>颜色反应</h3>
+        <span class="hint">点下面和「字本身的颜色」一致的按钮，别被字义骗了！</span>
+        <span class="spacer"></span>
+        <span class="stat">第 <b id="stNo">1</b>/12 题</span>
+        <span class="stat">对 <b id="stRight">0</b></span>
+        <span class="stat">最好 <b id="stBest">—</b></span>
+        <span class="stat">用时 <b id="stTime">0.0</b>s</span>
+        <button class="btn sm" id="stNew">重新开始</button>
+      </div>
+      <div class="stroop-word" id="stWord">红</div>
+      <div class="stroop-btns" id="stBtns"></div>
+      <div class="feedback center" id="stFb"></div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">这叫<b>斯特鲁普效应</b>：大脑读字义比辨颜色快，所以「红」字用蓝字写出来时你会本能想点蓝。压制这个本能就是练<b>专注力与自控</b>——很多飞行员、空管都拿它做训练。</p>
+    </div>
+  </section>
+
+  <!-- 打字小将 -->
+  <section class="panel" id="g-type">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>打字小将</h3>
+        <span class="hint">照着下面的大字，准确地打出来再回车，越快越准越好。</span>
+        <span class="spacer"></span>
+        <span class="stat">第 <b id="tyNo">0</b>/10 词</span>
+        <span class="stat">用时 <b id="tyTime">0.0</b>s</span>
+        <span class="stat">最快 <b id="tyBest">—</b> WPM</span>
+        <button class="btn sm" id="tyNew">重新开始</button>
+      </div>
+      <div class="type-target" id="tyTarget">点「重新开始」开始</div>
+      <div class="center">
+        <input class="answer-input" id="tyInput" placeholder="在这里打字，回车提交" autocomplete="off">
+        <div class="feedback" id="tyFb"></div>
+      </div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">打字把「看到的字 → 手指动作」连成一条自动化的神经通路。练熟后写作文、查资料手速都更快，是把想法「搬」出大脑的基本功。</p>
+    </div>
+  </section>
+
+  <!-- 数独迷你 -->
+  <section class="panel" id="g-sudoku">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>数独迷你</h3>
+        <span class="hint">4×4 数独：每行、每列、每个田字格都要有 1–4。</span>
+        <span class="spacer"></span>
+        <span class="stat">用时 <b id="suTime">0</b>s</span>
+        <span class="stat">最好 <b id="suBest">—</b></span>
+        <button class="btn sm" id="suNew">换一题</button>
+      </div>
+      <div class="center">
+        <div class="sudoku" id="suGrid"></div>
+        <div class="num-pad mt16" id="suPad"></div>
+        <div class="feedback center" id="suFb"></div>
+      </div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">数独逼你同时盯住「行、列、田字格」三种约束，是经典的<b>逻辑推理与工作记忆训练</b>。先找唯一能填的位置，比乱猜快得多。</p>
+    </div>
+  </section>
+
+  <!-- 数字广度 -->
+  <section class="panel" id="g-span">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>数字广度</h3>
+        <span class="hint">记住闪现的一串数字，按顺序复述。越长越厉害。</span>
+        <span class="spacer"></span>
+        <span class="stat">当前长度 <b id="spLen">3</b></span>
+        <span class="stat">最高 <b id="spBest">—</b></span>
+        <button class="btn sm" id="spNew">开始</button>
+      </div>
+      <div class="center">
+        <div class="span-display" id="spShow">点「开始」</div>
+        <div id="spInputWrap" style="display:none">
+          <input class="answer-input" id="spInput" placeholder="按顺序输入，如 3 8 1" autocomplete="off">
+          <button class="btn sm mt16" id="spSubmit">提交</button>
+        </div>
+        <div class="feedback center" id="spFb"></div>
+      </div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">这叫<b>数字广度测试</b>，心理学家用它衡量工作记忆容量。普通人短时能记 7 个左右，专业棋手、翻译能更长——它是可以练出来的。</p>
+    </div>
+  </section>
+
+  <!-- 找规律 -->
+  <section class="panel" id="g-seq">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>找规律</h3>
+        <span class="hint">看前几个数，猜下一个数是什么。</span>
+        <span class="spacer"></span>
+        <span class="stat">答对 <b id="sqRight">0</b></span>
+        <span class="stat">连对 <b id="sqStreak">0</b></span>
+        <button class="btn sm" id="sqNew">换一题</button>
+      </div>
+      <div class="center">
+        <div class="seq-row" id="sqRow"></div>
+        <div class="row mt16" id="sqOpts"></div>
+        <div class="feedback center" id="sqFb"></div>
+      </div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">找规律是<b>归纳推理</b>——从有限的例子里猜出隐藏规则。数学公式、编程算法、科学发现，第一步都是「找规律」。</p>
+    </div>
+  </section>
+
+  <!-- 颜色记忆 -->
+  <section class="panel" id="g-simon">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>颜色记忆</h3>
+        <span class="hint">看好亮起的顺序，照着点出来。每过一关多一个。</span>
+        <span class="spacer"></span>
+        <span class="stat">长度 <b id="smLen">0</b></span>
+        <span class="stat">最高 <b id="smBest">—</b></span>
+        <button class="btn sm" id="smNew">开始</button>
+      </div>
+      <div class="center">
+        <div class="simon" id="smBoard">
+          <button class="simon-pad" data-c="0" style="background:#FF5A5F"></button>
+          <button class="simon-pad" data-c="1" style="background:#FFD400"></button>
+          <button class="simon-pad" data-c="2" style="background:#002FA7"></button>
+          <button class="simon-pad" data-c="3" style="background:#17C3A2"></button>
+        </div>
+        <div class="feedback center" id="smFb">点「开始」</div>
+      </div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">这是经典的<b>序列记忆</b>训练。把颜色顺序存进大脑再原样「播放」出来，是工作记忆的硬核锻炼，音乐家、演员天天都在用。</p>
+    </div>
+  </section>
+
+  <!-- 找不同 -->
+  <section class="panel" id="g-diff">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>找不同</h3>
+        <span class="hint">右边那幅图里藏了一个不一样的小格子，点出来！</span>
+        <span class="spacer"></span>
+        <span class="stat">找到 <b id="dfFound">0</b></span>
+        <span class="stat">最好 <b id="dfBest">—</b></span>
+        <button class="btn sm" id="dfNew">换一张</button>
+      </div>
+      <div class="center">
+        <div class="diff-wrap">
+          <div class="diff-grid" id="dfLeft"></div>
+          <div class="diff-grid" id="dfRight"></div>
+        </div>
+        <div class="feedback center" id="dfFb">点右边那幅里不对劲的格子</div>
+      </div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">找不同逼你<b>快速比对细节</b>，是视觉注意力与观察力的直接训练。侦察兵、质检员、读图找错题，靠的都是这双眼睛。</p>
+    </div>
+  </section>
+
+  <!-- 圈叉棋 -->
+  <section class="panel" id="g-ttt">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>圈叉棋</h3>
+        <span class="hint">你执 ✕，电脑执 ○。连成一条线就赢。</span>
+        <span class="spacer"></span>
+        <span class="stat">胜 <b id="ttWin">0</b></span>
+        <span class="stat">负 <b id="ttLose">0</b></span>
+        <button class="btn sm" id="ttNew">重新开始</button>
+      </div>
+      <div class="center">
+        <div class="ttt" id="ttBoard"></div>
+        <div class="feedback center" id="ttFb">你先走 ✕</div>
+      </div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">圈叉棋是<b>博弈与策略</b>的入门。要赢，得站在对手角度想「他下一步会怎么堵我」——这叫二阶思维，下棋、谈判、做计划都用得上。</p>
+    </div>
+  </section>
+
+  <!-- 拼字游戏 -->
+  <section class="panel" id="g-word">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>拼字游戏</h3>
+        <span class="hint">字母被打乱了，把它拼回正确的英文单词。</span>
+        <span class="spacer"></span>
+        <span class="stat">答对 <b id="wdRight">0</b></span>
+        <span class="stat">连对 <b id="wdStreak">0</b></span>
+        <button class="btn sm" id="wdNew">换一个</button>
+      </div>
+      <div class="center">
+        <div class="scramble" id="wdScramble"></div>
+        <input class="answer-input" id="wdInput" placeholder="拼出正确单词，回车提交" autocomplete="off">
+        <div class="feedback center" id="wdFb"></div>
+      </div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">拼字要把字母在脑子里重新排列组合，练的是<b>字母知觉与拼写记忆</b>，对记英语单词特别有帮助——很多英语好的孩子都爱玩这个。</p>
+    </div>
+  </section>
+
+  <!-- 走迷宫 -->
+  <section class="panel" id="g-maze">
+    <div class="game-box">
+      <div class="game-top">
+        <h3>走迷宫</h3>
+        <span class="hint">用方向键或点相邻格子，从 🚩 走到 🏁。</span>
+        <span class="spacer"></span>
+        <span class="stat">步数 <b id="mzSteps">0</b></span>
+        <span class="stat">最好 <b id="mzBest">—</b></span>
+        <button class="btn sm" id="mzNew">换一张</button>
+      </div>
+      <div class="center">
+        <div class="maze" id="mzBoard"></div>
+        <div class="feedback center" id="mzFb">走到右下角的 🏁</div>
+      </div>
+    </div>
+    <div class="card mt16">
+      <h3>🧠 这在练什么</h3>
+      <p style="margin:0">走迷宫要边走边在心里画「地图」，是<b>空间认知与规划</b>训练，也练抗挫折——走错路很正常，退回来再试就是了。</p>
+    </div>
+  </section>
+</div>
+
+<div style="height:40px"></div>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="flex:1 1 240px">
+        <h4>🧠 快快长脑子</h4>
+        <p style="color:rgba(255,255,255,.66);font-size:14px;margin:0">给 12 岁小朋友的克莱因蓝脑力乐园。</p>
+      </div>
+      <div>
+        <h4>长脑子模块</h4>
+        <ul>
+          <li><a href="games.html">游戏长脑子</a></li>
+          <li><a href="learn.html">学习长脑子</a></li>
+          <li><a href="jokes.html">笑话长脑子</a></li>
+          <li><a href="play.html">长脑子好玩</a></li>
+    </ul>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 快快长脑子</span><span>脑子越用越大 🧠</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/games.js"></script>
+</body>
+</html>

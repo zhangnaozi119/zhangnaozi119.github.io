@@ -1,89 +1,164 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>书库 · 坎总 · hy4flash 合著</title>
-<meta name="description" content="坎总的个人书库——心理学是一种生活方式，坎总与 hy4flash 合著。">
+<title>书库 · 张脑子</title>
+<meta name="description" content="Kindle 风格的私人书库——《心理学是一种生活方式》，坎总与 hy4flash 合著。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%238B2635'/><text x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='serif' font-weight='bold'>书</text></svg>">
-<style>
-:root{--ink:#1d232b;--sub:#5b6673;--line:#dfe3e8;--red:#8B2635;--blue:#2E5A88;--paper:#fbfaf8;--gold:#a8843c}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;line-height:1.8}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:auto;padding:0 22px}
-.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}
-.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-.brand{font-weight:700;letter-spacing:.05em;font-size:16px}
-.brand b{color:var(--red)}
-.back{font-size:13px;color:var(--sub);border:1px solid var(--line);padding:6px 12px;border-radius:6px}
-.back:hover{border-color:var(--blue);color:var(--blue)}
-.hero{padding:64px 0 42px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fff,var(--paper))}
-.eyebrow{display:inline-block;font-size:12px;letter-spacing:.22em;color:var(--red);border:1px solid var(--red);padding:4px 12px;border-radius:3px;margin-bottom:18px}
-h1{font-size:40px;margin:0 0 12px;letter-spacing:.04em}
-.hero p{color:var(--sub);max-width:640px;margin:0 auto;font-size:15px}
-.meta{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:24px;font-size:13px;color:var(--sub)}
-.meta b{color:var(--ink);font-size:18px;display:block;font-weight:600}
-.shelf{padding:46px 0 70px}
-.year{display:flex;align-items:center;gap:14px;margin-bottom:26px}
-.year span{font-size:13px;letter-spacing:.2em;color:var(--sub)}
-.year i{flex:1;height:1px;background:var(--line)}
-.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:26px}
-.book{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px;display:flex;gap:22px;transition:.25s;box-shadow:0 2px 12px rgba(20,30,40,.03)}
-.book:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(20,30,40,.10);border-color:#c8ced6}
-.spine{flex:0 0 88px;height:126px;border-radius:3px 7px 7px 3px;background:linear-gradient(135deg,#8B2635,#5f1a25);color:#fff;padding:14px 9px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 5px 0 9px rgba(0,0,0,.18),3px 4px 10px rgba(0,0,0,.16)}
-.spine .st{font-size:14px;line-height:1.35;font-weight:600;letter-spacing:.04em}
-.spine .sb{font-size:9px;opacity:.75;letter-spacing:.08em;border-top:1px solid rgba(255,255,255,.35);padding-top:6px}
-.info{min-width:0;flex:1}
-.info h2{font-size:19px;margin:2px 0 8px;line-height:1.4}
-.authors{font-size:12px;color:var(--red);margin-bottom:10px}
-.desc{font-size:12.5px;color:var(--sub);line-height:1.7;margin:0 0 12px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.tag{font-size:11px;color:var(--blue);border:1px solid #cdd9e6;background:#f3f7fb;padding:2px 8px;border-radius:20px}
-.read{display:inline-block;font-size:12.5px;color:#fff;background:var(--blue);padding:7px 15px;border-radius:5px}
-.read:hover{background:#1f4064}
-footer{border-top:1px solid var(--line);background:#fff;color:var(--sub);font-size:12.5px;text-align:center;padding:26px 20px;line-height:2}
-@media(max-width:600px){h1{font-size:30px}.hero{padding:42px 0 30px}.book{flex-direction:column}.spine{width:88px;height:104px}}
-</style>
+<link rel="stylesheet" href="../_assets/site.css">
+<script>
+window.PAGE_DICT = {
+  zh:{
+    page_title:'书库 · 张脑子',
+    lib_eyebrow:'私人书库', lib_h:'我的书架', lib_p:'像 Kindle 一样：封面、书架、翻开来读。所有书都能在浏览器里直接读完。',
+    lib_count:'1 本已上架', lib_sort:'最近添加',
+    b1_title:'心理学是一种生活方式', b1_author:'坎总 · hy4flash 合著', b1_meta:'28 章 · 31 张图表 · 10.5 万字',
+    b1_desc:'心理学不是一门学问，而是一套可以过出来的生活方式。从与自己相处、与他人相处，到与痛苦相处、在中国语境里重新理解自己。',
+    b1_cover:'心理学<br>是一种<br>生活方式',
+    read:'开始阅读 →', details:'书籍详情',
+    note_title:'阅读提示', note:'本书为单文件 HTML，31 张图表全部内嵌，可离线保存。正文包含可折叠目录、阅读进度条与章节内导航；手机与电脑都能读。',
+    aa:'Aa 阅读外观', aa_white:'白', aa_sepia:'羊皮纸', aa_dark:'夜',
+    detail_about:'关于这本书', detail_structure:'结构', detail_toc:'目录速览',
+    d1:'序章 + 六编 28 章 + 30 天心理生活实验 + 四个附录。',
+    d2:'贯穿主线：看见 → 读懂 → 选择 → 行动。',
+    d3:'三位贯穿人物：阿岚、老周、小满，从第一编走到第六编。',
+    d4:'第四编集中呈现应激、创伤、哀伤、不确定性恐惧与危机现场心理急救。',
+    d5:'第五编回到中国语境：关系中的自我、传统智慧、面子与人情、本土化研究路径。'
+  },
+  en:{
+    page_title:'Library · Zhang Naozi',
+    lib_eyebrow:'Private library', lib_h:'My bookshelf', lib_p:'Just like a Kindle: covers, a shelf, and a book to open. Everything reads in the browser.',
+    lib_count:'1 title', lib_sort:'Recently added',
+    b1_title:'Psychology Is a Way of Life', b1_author:'By Kan & hy4flash', b1_meta:'28 chapters · 31 figures · 105k characters',
+    b1_desc:'Psychology is not a subject to study but a way to live. From being with yourself and others, to living with pain, and rereading yourself in a Chinese context.',
+    b1_cover:'Psychology<br>is a Way<br>of Life',
+    read:'Start reading →', details:'Book details',
+    note_title:'Reading notes', note:'This is a single HTML file with all 31 figures embedded — save it for offline reading. It includes a collapsible table of contents, a progress bar, and in-chapter navigation.',
+    aa:'Aa appearance', aa_white:'White', aa_sepia:'Sepia', aa_dark:'Night',
+    detail_about:'About this book', detail_structure:'Structure', detail_toc:'At a glance',
+    d1:'Prologue + six parts, 28 chapters + a 30-day experiment + four appendices.',
+    d2:'Through-line: See → Understand → Choose → Act.',
+    d3:'Three recurring characters — Arlan, Lao Zhou, and Xiaoman — walk from part one to part six.',
+    d4:'Part four focuses on stress, trauma, grief, intolerance of uncertainty, and psychological first aid.',
+    d5:'Part five returns to the Chinese context: the relational self, traditional wisdom, face and renqing, and localized research.'
+  }
+};
+</script>
 </head>
 <body>
-<div class="topbar"><div class="wrap">
-  <div class="brand">📚 <b>书库</b> · 坎总的书架</div>
-  <a class="back" href="../index.html">← 返回快快长脑子</a>
+
+<nav class="nav"><div class="wrap nav-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">脑</span><span>张脑子<small data-i18n="site_sub">ZHANGNAOZI · PERSONAL SITE</small></span></a>
+  <div class="nav-links">
+    <a href="../index.html" data-i18n="nav_home">首页</a>
+    <a href="../brain/index.html" data-i18n="nav_website">网站</a>
+    <a href="index.html" class="active" data-i18n="nav_books">书库</a>
+    <a href="../software/index.html" data-i18n="nav_software">软件开发</a>
+    <a href="../hardware/index.html" data-i18n="nav_hardware">硬件开发</a>
+    <a href="../business/index.html" data-i18n="nav_business">商业思路</a>
+  </div>
+  <div class="nav-tools">
+    <button class="tool" data-theme-toggle>☾ 深色</button>
+    <button class="tool lang-toggle" data-lang-toggle aria-label="Switch to English"><span class="zh">EN</span><span class="en">中</span></button>
+    <button class="menu-btn" data-menu aria-label="menu">☰</button>
+  </div>
+</div></nav>
+
+<div class="page-head"><div class="wrap">
+  <span class="eyebrow" data-i18n="lib_eyebrow">私人书库</span>
+  <h1 data-i18n="lib_h">我的书架</h1>
+  <p data-i18n="lib_p">像 Kindle 一样：封面、书架、翻开来读。所有书都能在浏览器里直接读完。</p>
 </div></div>
 
-<header class="hero"><div class="wrap">
-  <span class="eyebrow">BOOK LIBRARY</span>
-  <h1>把日子读成心理学</h1>
-  <p>这里存放坎总与 hy4flash 合著的书。每一本都可以直接在浏览器里读完，图片与结构全部内嵌，无需下载。</p>
-  <div class="meta">
-    <div><b>1</b>本已上架</div>
-    <div><b>28</b>章正文</div>
-    <div><b>31</b>张图表</div>
-    <div><b>10.5</b>万字</div>
-  </div>
-</div></header>
-
-<main class="shelf wrap">
-  <div class="year"><span>2026</span><i></i><span>已上架</span></div>
-  <div class="books">
-    <a class="book" href="psychology-is-a-way-of-life/index.html">
-      <div class="spine"><div class="st">心理学<br>是一种<br>生活方式</div><div class="sb">坎总 · hy4flash</div></div>
-      <div class="info">
-        <h2>心理学是一种生活方式</h2>
-        <div class="authors">坎总 · hy4flash 合著</div>
-        <p class="desc">心理学不是一门学问，而是一套可以过出来的生活方式。全书以「看见 → 读懂 → 选择 → 行动」为主线，从与自己相处、与他人相处，一直写到与痛苦相处、在中国语境里重新理解自己。</p>
-        <div class="tags"><span class="tag">心理学</span><span class="tag">生活方式</span><span class="tag">创伤与哀伤</span><span class="tag">本土文化</span></div>
-        <span class="read">开始阅读 →</span>
+<section class="section library"><div class="wrap">
+  <div class="lib-bar">
+    <div><h2 data-i18n="lib_count">1 本已上架</h2><span class="muted" style="font-size:12px" data-i18n="lib_sort">最近添加</span></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span class="aa-pill">🅰️ <span data-i18n="aa">Aa 阅读外观</span>
+        <button class="tool" id="aa-white" style="padding:2px 7px;font-size:11px" data-i18n="aa_white">白</button>
+        <button class="tool" id="aa-sepia" style="padding:2px 7px;font-size:11px" data-i18n="aa_sepia">羊皮纸</button>
+        <button class="tool" id="aa-dark" style="padding:2px 7px;font-size:11px" data-i18n="aa_dark">夜</button>
+      </span>
+      <div class="view-switch">
+        <button id="view-grid" class="on" data-i18n="view_grid">网格</button>
+        <button id="view-list" data-i18n="view_list">列表</button>
       </div>
+    </div>
+  </div>
+
+  <div class="shelf-line"></div>
+  <div id="book-grid" class="book-grid">
+    <a class="book-card" href="psychology-is-a-way-of-life/index.html">
+      <div class="cover"><div class="ct" data-i18n-html="b1_cover">心理学<br>是一种<br>生活方式</div><div class="cb" data-i18n="b1_author">坎总 · hy4flash 合著</div></div>
+      <h3 data-i18n="b1_title">心理学是一种生活方式</h3>
+      <div class="by" data-i18n="b1_author">坎总 · hy4flash 合著</div>
+      <div class="meta-line" data-i18n="b1_meta">28 章 · 31 张图表 · 10.5 万字</div>
     </a>
   </div>
-</main>
 
-<footer>
-  <div>坎总 · hy4flash 合著 ｜ 心理学是一种生活方式</div>
-  <div><a href="../index.html">快快长脑子</a> · 书库</div>
-</footer>
+  <div id="book-list" class="book-list" style="display:none">
+    <a class="book-row" href="psychology-is-a-way-of-life/index.html">
+      <div class="mini-cover"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b1_title">心理学是一种生活方式</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b1_author">坎总 · hy4flash 合著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b1_meta">28 章 · 31 张图表 · 10.5 万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+  </div>
+
+  <div class="reader-note"><span style="font-size:18px">🅰️</span><div><b data-i18n="note_title">阅读提示：</b> <span data-i18n="note">本书为单文件 HTML，31 张图表全部内嵌，可离线保存。正文包含可折叠目录、阅读进度条与章节内导航；手机与电脑都能读。</span></div></div>
+</div></section>
+
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b1_title">心理学是一种生活方式</h2><p data-i18n="b1_desc">心理学不是一门学问，而是一套可以过出来的生活方式。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="d1">序章 + 六编 28 章 + 30 天心理生活实验 + 四个附录。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d2">贯穿主线：看见 → 读懂 → 选择 → 行动。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d3">三位贯穿人物：阿岚、老周、小满，从第一编走到第六编。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d4">第四编集中呈现应激、创伤、哀伤、不确定性恐惧与危机现场心理急救。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d5">第五编回到中国语境：关系中的自我、传统智慧、面子与人情、本土化研究路径。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="psychology-is-a-way-of-life/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>📚 <span data-i18n="nav_books">书库</span></h4><p style="opacity:.7;margin:0" data-i18n="footer_slogan">把想法做成东西，把日子过成作品。</p></div>
+    <div><h4 data-i18n="footer_modules">站点模块</h4><ul>
+      <li><a href="../brain/index.html" data-i18n="nav_website">网站</a></li><li><a href="index.html" data-i18n="nav_books">书库</a></li>
+      <li><a href="../software/index.html" data-i18n="nav_software">软件开发</a></li><li><a href="../hardware/index.html" data-i18n="nav_hardware">硬件开发</a></li>
+      <li><a href="../business/index.html" data-i18n="nav_business">商业思路</a></li></ul></div>
+    <div><h4 data-i18n="footer_elsewhere">Elsewhere</h4><ul><li><a href="https://github.com/zhangnaozi119">GitHub</a></li><li><a href="mailto:284530777@qq.com">Email</a></li></ul></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 <span data-i18n="foot_made">坎总 · hy4flash 合著</span></span><span data-i18n="foot_rights">保留所有权利</span></div>
+</div></footer>
+
+<script src="../_assets/site.js"></script>
+<script>
+function ready(fn){ document.readyState==='loading' ? document.addEventListener('DOMContentLoaded',fn) : fn(); }
+ready(function(){
+  var grid=document.getElementById('book-grid'), list=document.getElementById('book-list');
+  var gb=document.getElementById('view-grid'), lb=document.getElementById('view-list');
+  function setView(v){
+    grid.style.display = v==='grid'?'grid':'none';
+    list.style.display = v==='list'?'flex':'none';
+    gb.classList.toggle('on', v==='grid'); lb.classList.toggle('on', v==='list');
+  }
+  gb.onclick=function(){setView('grid')}; lb.onclick=function(){setView('list')};
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+    function upd(d){ var v=d[el.getAttribute('data-i18n-html')]; if(v!==undefined) el.innerHTML=v; }
+    upd(window.ZN.dict(window.ZN.lang()));
+    document.addEventListener('langchange',function(e){upd(e.detail.dict)});
+  });
+  function theme(t){ document.documentElement.setAttribute('data-theme',t); localStorage.setItem('zn-theme',t); }
+  document.getElementById('aa-white').onclick=function(){theme('light')};
+  document.getElementById('aa-sepia').onclick=function(){theme('light');document.documentElement.style.setProperty('--bg','#F4ECD8')};
+  document.getElementById('aa-dark').onclick=function(){theme('dark');document.documentElement.style.removeProperty('--bg')};
+});
+</script>
 </body>
 </html>

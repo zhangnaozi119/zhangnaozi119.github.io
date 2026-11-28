@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>软件开发 · 张脑子</title>
+<meta name="description" content="软件开发模块：心理服务平台、智能体运维、自动化内容与英语听力工具。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23002FA7'/><text x='50' y='70' font-size='50' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'>&lt;/&gt;</text></svg>">
+<link rel="stylesheet" href="../_assets/site.css">
+<script>
+window.PAGE_DICT = {
+  zh:{
+    page_title:'软件开发 · 张脑子',
+    sw_eyebrow:'Software', sw_h:'写能跑起来的东西', sw_p:'不做 PPT 里的架构图。每个项目都在真实环境里跑着——有人用、有数据、有坑、有迭代。',
+    p1_t:'应急心理服务中心 · 心理援助平台', p1_s:'FastAPI · SQLite · 原生 JS · Vite · Node',
+    p1_d:'面向消防与应急救援的评估与心理支持系统。核心问卷含 8 项人口学与 9 个量表（GAD-7、PHQ-9、急性应激、睡眠、侵入、应对、韧性、社会支持）。UI 采用中科院心理所式学术风格：白底、细边框、衬线字体、卡片折叠。',
+    p2_t:'OpenClaw 多智能体运维', p2_s:'6 节点 · MiniMax M2 · 网关 18789 / 23789',
+    p2_d:'六节点「龙虾」集群的日常运维：模型接入、节点编排、任务分发与故障排查。跑着两个每日任务——02:00 校园笑话、03:03 六年级英语听力，含邮件投递与去重。',
+    p3_t:'英语听力自动生产管线', p3_s:'Python · edge-tts · 邮件 · HTML',
+    p3_d:'每天自动生成 6 年级听力材料：近三日新闻选题、A2–B1 词汇、主播播报 + 父女讨论格式，输出 MP3 与双语 HTML，按固定收件人清单投递。',
+    p4_t:'儿童语文阅读理解产品', p4_s:'Web · 6 年级 · CloudStudio 部署',
+    p4_d:'面向小学生的阅读理解答题产品：题型分层、即时反馈、错题回看。设计目标是「像玩游戏一样练阅读」，而不是再加一套作业。',
+    p5_t:'本地 TTS 音频复刻管线', p5_s:'ximalaya-en-dub · F5-TTS · ffmpeg',
+    p5_d:'识别 → 翻译 → 配音 → 合并 → 邮件。用于《魔法少女狐伊丝》英语音频故事与《猫平安》英文复刻，追求语音语调的保真而非机械朗读。',
+    tech_title:'技术栈', tech_p:'偏实用主义：能把事情跑起来的优先，方便维护的优先。',
+    tech1:'Python / FastAPI / SQLite', tech2:'JavaScript / Vite / Node', tech3:'自动化 / 定时任务 / 邮件', tech4:'LLM / 多智能体 / TTS',
+    gh_projects:'在 GitHub 上看项目'
+  },
+  en:{
+    page_title:'Software · Zhang Naozi',
+    sw_eyebrow:'Software', sw_h:'Things that actually run', sw_p:'No architecture diagrams in slides. Every project here runs somewhere real — used, data-filled, buggy, and iterated.',
+    p1_t:'Emergency Psychology Service Platform', p1_s:'FastAPI · SQLite · Vanilla JS · Vite · Node',
+    p1_d:'Assessment and support for fire and rescue personnel. The core questionnaire has 8 demographic items and 9 scales (GAD-7, PHQ-9, acute stress, sleep, intrusion, coping, resilience, social support). Academic UI: white ground, hairline borders, serif type, collapsible cards.',
+    p2_t:'OpenClaw Multi-Agent Ops', p2_s:'6 nodes · MiniMax M2 · gateways 18789 / 23789',
+    p2_d:'Running a six-node “lobster” cluster: model access, node orchestration, task dispatch, and troubleshooting. Two daily jobs — campus jokes at 02:00 and grade-6 English listening at 03:03 — with email delivery and deduplication.',
+    p3_t:'English Listening Pipeline', p3_s:'Python · edge-tts · Email · HTML',
+    p3_d:'Daily grade-6 listening material: recent-news topics, A2–B1 vocabulary, host narration plus a father-daughter discussion format, MP3 and bilingual HTML output, delivered to a fixed recipient list.',
+    p4_t:'Reading Comprehension for Kids', p4_s:'Web · Grade 6 · CloudStudio',
+    p4_d:'A reading-comprehension product for elementary students: layered question types, instant feedback, reviewable mistakes. The goal is “practice reading like play,” not one more homework app.',
+    p5_t:'Local TTS Dubbing Pipeline', p5_s:'ximalaya-en-dub · F5-TTS · ffmpeg',
+    p5_d:'Recognize → translate → synthesize → merge → email. Used for the English audio adaptation of Fox Ease and Cat Ping’an, aiming for voice and tone fidelity rather than mechanical reading.',
+    tech_title:'Toolkit', tech_p:'Pragmatic first: what runs wins, and what stays maintainable wins.',
+    tech1:'Python / FastAPI / SQLite', tech2:'JavaScript / Vite / Node', tech3:'Automation / Cron / Email', tech4:'LLM / Multi-agent / TTS',
+    gh_projects:'See projects on GitHub'
+  }
+};
+</script>
+</head>
+<body>
+<nav class="nav"><div class="wrap nav-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">脑</span><span>张脑子<small data-i18n="site_sub">ZHANGNAOZI · PERSONAL SITE</small></span></a>
+  <div class="nav-links">
+    <a href="../index.html" data-i18n="nav_home">首页</a><a href="../brain/index.html" data-i18n="nav_website">网站</a>
+    <a href="../books/index.html" data-i18n="nav_books">书库</a><a href="index.html" class="active" data-i18n="nav_software">软件开发</a>
+    <a href="../hardware/index.html" data-i18n="nav_hardware">硬件开发</a><a href="../business/index.html" data-i18n="nav_business">商业思路</a>
+  </div>
+  <div class="nav-tools"><button class="tool" data-theme-toggle>☾ 深色</button>
+    <button class="tool lang-toggle" data-lang-toggle aria-label="Switch to English"><span class="zh">EN</span><span class="en">中</span></button>
+    <button class="menu-btn" data-menu aria-label="menu">☰</button></div>
+</div></nav>
+
+<div class="page-head"><div class="wrap"><span class="eyebrow" data-i18n="sw_eyebrow">Software</span>
+  <h1 data-i18n="sw_h">写能跑起来的东西</h1><p data-i18n="sw_p">不做 PPT 里的架构图。每个项目都在真实环境里跑着——有人用、有数据、有坑、有迭代。</p></div></div>
+
+<section class="section"><div class="wrap">
+  <div class="g2">
+    <div class="project"><div class="top"><div class="ic" style="background:var(--klein-pale);color:var(--klein)">🧭</div>
+      <div><h3 data-i18n="p1_t">应急心理服务中心 · 心理援助平台</h3><div class="sub" data-i18n="p1_s">FastAPI · SQLite · 原生 JS · Vite · Node</div></div></div>
+      <div class="body"><p data-i18n="p1_d">面向消防与应急救援的评估与心理支持系统。</p>
+        <div class="chips"><span class="chip">FastAPI</span><span class="chip">SQLite</span><span class="chip">GAD-7</span><span class="chip">PHQ-9</span><span class="chip">量表</span></div></div></div>
+
+    <div class="project"><div class="top"><div class="ic" style="background:rgba(139,92,246,.14);color:#7048d6">🦞</div>
+      <div><h3 data-i18n="p2_t">OpenClaw 多智能体运维</h3><div class="sub" data-i18n="p2_s">6 节点 · MiniMax M2 · 网关 18789 / 23789</div></div></div>
+      <div class="body"><p data-i18n="p2_d">六节点「龙虾」集群的日常运维。</p>
+        <div class="chips"><span class="chip">Agent</span><span class="chip">MiniMax</span><span class="chip">Cron</span><span class="chip">飞书通知</span></div></div></div>
+
+    <div class="project"><div class="top"><div class="ic" style="background:rgba(23,195,162,.16);color:#0f8a71">🎧</div>
+      <div><h3 data-i18n="p3_t">英语听力自动生产管线</h3><div class="sub" data-i18n="p3_s">Python · edge-tts · 邮件 · HTML</div></div></div>
+      <div class="body"><p data-i18n="p3_d">每天自动生成 6 年级听力材料。</p>
+        <div class="chips"><span class="chip">edge-tts</span><span class="chip">MP3</span><span class="chip">A2–B1</span><span class="chip">每日邮件</span></div></div></div>
+
+    <div class="project"><div class="top"><div class="ic" style="background:rgba(255,212,0,.28);color:#8a6d00">✏️</div>
+      <div><h3 data-i18n="p4_t">儿童语文阅读理解产品</h3><div class="sub" data-i18n="p4_s">Web · 6 年级 · CloudStudio 部署</div></div></div>
+      <div class="body"><p data-i18n="p4_d">面向小学生的阅读理解答题产品。</p>
+        <div class="chips"><span class="chip">Web</span><span class="chip">Grade 6</span><span class="chip">即时反馈</span></div></div></div>
+
+    <div class="project" style="grid-column:1/-1"><div class="top"><div class="ic" style="background:rgba(255,90,95,.12);color:#c94148">🗣️</div>
+      <div><h3 data-i18n="p5_t">本地 TTS 音频复刻管线</h3><div class="sub" data-i18n="p5_s">ximalaya-en-dub · F5-TTS · ffmpeg</div></div></div>
+      <div class="body"><p data-i18n="p5_d">识别 → 翻译 → 配音 → 合并 → 邮件。</p>
+        <div class="chips"><span class="chip">F5-TTS</span><span class="chip">ffmpeg</span><span class="chip">双语字幕</span><span class="chip">语音保真</span></div></div></div>
+  </div>
+
+  <div class="card" style="margin-top:32px"><h3 data-i18n="tech_title" style="margin-top:0">技术栈</h3>
+    <p class="muted" style="font-size:13px" data-i18n="tech_p">偏实用主义：能把事情跑起来的优先，方便维护的优先。</p>
+    <div class="chips" style="margin:16px 0 0"><span class="chip" data-i18n="tech1">Python / FastAPI / SQLite</span><span class="chip" data-i18n="tech2">JavaScript / Vite / Node</span><span class="chip" data-i18n="tech3">自动化 / 定时任务 / 邮件</span><span class="chip" data-i18n="tech4">LLM / 多智能体 / TTS</span></div>
+    <div style="margin-top:22px"><a class="btn btn-primary" href="https://github.com/zhangnaozi119" target="_blank" rel="noopener" data-i18n="gh_projects">在 GitHub 上看项目</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div class="foot-grid">
+  <div><h4>💻 <span data-i18n="nav_software">软件开发</span></h4><p style="opacity:.7;margin:0" data-i18n="footer_slogan">把想法做成东西，把日子过成作品。</p></div>
+  <div><h4 data-i18n="footer_modules">站点模块</h4><ul><li><a href="../brain/index.html" data-i18n="nav_website">网站</a></li><li><a href="../books/index.html" data-i18n="nav_books">书库</a></li><li><a href="index.html" data-i18n="nav_software">软件开发</a></li><li><a href="../hardware/index.html" data-i18n="nav_hardware">硬件开发</a></li><li><a href="../business/index.html" data-i18n="nav_business">商业思路</a></li></ul></div>
+  <div><h4 data-i18n="footer_elsewhere">Elsewhere</h4><ul><li><a href="https://github.com/zhangnaozi119">GitHub</a></li><li><a href="mailto:284530777@qq.com">Email</a></li></ul></div>
+</div><div class="foot-bottom"><span>© 2026 <span data-i18n="foot_made">坎总 · hy4flash 合著</span></span><span data-i18n="foot_rights">保留所有权利</span></div></div></footer>
+<script src="../_assets/site.js"></script>
+</body>
+</html>
