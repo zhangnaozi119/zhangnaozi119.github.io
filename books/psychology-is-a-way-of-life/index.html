@@ -190,6 +190,31 @@ body.drawer-open .drawer{transform:translateX(0);}
 .aa-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:12px;
   border-top:1px solid var(--line);padding-top:10px;}
 
+/* brightness dimmer + page-turn animation */
+.dimmer{position:fixed;top:var(--bar-h);bottom:var(--foot-h);left:0;right:0;
+  z-index:25;background:#000;opacity:0;pointer-events:none;transition:opacity .18s;}
+.flip{position:fixed;top:var(--bar-h);bottom:var(--foot-h);left:0;right:0;
+  z-index:35;display:none;pointer-events:none;overflow:hidden;perspective:1800px;}
+.flip.run{display:block;}
+.flip-sheet{position:absolute;top:0;bottom:0;width:50%;background:var(--paper);
+  opacity:.94;box-shadow:0 0 26px rgba(0,0,0,.18);will-change:transform;
+  backface-visibility:hidden;}
+.flip-sheet:before{content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.13),transparent 24%,transparent 76%,rgba(255,255,255,.30));
+  opacity:.6;}
+.flip.next .flip-sheet{right:0;left:auto;transform-origin:left center;border-left:1px solid var(--line);}
+.flip.prev .flip-sheet{left:0;right:auto;transform-origin:right center;border-right:1px solid var(--line);}
+.flip.prev .flip-sheet:before{transform:scaleX(-1);}
+.flip.next .flip-sheet.go-next{animation:flipNext .52s ease-in-out forwards;}
+.flip.prev .flip-sheet.go-prev{animation:flipPrev .52s ease-in-out forwards;}
+@keyframes flipNext{
+  0%{transform:rotateY(0deg);} 45%{transform:rotateY(-88deg);} 100%{transform:rotateY(-178deg);}
+}
+@keyframes flipPrev{
+  0%{transform:rotateY(0deg);} 45%{transform:rotateY(88deg);} 100%{transform:rotateY(178deg);}
+}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer;height:20px;}
+
 /* selection toolbar */
 .sel-bar{position:fixed;z-index:80;display:none;gap:6px;padding:6px;
   background:var(--paper-2);border:1px solid var(--line);border-radius:7px;
@@ -213,7 +238,7 @@ body.drawer-open .drawer{transform:translateX(0);}
   .page{padding-left:22px;padding-right:22px;}
 }
 @media print{
-  .topbar,.footbar,.drawer,.drawer-mask,.aa-panel,.sel-bar,.toast{display:none!important;}
+  .topbar,.footbar,.drawer,.drawer-mask,.aa-panel,.sel-bar,.toast,.dimmer,.flip{display:none!important;}
   body{overflow:visible;}#reader{position:static;overflow:visible;}
   .page{max-width:none;padding:0;}
 }
@@ -600,6 +625,10 @@ body.drawer-open .drawer{transform:translateX(0);}
     <div class="segs"><button data-font="serif" class="on">宋体</button><button data-font="sans">黑体</button></div></div>
   <div class="aa-row"><div class="aa-label"><span>阅读模式</span></div>
     <div class="segs"><button id="mode-btn">翻页</button></div></div>
+  <div class="aa-row"><div class="aa-label"><span>亮度 <span id="bright-val">100%</span></span></div>
+    <input type="range" id="bright" min="20" max="100" step="1" value="100"></div>
+  <div class="aa-row"><div class="aa-label"><span>翻页动画</span></div>
+    <div class="segs"><button id="flip-btn" class="on">开启</button></div></div>
   <div class="aa-row"><div class="aa-label"><span>纸张</span></div>
     <div class="swatches">
       <button class="swatch on" data-theme="paper" title="纯白"></button>
@@ -607,9 +636,11 @@ body.drawer-open .drawer{transform:translateX(0);}
       <button class="swatch" data-theme="night" title="夜间"></button>
       <button class="swatch" data-theme="dark" title="深色"></button>
     </div></div>
-  <div class="aa-note">设置会自动保存。翻页模式下用 ← → 键翻页；选中文字可划线或写笔记。</div>
+  <div class="aa-note">设置会自动保存。亮度只作用于阅读区，不影响工具栏；翻页动画可用 ← → 键触发，选中文字可划线或写笔记。</div>
 </div>
 
+<div class="dimmer" id="dimmer"></div>
+<div class="flip" id="flip"><div class="flip-sheet" id="flip-sheet"></div></div>
 <div class="sel-bar" id="sel-bar">
   <button id="hl-btn">划线</button><button id="note-btn">写笔记</button>
 </div>
@@ -2373,7 +2404,8 @@ body.drawer-open .drawer{transform:translateX(0);}
 (function(){
   'use strict';
   var KEY = 'kindle-reader-v1';
-  var cfg = {theme:'paper', fs:19, lh:1.85, measure:680, sans:false, paged:false, mark:0};
+  var cfg = {theme:'paper', fs:19, lh:1.85, measure:680, sans:false, paged:false,
+             mark:0, bright:100, flip:true};
   try{ var saved = JSON.parse(localStorage.getItem(KEY)||'{}');
        for(var k in saved){ if(k in cfg) cfg[k]=saved[k]; } }catch(e){}
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(cfg)); }catch(e){} }
@@ -2402,6 +2434,13 @@ body.drawer-open .drawer{transform:translateX(0);}
     document.getElementById('fs-val').textContent=cfg.fs+'px';
     document.getElementById('lh-val').textContent=Number(cfg.lh).toFixed(2);
     document.getElementById('w-val').textContent=cfg.measure+'px';
+    // brightness: 100 = no dim, 20 = 55% dim (Kindle-like night reading)
+    var dim=document.getElementById('dimmer');
+    dim.style.opacity=(Math.max(0,(100-cfg.bright)/100)*0.72).toFixed(3);
+    document.getElementById('bright').value=cfg.bright;
+    document.getElementById('bright-val').textContent=cfg.bright+'%';
+    document.getElementById('flip-btn').classList.toggle('on',!!cfg.flip);
+    document.getElementById('flip-btn').textContent=cfg.flip?'开启':'关闭';
     save(); updateProgress();
   }
   function toast(msg){
@@ -2459,6 +2498,13 @@ body.drawer-open .drawer{transform:translateX(0);}
   document.getElementById('mode-btn').onclick=function(){
     cfg.paged=!cfg.paged;apply();
     toast(cfg.paged?'翻页模式：左右方向键翻页':'滚动模式');
+  };
+  document.getElementById('bright').addEventListener('input',function(){
+    cfg.bright=Number(this.value);apply();
+  });
+  document.getElementById('flip-btn').onclick=function(){
+    cfg.flip=!cfg.flip;apply();
+    toast(cfg.flip?'翻页动画已开启':'翻页动画已关闭');
   };
 
   /* ---------- progress + chapter nav ---------- */
@@ -2535,9 +2581,22 @@ body.drawer-open .drawer{transform:translateX(0);}
   prev.onclick=function(){gotoHead(-1);};
   next.onclick=function(){gotoHead(1);};
 
+  var flipEl=document.getElementById('flip'), flipSheet=document.getElementById('flip-sheet'),
+      flipBusy=false;
+  function scrollTurn(dir){
+    if(!cfg.paged){ reader.scrollBy({top:dir*(reader.clientHeight-40),behavior:'auto'}); }
+    else { reader.scrollBy({left:dir*(reader.clientWidth-40),behavior:'auto'}); }
+  }
   function turn(dir){
-    if(!cfg.paged){ reader.scrollBy({top:dir*(reader.clientHeight-40),behavior:'smooth'}); return; }
-    reader.scrollBy({left:dir*(reader.clientWidth-40),behavior:'smooth'});
+    if(flipBusy) return;
+    if(!cfg.flip){ scrollTurn(dir); return; }
+    flipBusy=true;
+    flipEl.className='flip run '+(dir>0?'next':'prev');
+    flipSheet.className='flip-sheet '+(dir>0?'go-next':'go-prev');
+    setTimeout(function(){ scrollTurn(dir); },210);
+    setTimeout(function(){
+      flipEl.className='flip'; flipSheet.className='flip-sheet'; flipBusy=false;
+    },560);
   }
   document.getElementById('turn-prev').onclick=function(){turn(-1);};
   document.getElementById('turn-next').onclick=function(){turn(1);};
