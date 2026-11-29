@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>书库 · 张脑子</title>
-<meta name="description" content="Kindle 风格的私人书库——《心理学是一种生活方式》《回到感觉》《情绪的进化》《一座城 一个故事》，坎总与 AI 合著，全部可在线读完。">
+<meta name="description" content="Kindle 风格的私人书库——《心理学是一种生活方式》（坎总 · hy4flash）与《回到感觉》（坎总 · DeepSeek）。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%238B2635'/><text x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='serif' font-weight='bold'>书</text></svg>">
 <link rel="stylesheet" href="../_assets/site.css">
 <style>
@@ -17,21 +17,15 @@ window.PAGE_DICT = {
   zh:{
     page_title:'书库 · 张脑子',
     lib_eyebrow:'私人书库', lib_h:'我的书架', lib_p:'像 Kindle 一样：封面、书架、翻开来读。所有书都能在浏览器里直接读完。',
-    lib_count:'4 本已上架', lib_sort:'最近添加',
+    lib_count:'2 本已上架', lib_sort:'最近添加',
     b1_title:'心理学是一种生活方式', b1_author:'坎总 · hy4flash 合著', b1_meta:'28 章 · 31 张图表 · 10.5 万字',
     b1_desc:'心理学不是一门学问，而是一套可以过出来的生活方式。从与自己相处、与他人相处，到与痛苦相处、在中国语境里重新理解自己。',
     b1_cover:'心理学<br>是一种<br>生活方式',
     b2_title:'回到感觉', b2_author:'坎总 · DeepSeek 合著', b2_meta:'序章 + 六部分 21 章 · 14 张图表 · 11.7 万字',
     b2_desc:'人的抽象能力在增长，心理困扰也在增长——这两件事是同一件事的两面。痛苦没有变多，是它换了一种表达形态。',
     b2_cover:'回到<br>感觉', b2_sub:'内耗与落地',
-    b3_title:'情绪的进化', b3_author:'坎总 著', b3_meta:'作者序 + 六部分 22 章 · 14 张图表 · 3.8 万字',
-    b3_desc:'一部从反射到自我意识的情绪演化史。从动物的情绪出发，追踪恐惧、愤怒、悲伤、快乐与社会情绪的来历，回答情绪有多少种、哪种先出现，以及它们如何相互转化与克制。',
-    b3_cover:'情绪的<br>进化', b3_sub:'从反射到自我意识',
-    b4_title:'一座城 一个故事', b4_author:'坎总 著', b4_meta:'序章 + 五卷 34 省区 + 34 补篇 · 12.3 万字',
-    b4_desc:'写给 8–15 岁少年的中国城市记忆书。把 333 座城市挂在一段段历史故事上，让“城—事—人”自动绑在一起。',
-    b4_cover:'一座城<br>一个故事', b4_sub:'写给少年的城市记忆书',
     read:'开始阅读 →', details:'书籍详情',
-    note_title:'阅读提示', note:'四本书都是单文件 HTML，图表全部内嵌，可离线保存。正文含目录、进度记录与章节跳转；手机与电脑都能读。',
+    note_title:'阅读提示', note:'两本书都是单文件 HTML，图表全部内嵌，可离线保存。正文包含可折叠目录、阅读进度条与章节内导航；手机与电脑都能读。',
     aa:'Aa 阅读外观', aa_white:'白', aa_sepia:'羊皮纸', aa_dark:'夜',
     detail_about:'关于这本书', detail_structure:'结构', detail_toc:'目录速览',
     d1:'序章 + 六编 28 章 + 30 天心理生活实验 + 四个附录。',
@@ -44,36 +38,20 @@ window.PAGE_DICT = {
     e3:'一个贯穿人物：周远。从会议室里汇报卡壳的三秒，走到行业惯例里的一句“坏消息要带方案”。',
     e4:'第二十章专设一节「什么证据会推翻这个模型」，写明五类可证伪条件。',
     e5:'第二十一章四个案例全部来自一线现场。没有一个是成功案例，只有“能过下去”的案例。',
-    e6:'附一节使用边界：不把感觉浪漫化、不把层级说成对立、不承诺疗效、不美化原始。',
-    f1:'作者序 + 六部分 22 章 + 前言 + 结语 + 主题索引 + 40 条参考文献。',
-    f2:'四组核心问题：情绪有多少种、哪种先出现、每种的进化路径、情绪之间如何转化与克制。',
-    f3:'新增第四章「动物的情绪」：四条证据链、从昆虫到灵长类的梯度、同源与拟人偏差。',
-    f4:'14 张图表：进化时间轴、神经层级、情绪轮、转化网络、系统发生与个体发生对照、进化错配模型。',
-    f5:'155 条主题索引，按拼音分组、默认折叠、点击直达章节。',
-    fn4_1:'序章 + 五卷 34 省区 + 34 篇补篇 + 附录 + 地名典故辞典，共 70 个章节。',
-    fn4_2:'每省五块结构：地理小卡片 → 故事主菜 → 城市清单 → 记忆口诀 → 考考你。',
-    fn4_3:'按中原、长江、南国、北疆、特别篇五卷展开，覆盖中国香港、中国澳门、中国台湾。',
-    fn4_4:'每个故事不超过 800 字，少年读者三分钟能读完；全部城市名逐一出现。',
-    fn4_5:'38 处章节互引已改为书内锚点跳转；完整目录与进度记录，可离线保存阅读。'
+    e6:'附一节使用边界：不把感觉浪漫化、不把层级说成对立、不承诺疗效、不美化原始。'
   },
   en:{
     page_title:'Library · Zhang Naozi',
     lib_eyebrow:'Private library', lib_h:'My bookshelf', lib_p:'Just like a Kindle: covers, a shelf, and a book to open. Everything reads in the browser.',
-    lib_count:'4 titles', lib_sort:'Recently added',
+    lib_count:'2 titles', lib_sort:'Recently added',
     b1_title:'Psychology Is a Way of Life', b1_author:'By Kan & hy4flash', b1_meta:'28 chapters · 31 figures · 105k characters',
     b1_desc:'Psychology is not a subject to study but a way to live. From being with yourself and others, to living with pain, and rereading yourself in a Chinese context.',
     b1_cover:'Psychology<br>is a Way<br>of Life',
     b2_title:'Back to Feeling', b2_author:'By Kan & DeepSeek', b2_meta:'Prologue + 6 parts, 21 chapters · 14 figures · 117k characters',
     b2_desc:'Abstraction grows, and so does psychological distress — two sides of the same coin. Pain did not increase; it changed the form in which it speaks.',
     b2_cover:'Back<br>to<br>Feeling', b2_sub:'Friction and Grounding',
-    b3_title:'The Evolution of Emotion', b3_author:'By Kan', b3_meta:'Preface + 6 parts, 22 chapters · 14 figures · 38k characters',
-    b3_desc:'A natural history of emotion from reflex to self-awareness. Starting with animal emotions, it traces fear, anger, grief, joy and social emotions — asking how many emotions exist, which came first, and how they transform and restrain one another.',
-    b3_cover:'The<br>Evolution<br>of Emotion', b3_sub:'From Reflex to Self-Awareness',
-    b4_title:'One City, One Story', b4_author:'By Kan', b4_meta:'Prologue + 5 parts, 34 regions · 123k characters',
-    b4_desc:'A book of Chinese city memories for readers aged 8–15. It hangs 333 cities on historical stories, so place, event and people bind together naturally.',
-    b4_cover:'One City<br>One Story', b4_sub:'City Memories for Young Readers',
     read:'Start reading →', details:'Book details',
-    note_title:'Reading notes', note:'All four books are single HTML files with every figure embedded — save them for offline reading. Each includes contents, reading-position tracking, and chapter navigation.',
+    note_title:'Reading notes', note:'Both books are single HTML files with every figure embedded — save them for offline reading. Each includes a collapsible table of contents, a progress bar, and in-chapter navigation.',
     aa:'Aa appearance', aa_white:'White', aa_sepia:'Sepia', aa_dark:'Night',
     detail_about:'About this book', detail_structure:'Structure', detail_toc:'At a glance',
     d1:'Prologue + six parts, 28 chapters + a 30-day experiment + four appendices.',
@@ -86,17 +64,7 @@ window.PAGE_DICT = {
     e3:'One recurring figure, Zhou Yuan: from a three-second freeze while reporting in a meeting to an industry habit of never bringing bad news without a plan.',
     e4:'Chapter 20 devotes a section to what evidence would overturn the model, listing five falsifiability conditions.',
     e5:'The four cases in chapter 21 all come from fieldwork. None is a success story, only stories of getting by.',
-    e6:'A closing note on limits: no romancing of feeling, no pitting cognition against it, no promise of cure, no idealizing of the primitive.',
-    f1:'Author’s preface + six parts, 22 chapters + foreword + epilogue + subject index + 40 references.',
-    f2:'Four core questions: how many emotions exist, which evolved first, how each evolved, and how emotions transform and restrain one another.',
-    f3:'New chapter 4, “Animal Emotions”: four evidence chains, a gradient from insects to primates, homology and anthropomorphic bias.',
-    f4:'14 figures: evolutionary timeline, neural hierarchy, emotion wheel, transformation network, phylogeny versus ontogeny, and evolutionary mismatch.',
-    f5:'A 155-entry subject index, grouped by pinyin, collapsed by default, with links to chapters.',
-    fn4_1:'Prologue + five parts, 34 regions and 34 supplements + appendix + place-name dictionary — 70 chapters.',
-    fn4_2:'Five blocks per region: geography card, main story, city list, mnemonic rhyme, and quiz.',
-    fn4_3:'Five parts from the Central Plains to the Yangtze, the south, the north, and special regions.',
-    fn4_4:'Each story is under 800 characters — a three-minute read; every city name appears at least once.',
-    fn4_5:'38 cross-references converted to in-book anchors; full contents and reading-position tracking, readable offline.'
+    e6:'A closing note on limits: no romancing of feeling, no pitting cognition against it, no promise of cure, no idealizing of the primitive.'
   }
 };
 </script>
@@ -128,7 +96,7 @@ window.PAGE_DICT = {
 
 <section class="section library"><div class="wrap">
   <div class="lib-bar">
-    <div><h2 data-i18n="lib_count">4 本已上架</h2><span class="muted" style="font-size:12px" data-i18n="lib_sort">最近添加</span></div>
+    <div><h2 data-i18n="lib_count">1 本已上架</h2><span class="muted" style="font-size:12px" data-i18n="lib_sort">最近添加</span></div>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <span class="aa-pill">🅰️ <span data-i18n="aa">Aa 阅读外观</span>
         <button class="tool" id="aa-white" style="padding:2px 7px;font-size:11px" data-i18n="aa_white">白</button>
@@ -156,18 +124,6 @@ window.PAGE_DICT = {
       <div class="by" data-i18n="b2_author">坎总 · DeepSeek 合著</div>
       <div class="meta-line" data-i18n="b2_meta">序章 + 六部分 21 章 · 14 张图表 · 11.7 万字</div>
     </a>
-    <a class="book-card" href="emotion-evolution/index.html">
-      <div class="cover"><div class="ct" data-i18n-html="b3_cover">情绪的<br>进化</div><div class="cb" data-i18n="b3_author">坎总 著</div></div>
-      <h3 data-i18n="b3_title">情绪的进化</h3>
-      <div class="by" data-i18n="b3_author">坎总 著</div>
-      <div class="meta-line" data-i18n="b3_meta">作者序 + 六部分 22 章 · 14 张图表 · 3.8 万字</div>
-    </a>
-    <a class="book-card" href="city-stories/index.html">
-      <div class="cover"><div class="ct" data-i18n-html="b4_cover">一座城<br>一个故事</div><div class="cb" data-i18n="b4_author">坎总 著</div></div>
-      <h3 data-i18n="b4_title">一座城 一个故事</h3>
-      <div class="by" data-i18n="b4_author">坎总 著</div>
-      <div class="meta-line" data-i18n="b4_meta">序章 + 五卷 34 省区 + 34 补篇 · 12.3 万字</div>
-    </a>
   </div>
 
   <div id="book-list" class="book-list" style="display:none">
@@ -186,24 +142,6 @@ window.PAGE_DICT = {
         <h3 data-i18n="b2_title">回到感觉</h3>
         <div class="muted" style="font-size:12px" data-i18n="b2_author">坎总 · DeepSeek 合著</div>
         <div class="muted" style="font-size:11.5px" data-i18n="b2_meta">序章 + 六部分 21 章 · 14 张图表 · 11.7 万字</div>
-      </div>
-      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
-    </a>
-    <a class="book-row" href="emotion-evolution/index.html">
-      <div class="mini-cover"></div>
-      <div style="flex:1;min-width:0">
-        <h3 data-i18n="b3_title">情绪的进化</h3>
-        <div class="muted" style="font-size:12px" data-i18n="b3_author">坎总 著</div>
-        <div class="muted" style="font-size:11.5px" data-i18n="b3_meta">作者序 + 六部分 22 章 · 14 张图表 · 3.8 万字</div>
-      </div>
-      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
-    </a>
-    <a class="book-row" href="city-stories/index.html">
-      <div class="mini-cover"></div>
-      <div style="flex:1;min-width:0">
-        <h3 data-i18n="b4_title">一座城 一个故事</h3>
-        <div class="muted" style="font-size:12px" data-i18n="b4_author">坎总 著</div>
-        <div class="muted" style="font-size:11.5px" data-i18n="b4_meta">序章 + 五卷 34 省区 + 34 补篇 · 12.3 万字</div>
       </div>
       <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
     </a>
@@ -236,32 +174,6 @@ window.PAGE_DICT = {
     <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e5">第二十一章四个案例全部来自一线现场。</p>
     <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e6">附一节使用边界。</p>
     <div style="margin-top:24px"><a class="btn btn-primary" href="huiganjue/index.html" data-i18n="read">开始阅读 →</a></div>
-  </div>
-</div></section>
-
-<section class="section"><div class="wrap narrow">
-  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b3_title">情绪的进化</h2><p data-i18n="b3_desc">一部从反射到自我意识的情绪演化史。</p></div>
-  <div class="card">
-    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
-    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="f1">作者序 + 六部分 22 章 + 前言 + 结语 + 主题索引 + 40 条参考文献。</p></div>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="f2">四组核心问题：有多少种、哪种先出现、每种的进化路径、情绪间如何转化与克制。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="f3">新增第四章「动物的情绪」：四条证据链、昆虫到灵长类的梯度、同源与拟人偏差。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="f4">14 张图表：进化时间轴、神经层级、情绪轮、转化网络、进化错配模型等。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="f5">155 条主题索引，按拼音分组、默认折叠、点击跳转章节。</p>
-    <div style="margin-top:24px"><a class="btn btn-primary" href="emotion-evolution/index.html" data-i18n="read">开始阅读 →</a></div>
-  </div>
-</div></section>
-
-<section class="section"><div class="wrap narrow">
-  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b4_title">一座城 一个故事</h2><p data-i18n="b4_desc">写给 8–15 岁少年的中国城市记忆书。把 333 座城市挂在一段段历史故事上，让“城—事—人”自动绑在一起。</p></div>
-  <div class="card">
-    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
-    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn4_1">序章 + 五卷 34 省区 + 34 篇补篇 + 附录 + 地名典故辞典，共 70 个章节。</p></div>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn4_2">每省五块结构：地理小卡片 → 故事主菜 → 城市清单 → 记忆口诀 → 考考你。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn4_3">按中原、长江、南国、北疆、特别篇五卷展开，覆盖中国香港、中国澳门、中国台湾。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn4_4">每个故事不超过 800 字，少年读者三分钟能读完；全部城市名逐一出现。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn4_5">38 处章节互引已改为书内锚点跳转；完整目录与进度记录，可离线保存阅读。</p>
-    <div style="margin-top:24px"><a class="btn btn-primary" href="city-stories/index.html" data-i18n="read">开始阅读 →</a></div>
   </div>
 </div></section>
 
@@ -303,13 +215,12 @@ ready(function(){
 <script>
 (function () {
   var TITLES = {
-    'city-stories': ['一座城 一个故事', 'One City, One Story'],
     'huiganjue': ['回到感觉', 'Back to Feeling'],
-    'psychology-is-a-way-of-life': ['心理学是一种生活方式', 'Psychology Is a Way of Life'],
-    'emotion-evolution': ['情绪的进化', 'The Evolution of Emotion']
+    'psychology-is-a-way-of-life': ['心理学是一种生活方式', 'Psychology Is a Way of Life']
   };
   function en() { try { return window.ZN && window.ZN.lang && window.ZN.lang() === 'en'; } catch (e) { return false; } }
   function getPos(slug) { try { return JSON.parse(localStorage.getItem('zn:pos:' + slug) || 'null'); } catch (e) { return null; } }
+  function noteCount(slug) { try { var a = JSON.parse(localStorage.getItem('zn:notes:' + slug) || '[]'); return a && a.length ? a.length : 0; } catch (e) { return 0; } }
   function ago(ts) {
     var m = Math.round((Date.now() - ts) / 60000);
     if (en()) return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago';
@@ -374,13 +285,25 @@ ready(function(){
       if (!slug) continue;
       var old = a.querySelector('.zn-prog');
       if (old && old.parentNode) old.parentNode.removeChild(old);
+      var oldNote = a.querySelector('.zn-notes');
+      if (oldNote && oldNote.parentNode) oldNote.parentNode.removeChild(oldNote);
+      var host = a.classList.contains('book-row') ? a.querySelector('div') : a;
+      var nn = noteCount(slug);
+      if (nn > 0 && host) {
+        var nb = document.createElement('div');
+        nb.className = 'zn-notes';
+        nb.style.cssText = 'margin-top:6px;font-size:11px;color:var(--ink-2,#8B7A6A);' +
+          'display:inline-block;padding:2px 8px;border:1px solid var(--line,rgba(139,38,53,.18));' +
+          'border-radius:10px;background:rgba(139,38,53,.05)';
+        nb.textContent = en() ? nn + ' notes' : nn + ' 条笔记';
+        host.appendChild(nb);
+      }
       var pos = getPos(slug);
       var btn = a.querySelector('.btn-primary');
       if (!pos || !(pos.p > 2)) {
         if (btn) btn.textContent = en() ? 'Start reading →' : '开始阅读 →';
         continue;
       }
-      var host = a.classList.contains('book-row') ? a.querySelector('div') : a;
       if (host) host.appendChild(track(pos.p, a.classList.contains('book-row')));
       if (btn) btn.textContent = en() ? 'Continue →' : '继续阅读 →';
       if (!latest || pos.t > latest.t) latest = { slug: slug, p: pos.p, t: pos.t };
