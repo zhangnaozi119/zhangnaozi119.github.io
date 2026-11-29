@@ -7,6 +7,11 @@
 <meta name="description" content="Kindle 风格的私人书库——《心理学是一种生活方式》（坎总 · hy4flash）与《回到感觉》（坎总 · DeepSeek）。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%238B2635'/><text x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='serif' font-weight='bold'>书</text></svg>">
 <link rel="stylesheet" href="../_assets/site.css">
+<style>
+  /* 书架书名在深色主题下对比不足，显式取正文墨色 */
+  .book-card h3, .book-row h3 { color: var(--ink); }
+  .book-card .zn-prog i { transition: width .3s ease; }
+</style>
 <script>
 window.PAGE_DICT = {
   zh:{
@@ -226,7 +231,7 @@ ready(function(){
     wrap.className = 'zn-prog';
     wrap.style.cssText = 'margin-top:' + (small ? '6px' : '9px');
     var t = document.createElement('div');
-    t.style.cssText = 'height:4px;border-radius:2px;overflow:hidden;background:rgba(139,38,53,.15)';
+    t.style.cssText = 'height:4px;border-radius:2px;overflow:hidden;background:rgba(128,128,128,.22)';
     var f = document.createElement('i');
     f.style.cssText = 'display:block;height:100%;width:' + p + '%;background:var(--accent,#8B2635)';
     t.appendChild(f);
