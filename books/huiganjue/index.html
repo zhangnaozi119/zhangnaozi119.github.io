@@ -2069,6 +2069,56 @@ figcaption p { text-align: center; text-indent: 0; }
   document.getElementById('ui-minus').onclick = function () {
     if (scale > 0.8) { scale -= 0.1; applyScale(); }
   };
+
+  // 阅读进度：写入 localStorage，供书库书架显示「继续阅读」
+  (function initProgress() {
+    var path = location.pathname;
+    var slug = path.indexOf('huiganjue') > -1 ? 'huiganjue'
+      : path.indexOf('psychology') > -1 ? 'psychology-is-a-way-of-life' : '';
+    if (!slug) return;
+    var KEY = 'zn:pos:' + slug;
+    function curPct() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      return max > 0 ? (h.scrollTop / max) * 100 : 0;
+    }
+    var timer = null;
+    function save() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ p: Math.round(curPct()), t: Date.now(), l: document.title || '' }));
+      } catch (e) {}
+    }
+    window.addEventListener('scroll', function () {
+      if (timer) return;
+      timer = setTimeout(function () { timer = null; save(); }, 700);
+    }, { passive: true });
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
+
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!saved || !(saved.p > 2 && saved.p < 98)) return;
+
+    var box = document.createElement('div');
+    box.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:26px;z-index:9999;' +
+      'background:#8B2635;color:#fff;padding:12px 16px;border-radius:10px;' +
+      'font:14px/1.4 system-ui,-apple-system,"Microsoft YaHei",sans-serif;' +
+      'box-shadow:0 10px 28px rgba(0,0,0,.22);display:flex;align-items:center;gap:12px;max-width:88vw';
+    box.innerHTML = '<span>上次读到 <b>' + saved.p + '%</b></span>' +
+      '<button style="background:#fff;color:#8B2635;border:0;border-radius:6px;padding:6px 12px;' +
+      'font-size:13px;font-weight:700;cursor:pointer">继续</button>' +
+      '<button style="background:transparent;border:0;color:#fff;opacity:.75;font-size:18px;' +
+      'line-height:1;cursor:pointer">×</button>';
+    document.body.appendChild(box);
+    var btns = box.querySelectorAll('button');
+    btns[0].onclick = function () {
+      var h = document.documentElement;
+      window.scrollTo({ top: (h.scrollHeight - h.clientHeight) * saved.p / 100, behavior: 'smooth' });
+      if (box.parentNode) box.parentNode.removeChild(box);
+    };
+    btns[1].onclick = function () { if (box.parentNode) box.parentNode.removeChild(box); };
+    setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 15000);
+  })();
 })();
 </script>
 

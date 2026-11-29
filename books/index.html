@@ -207,5 +207,99 @@ ready(function(){
   document.getElementById('aa-dark').onclick=function(){theme('dark');document.documentElement.style.removeProperty('--bg')};
 });
 </script>
+<script>
+(function () {
+  var TITLES = {
+    'huiganjue': ['回到感觉', 'Back to Feeling'],
+    'psychology-is-a-way-of-life': ['心理学是一种生活方式', 'Psychology Is a Way of Life']
+  };
+  function en() { try { return window.ZN && window.ZN.lang && window.ZN.lang() === 'en'; } catch (e) { return false; } }
+  function getPos(slug) { try { return JSON.parse(localStorage.getItem('zn:pos:' + slug) || 'null'); } catch (e) { return null; } }
+  function ago(ts) {
+    var m = Math.round((Date.now() - ts) / 60000);
+    if (en()) return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago';
+    return m < 1 ? '刚刚' : m < 60 ? m + ' 分钟前' : m < 1440 ? Math.round(m / 60) + ' 小时前' : Math.round(m / 1440) + ' 天前';
+  }
+  function slugOf(href) { for (var k in TITLES) { if (href.indexOf(k) > -1) return k; } return ''; }
+  function track(p, small) {
+    var wrap = document.createElement('div');
+    wrap.className = 'zn-prog';
+    wrap.style.cssText = 'margin-top:' + (small ? '6px' : '9px');
+    var t = document.createElement('div');
+    t.style.cssText = 'height:4px;border-radius:2px;overflow:hidden;background:rgba(139,38,53,.15)';
+    var f = document.createElement('i');
+    f.style.cssText = 'display:block;height:100%;width:' + p + '%;background:var(--accent,#8B2635)';
+    t.appendChild(f);
+    var lab = document.createElement('div');
+    lab.style.cssText = 'font-size:11px;line-height:1.7;color:var(--ink-2,#8B7A6A);margin-top:4px';
+    lab.textContent = en() ? p + '% read' : '读到 ' + p + '%';
+    wrap.appendChild(t);
+    wrap.appendChild(lab);
+    return wrap;
+  }
+  function paintStrip(latest) {
+    var old = document.getElementById('zn-continue');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (!latest) return;
+    var t = TITLES[latest.slug] || ['', ''];
+    var strip = document.createElement('div');
+    strip.id = 'zn-continue';
+    strip.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;' +
+      'border:1px solid var(--line,rgba(139,38,53,.18));border-radius:12px;padding:14px 18px;margin:0 0 18px;' +
+      'background:rgba(139,38,53,.05)';
+    var left = document.createElement('div');
+    var eye = document.createElement('div');
+    eye.style.cssText = 'font-size:11px;letter-spacing:.14em;color:var(--ink-2,#8B7A6A)';
+    eye.textContent = en() ? 'CONTINUE READING' : '继 续 阅 读';
+    var name = document.createElement('div');
+    name.style.cssText = 'font-size:15px;font-weight:700;margin-top:4px';
+    name.textContent = en() ? t[1] : t[0];
+    var meta = document.createElement('div');
+    meta.style.cssText = 'font-size:12px;color:var(--ink-2,#8B7A6A);margin-top:3px';
+    meta.textContent = (en() ? latest.p + '% · ' : '已读 ' + latest.p + '% · ') + ago(latest.t);
+    left.appendChild(eye);
+    left.appendChild(name);
+    left.appendChild(meta);
+    var go = document.createElement('a');
+    go.className = 'btn btn-primary';
+    go.href = latest.slug + '/index.html';
+    go.style.cssText = 'padding:9px 16px;font-size:12.5px;white-space:nowrap';
+    go.textContent = en() ? 'Pick up →' : '接着读 →';
+    strip.appendChild(left);
+    strip.appendChild(go);
+    var anchor = document.querySelector('.shelf-line') || document.getElementById('book-grid');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(strip, anchor);
+  }
+  function render() {
+    var latest = null;
+    var cards = document.querySelectorAll('a.book-card, a.book-row');
+    for (var i = 0; i < cards.length; i++) {
+      var a = cards[i];
+      var slug = slugOf(a.getAttribute('href') || '');
+      if (!slug) continue;
+      var old = a.querySelector('.zn-prog');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      var pos = getPos(slug);
+      var btn = a.querySelector('.btn-primary');
+      if (!pos || !(pos.p > 2)) {
+        if (btn) btn.textContent = en() ? 'Start reading →' : '开始阅读 →';
+        continue;
+      }
+      var host = a.classList.contains('book-row') ? a.querySelector('div') : a;
+      if (host) host.appendChild(track(pos.p, a.classList.contains('book-row')));
+      if (btn) btn.textContent = en() ? 'Continue →' : '继续阅读 →';
+      if (!latest || pos.t > latest.t) latest = { slug: slug, p: pos.p, t: pos.t };
+    }
+    paintStrip(latest);
+  }
+  function boot() {
+    render();
+    document.addEventListener('langchange', render);
+    window.addEventListener('storage', render);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
 </body>
 </html>
