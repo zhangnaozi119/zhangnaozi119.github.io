@@ -101,8 +101,8 @@ select,input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line
 
 <section class="wrap"><div class="card" style="margin-bottom:20px">
   <h2 data-i18n="s3">完整版 · 本地工作台</h2>
-  <p class="muted" style="font-size:13px" data-i18n="s3d">在线版实现核心排版（字体/字号/加粗/对齐/缩进/行距/页边距）。完整版额外支持 .doc→.docx 转换、文件夹监视模式、页眉页脚与自定义模板编辑，下载后双击启动器即可本地运行。</p>
-  <div style="margin-top:14px"><a class="btn" href="https://github.com/zhangnaozi119" target="_blank" rel="noopener" data-i18n="gh">在 GitHub 获取完整工具包 →</a></div>
+  <p class="muted" style="font-size:13px" data-i18n="s3d">在线版实现核心排版（字体/字号/加粗/对齐/缩进/行距/页边距）。完整版额外支持 .doc→.docx 转换、页码与目录域、文件夹监视模式与自定义模板编辑，下载解压后运行启动器即可（需本机已安装 Python）。</p>
+  <div style="margin-top:14px"><a class="btn btn-primary" href="word-typeset-toolkit.zip" download data-i18n="gh">下载完整工具包（.zip） ↓</a> <a class="btn" href="https://github.com/zhangnaozi119" target="_blank" rel="noopener" data-i18n="gh2">GitHub 项目主页</a></div>
   <div style="margin-top:12px" id="tplList"></div>
 </div></section>
 
@@ -128,8 +128,8 @@ window.CFG = {"default": "long_notice", "templates": [{"key": "long_notice", "na
 (function(){
   'use strict';
   var I18N={
-    zh:{eyebrow:'在线工具 · Word',h1:'Word 自动排版工作台',lead:'上传 Word 文档，选择模板，浏览器内直接完成排版并下载新版。8 套规范：公文、论文、报告、通知——无需安装、文件不上传服务器。',s1:'① 选择排版规范',l_tpl:'模板',l_scope:'处理范围',opt_cover:'保留封面与原样式',opt_num:'自动编号跟随正文',opt_report:'显示段落角色预览',s2:'② 上传并排版',drop1:'拖入 Word 文件或点击选择',drop2:'支持 .docx（.doc 需先另存为 .docx）',s3:'完整版 · 本地工作台',s3d:'在线版实现核心排版（字体/字号/加粗/对齐/缩进/行距/页边距）。完整版额外支持 .doc→.docx 转换、文件夹监视模式、页眉页脚与自定义模板编辑，下载后双击启动器即可本地运行。',gh:'在 GitHub 获取完整工具包 →',foot:'张脑子 · 软件开发模块 · 所有处理均在本机浏览器完成',ready:'就绪 · 等待文件',reading:'读取文档…',classifying:'识别段落角色…',styling:'写入样式…',packing:'打包文档…',done:'排版完成',fail:'排版失败',dl:'下载排版结果',roles:'段落角色分布',tplinfo:'依据',desc:'说明'},
-    en:{eyebrow:'Online tool · Word',h1:'Word Auto Typeset',lead:'Upload a Word document, pick a template, and typeset it right in your browser. Eight standards: official documents, theses, reports, notices — no install, no server upload.',s1:'① Pick a standard',l_tpl:'Template',l_scope:'Scope',opt_cover:'Keep cover and original styles',opt_num:'Auto numbering follows body',opt_report:'Show paragraph role preview',s2:'② Upload & typeset',drop1:'Drop a Word file or click to select',drop2:'Supports .docx (save .doc as .docx first)',s3:'Full version · Local workbench',s3d:'The online version covers core typesetting (font, size, bold, alignment, indent, line spacing, margins). The full version adds .doc→.docx conversion, folder-watch mode, headers/footers and editable templates — download and run the launcher.',gh:'Get the full toolkit on GitHub →',foot:'Zhang Naozi · Software · All processing stays in your browser',ready:'Ready · waiting for a file',reading:'Reading document…',classifying:'Classifying paragraphs…',styling:'Writing styles…',packing:'Packing document…',done:'Typeset complete',fail:'Typeset failed',dl:'Download result',roles:'Paragraph role distribution',tplinfo:'Based on',desc:'Description'}
+    zh:{eyebrow:'在线工具 · Word',h1:'Word 自动排版工作台',lead:'上传 Word 文档，选择模板，浏览器内直接完成排版并下载新版。8 套规范：公文、论文、报告、通知——无需安装、文件不上传服务器。',s1:'① 选择排版规范',l_tpl:'模板',l_scope:'处理范围',opt_cover:'保留封面与原样式',opt_num:'自动编号跟随正文',opt_report:'显示段落角色预览',s2:'② 上传并排版',drop1:'拖入 Word 文件或点击选择',drop2:'支持 .docx（.doc 需先另存为 .docx）',s3:'完整版 · 本地工作台',s3d:'在线版实现核心排版（字体/字号/加粗/对齐/缩进/行距/页边距）。完整版额外支持 .doc→.docx 转换、页码与目录域、文件夹监视模式与自定义模板编辑，下载解压后运行启动器即可（需本机已安装 Python）。',gh:'下载完整工具包（.zip） ↓',gh2:'GitHub 项目主页',foot:'张脑子 · 软件开发模块 · 所有处理均在本机浏览器完成',ready:'就绪 · 等待文件',reading:'读取文档…',classifying:'识别段落角色…',styling:'写入样式…',packing:'打包文档…',done:'排版完成',fail:'排版失败',dl:'下载排版结果',roles:'段落角色分布',tplinfo:'依据',desc:'说明'},
+    en:{eyebrow:'Online tool · Word',h1:'Word Auto Typeset',lead:'Upload a Word document, pick a template, and typeset it right in your browser. Eight standards: official documents, theses, reports, notices — no install, no server upload.',s1:'① Pick a standard',l_tpl:'Template',l_scope:'Scope',opt_cover:'Keep cover and original styles',opt_num:'Auto numbering follows body',opt_report:'Show paragraph role preview',s2:'② Upload & typeset',drop1:'Drop a Word file or click to select',drop2:'Supports .docx (save .doc as .docx first)',s3:'Full version · Local workbench',s3d:'The online version covers core typesetting (font, size, bold, alignment, indent, line spacing, margins). The full version adds .doc→.docx conversion, page numbers and TOC fields, folder-watch mode and editable templates — download, unzip and run the launcher (Python required).',gh:'Download full toolkit (.zip) ↓',gh2:'GitHub repo',foot:'Zhang Naozi · Software · All processing stays in your browser',ready:'Ready · waiting for a file',reading:'Reading document…',classifying:'Classifying paragraphs…',styling:'Writing styles…',packing:'Packing document…',done:'Typeset complete',fail:'Typeset failed',dl:'Download result',roles:'Paragraph role distribution',tplinfo:'Based on',desc:'Description'}
   };
   function lang(){ try{return document.documentElement.getAttribute('lang')==='en'?'en':'zh';}catch(e){return 'zh';} }
   function tr(k){ return I18N[lang()][k]||I18N.zh[k]||k; }
@@ -279,32 +279,78 @@ window.CFG = {"default": "long_notice", "templates": [{"key": "long_notice", "na
     return p;
   }
 
+  var ROLE_FALLBACK={
+    toc3:['toc2','toc1','toc','body'], toc2:['toc1','toc','body'],
+    toc1:['toc','body'], toc:['body'], toc_title:['h1','body'],
+    h4:['h3','h2','h1','body'], h3:['h2','h1','body'],
+    h2:['h1','body'], h1:['body'], caption_fig:['caption','body'],
+    caption:['body'], abstract:['body'], affiliation:['body'], author:['body'], ref:['body']
+  };
+  function fallbackRole(role,roles){
+    if(roles[role]) return role;
+    var alts=ROLE_FALLBACK[role]||[];
+    for(var i=0;i<alts.length;i++) if(roles[alts[i]]) return alts[i];
+    return roles.body?'body':Object.keys(roles)[0];
+  }
+  function isTocEntry(s,rules){
+    if(hasRegex(rules,'toc_regex',s)) return true;
+    return /[.·…]{3,}\s*\d+\s*$/.test(s);
+  }
+  function tocLevel(s,rules){
+    if(hasRegex(rules,'toc3_regex',s)) return 'toc3';
+    if(hasRegex(rules,'toc2_regex',s)) return 'toc2';
+    if(hasRegex(rules,'toc1_regex',s)) return 'toc1';
+    return 'toc';
+  }
+  function isH1(s,rules){ return hasRegex(rules,'h1_regex',s) && !isTocEntry(s,rules); }
+
   function typesetXml(xml,tpl,opts){
     var roles=tpl.roles||{}, rules=tpl.rules||{};
     var paragraphs=xml.split(/(?=<w:p(?:\s|>))/);
     var firstNonempty=true, firstCentered=true, inFront=!!rules.front_matter_until_h1;
     var seenH1=false, counts={}, plan=[];
-    var skipBefore=!!rules.skip_before_first_heading;
-    var skipMode=skipBefore||inFront;
+    // 原版行为：若全文找不到章节标题，则不做前置跳过，全文照常排版
+    var hasH1=false;
+    paragraphs.forEach(function(p){
+      if(!/^<w:p(?:\s|>)/.test(p)) return;
+      var t=paraText(p).trim();
+      if(t && isH1(t,rules)) hasH1=true;
+    });
+    var skipMode=(!!rules.skip_before_first_heading||inFront) && hasH1;
+    var leadingNo=0, slRe=rules.skip_leading_regex, slLimit=rules.skip_leading_limit||10;
+    var tocMode=false, refMode=false;
+    var tocTitleRe=rules.toc_title_regex, refTitleRe=rules.ref_title_regex;
     var out=paragraphs.map(function(p){
       if(!/^<w:p(?:\s|>)/.test(p)) return p;
       var text=paraText(p), align=paraAlign(p), trimmed=text.trim();
       if(!trimmed) return p;
-      // 封面/前置原样保留：直到首个 h1 之前
-      if(skipMode && !seenH1){
-        if(hasRegex(rules,'h1_regex',trimmed)) seenH1=true;
-        else if(hasRegex(rules,'toc_title_regex',trimmed)){} // 目录标题也保持
-        else return p;
+      leadingNo++;
+      // 版头/红头区原样保留
+      if(slRe && leadingNo<=slLimit && reTest(slRe,trimmed)) return p;
+      var heading=isH1(trimmed,rules);
+      if(skipMode && !seenH1 && !heading){
+        if(!(tocTitleRe && reTest(tocTitleRe,trimmed))) return p;
       }
-      var role=classify(trimmed,align,firstNonempty,rules,firstCentered,inFront);
-      if(!role) return p;
-      // 若角色样式不存在，回退 body
-      var cfg=roles[role]||roles.body;
+      var role;
+      if(tocTitleRe && reTest(tocTitleRe,trimmed)){
+        tocMode=true; refMode=false; role='toc_title';
+      }else if(tocMode && !heading){
+        role=tocLevel(trimmed,rules);
+      }else{
+        if(heading){
+          tocMode=false;
+          refMode=!!(refTitleRe && reTest(refTitleRe,trimmed));
+          seenH1=true;
+        }
+        role=classify(trimmed,align,firstNonempty,rules,firstCentered,inFront && !seenH1);
+        if(refMode && role!=='h1' && role!=='toc_title') role='ref';
+      }
+      role=fallbackRole(role,roles);
+      var cfg=roles[role];
       if(!cfg) return p;
       counts[role]=(counts[role]||0)+1;
       plan.push({role:role,font:cfg.font||'',size:cfg.size_pt||'',text:trimmed.slice(0,70)});
       firstNonempty=false; firstCentered=false;
-      if(role==='h1') inFront=false;
       var pp=ensurePPr(p);
       var ppr='<w:pPr>'+buildPPr(cfg,role)+'</w:pPr>';
       var np=pp.full?p.replace(pp.full,ppr):pp.p;
