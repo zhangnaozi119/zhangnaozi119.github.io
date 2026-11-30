@@ -24,7 +24,12 @@ window.PAGE_DICT = {
     p5_d:'识别 → 翻译 → 配音 → 合并 → 邮件。用于《魔法少女狐伊丝》英语音频故事与《猫平安》英文复刻，追求语音语调的保真而非机械朗读。',
     tech_title:'技术栈', tech_p:'偏实用主义：能把事情跑起来的优先，方便维护的优先。',
     tech1:'Python / FastAPI / SQLite', tech2:'JavaScript / Vite / Node', tech3:'自动化 / 定时任务 / 邮件', tech4:'LLM / 多智能体 / TTS',
-    gh_projects:'在 GitHub 上看项目'
+    gh_projects:'在 GitHub 上看项目',
+    wt_badge:'★ 在线可用', wt_t:'Word 文档自动排版 · 在线工具', wt_s:'浏览器端处理 · 8 套模板 · 无需安装',
+    wt_d:'上传 .docx，选一套模板，自动完成字体、字号、对齐、缩进、行距与页边距排版，下载即是成稿。文件只在你的浏览器里处理，不上传服务器。',
+    wt_open:'打开在线排版工具 →', wt_source:'GitHub 源码',
+    wt_f1:'8 套模板', wt_f2:'本地处理不上传', wt_f3:'段落角色预览',
+    wt_note:'.doc 旧格式请先用 WPS / Word 另存为 .docx；完整 Python 工具包（页眉页脚、页码、目录域、每章另起右页）见 GitHub 仓库。'
   },
   en:{
     page_title:'Software · Zhang Naozi',
@@ -41,7 +46,12 @@ window.PAGE_DICT = {
     p5_d:'Recognize → translate → synthesize → merge → email. Used for the English audio adaptation of Fox Ease and Cat Ping’an, aiming for voice and tone fidelity rather than mechanical reading.',
     tech_title:'Toolkit', tech_p:'Pragmatic first: what runs wins, and what stays maintainable wins.',
     tech1:'Python / FastAPI / SQLite', tech2:'JavaScript / Vite / Node', tech3:'Automation / Cron / Email', tech4:'LLM / Multi-agent / TTS',
-    gh_projects:'See projects on GitHub'
+    gh_projects:'See projects on GitHub',
+    wt_badge:'★ LIVE TOOL', wt_t:'Word Auto-Typesetting · Online', wt_s:'In-browser · 8 templates · No install',
+    wt_d:'Upload a .docx, pick a template, and let it apply font, size, alignment, indent, line spacing and margins — the download is your finished document. Files never leave your browser.',
+    wt_open:'Open the online tool →', wt_source:'GitHub source',
+    wt_f1:'8 templates', wt_f2:'Processed locally', wt_f3:'Role preview',
+    wt_note:'Legacy .doc files: save as .docx in WPS / Word first. The full Python toolkit (headers, footers, page numbers, TOC fields, chapter page breaks) is on GitHub.'
   }
 };
 </script>
@@ -63,7 +73,22 @@ window.PAGE_DICT = {
   <h1 data-i18n="sw_h">写能跑起来的东西</h1><p data-i18n="sw_p">不做 PPT 里的架构图。每个项目都在真实环境里跑着——有人用、有数据、有坑、有迭代。</p></div></div>
 
 <section class="section"><div class="wrap">
-  <div class="g2">
+  <div class="project" style="grid-column:1/-1;border-color:var(--klein);box-shadow:0 0 0 1px var(--klein-pale),0 10px 30px rgba(0,47,167,.08)">
+    <div class="top"><div class="ic" style="background:var(--klein-pale);color:var(--klein)">📄</div>
+      <div><span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--klein);background:var(--klein-pale);padding:3px 9px;border-radius:99px;margin-bottom:8px" data-i18n="wt_badge">★ 在线可用</span>
+        <h3 style="margin:0" data-i18n="wt_t">Word 文档自动排版 · 在线工具</h3>
+        <div class="sub" data-i18n="wt_s">浏览器端处理 · 8 套模板 · 无需安装</div></div></div>
+    <div class="body"><p data-i18n="wt_d">上传 .docx，选一套模板，自动完成字体、字号、对齐、缩进、行距与页边距排版，下载即是成稿。文件只在你的浏览器里处理，不上传服务器。</p>
+      <div class="chips"><span class="chip" data-i18n="wt_f1">8 套模板</span><span class="chip" data-i18n="wt_f2">本地处理不上传</span><span class="chip" data-i18n="wt_f3">段落角色预览</span></div>
+      <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <a class="btn btn-primary" href="word-typeset/index.html" data-i18n="wt_open">打开在线排版工具 →</a>
+        <a class="btn" href="https://github.com/zhangnaozi119" target="_blank" rel="noopener" data-i18n="wt_source">GitHub 源码</a>
+      </div>
+      <p class="muted" style="font-size:12px;margin:16px 0 0" data-i18n="wt_note">.doc 旧格式请先用 WPS / Word 另存为 .docx；完整 Python 工具包见 GitHub 仓库。</p>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-top:32px">
     <div class="project"><div class="top"><div class="ic" style="background:var(--klein-pale);color:var(--klein)">🧭</div>
       <div><h3 data-i18n="p1_t">应急心理服务中心 · 心理援助平台</h3><div class="sub" data-i18n="p1_s">FastAPI · SQLite · 原生 JS · Vite · Node</div></div></div>
       <div class="body"><p data-i18n="p1_d">面向消防与应急救援的评估与心理支持系统。</p>
