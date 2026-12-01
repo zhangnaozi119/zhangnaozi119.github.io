@@ -242,10 +242,10 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer;height:20
   body{overflow:visible;}#reader{position:static;overflow:visible;}
   .page{max-width:none;padding:0;}
 }
-</style>
+@media print{.topbar a[title="返回书库"]{display:none}}</style>
 </head>
 <body>
-<header class="topbar">
+<header class="topbar"><a class="icon-btn" href="../index.html" title="返回书库" style="text-decoration:none;display:grid;place-items:center">←</a>
   <button class="icon-btn" id="toc-btn" title="目录 ☰">☰</button>
   <button class="icon-btn" id="bm-go" title="回到书签">⚑</button>
   <div class="top-title"><b>心理学是一种生活方式</b>　·　伐檀 · hy4flash 合著</div>
