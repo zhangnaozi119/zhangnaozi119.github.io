@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>主体观 · 全书稿 · 长脑子</title>
+<title>主体观 · 全书稿 · 张脑子</title>
 <style>
 
 
@@ -70,155 +70,158 @@ nav.toc .pn { float: right; color: #A9801C; }
 .summary h2 { margin-top: 0; }
 
 
-/* ============ 电子读物：屏幕阅读优先版式 ============ */
+/* ============ Kindle 阅读模式：单列窄栏 + 高对比 + 无装饰 ============ */
+@page { margin: 0; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: #F4F1EC;
-  color: #1F2933;
-  font-family: "SimSun", "宋体", "Songti SC", "Noto Serif CJK SC", serif;
-  font-size: 16px;
-  line-height: 1.95;
+  background: #FFFFFF;
+  color: #111111;
+  font-family: "Noto Serif CJK SC", "Songti SC", "SimSun", "宋体", serif;
+  font-size: 18px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
 }
 .page {
-  max-width: 980px;
-  margin: 32px auto;
-  padding: 56px 68px 80px;
-  background: #FFFFFF;
-  border: 1px solid #EAE5DC;
-  box-shadow: 0 2px 18px rgba(0,0,0,.04);
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px 64px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
-h1 { font-family: "SimHei", "黑体", sans-serif; font-size: 24px; color: #8B2635;
-  margin: 56px 0 20px; padding-bottom: 10px; border-bottom: 2px solid #8B2635;
-  line-height: 1.5; }
-h2 { font-family: "SimHei", "黑体", sans-serif; font-size: 19px; color: #2E5A88;
-  margin: 36px 0 14px; padding-left: 12px; border-left: 4px solid #2E5A88;
-  line-height: 1.5; }
-h3 { font-family: "KaiTi", "楷体", serif; font-size: 16.5px; color: #1F2933;
-  margin: 24px 0 8px; }
+h1 { font-family: "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
+  font-size: 23px; color: #8B2635; font-weight: 700;
+  margin: 60px 0 22px; padding: 0 0 10px; border: 0; border-bottom: 1px solid #DDDDDD;
+  line-height: 1.45; scroll-margin-top: 20px; }
+h2 { font-family: "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
+  font-size: 19px; color: #2E5A88; font-weight: 700;
+  margin: 36px 0 14px; padding: 0; border: 0; line-height: 1.5; scroll-margin-top: 20px; }
+h3 { font-family: "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
+  font-size: 17px; color: #111111; font-weight: 700;
+  margin: 24px 0 8px; line-height: 1.5; }
 p { margin: 0 0 1em; text-align: justify; text-indent: 2em; }
 strong { color: #8B2635; font-weight: 700; }
-em { font-style: normal; color: #2E5A88; font-weight: 600;
-  border-bottom: 1px solid rgba(46,90,136,.32); }
-p.lead { text-indent: 0; color: #3D4852; background: #FDFCF9;
-  border-left: 3px solid #A9801C; padding: 12px 16px; margin: 12px 0 20px; }
-p.note, .tnote { text-indent: 0; font-size: 14px; color: #5A6472;
-  background: #FDFCF9; border-left: 3px solid #A9801C; padding: 10px 14px; margin: 20px 0; }
+em { font-style: normal; color: #2E5A88; font-weight: 600; border-bottom: 0; }
+p.lead { text-indent: 0; color: #222222; background: transparent;
+  border-left: 2px solid #8B2635; padding: 4px 0 4px 14px; margin: 12px 0 20px; }
+p.note, .tnote { text-indent: 0; font-size: 16px; color: #333333;
+  background: transparent; border-left: 2px solid #BBBBBB;
+  padding: 4px 0 4px 14px; margin: 20px 0; }
 
 /* 场景 / 自测 / 金句 */
-.scene { background: #FDFCFA; border-left: 3px solid #8B2635; padding: 16px 20px;
-  margin: 22px 0 28px; font-size: 16px; color: #4A4139; text-indent: 0; line-height: 1.85; }
+.scene { background: transparent; border-left: 2px solid #8B2635;
+  padding: 4px 0 4px 14px; margin: 22px 0 28px;
+  font-size: 17px; color: #222222; text-indent: 0; line-height: 1.8; }
 .scene::before { content: "场景"; display: block; font-size: 11px; letter-spacing: .24em;
-  color: #8B2635; margin-bottom: 8px; font-family: "SimHei", "黑体", sans-serif; }
-.check { background: #F7FAFC; border: 1px solid #DCE5EC; padding: 16px 20px 12px;
-  margin: 28px 0; text-indent: 0; }
-.check-t { font-size: 13px; color: #2E5A88; letter-spacing: .16em;
-  margin-bottom: 10px; font-family: "SimHei", "黑体", sans-serif; }
+  color: #8B2635; margin-bottom: 6px; font-family: "Noto Serif CJK SC", "Songti SC", serif; }
+.check { background: transparent; border: 0; border-left: 2px solid #2E5A88;
+  padding: 4px 0 4px 14px; margin: 26px 0; text-indent: 0; }
+.check-t { font-size: 14px; color: #2E5A88; letter-spacing: .16em;
+  margin-bottom: 8px; font-family: "Noto Serif CJK SC", "Songti SC", serif; }
 .check ul { margin: 0; padding-left: 20px; }
-.check li { font-size: 14.5px; line-height: 1.95; color: #3F4A52; list-style: none;
-  position: relative; }
+.check li { font-size: 15px; line-height: 1.9; color: #222222; list-style: none; position: relative; }
 .check li::before { content: "□"; position: absolute; left: -20px; color: #2E5A88; }
-.key { text-align: center; font-size: 19px; color: #8B2635; line-height: 1.7;
-  margin: 32px 0 8px; padding: 18px 12px; border-top: 1px solid #E2D6CE;
-  border-bottom: 1px solid #E2D6CE; text-indent: 0; font-family: "KaiTi", "楷体", serif; }
+.key { text-align: center; font-size: 18px; color: #8B2635; line-height: 1.7;
+  margin: 30px 0 8px; padding: 14px 0; border-top: 1px solid #DDDDDD;
+  border-bottom: 1px solid #DDDDDD; text-indent: 0;
+  font-family: "Noto Serif CJK SC", "Songti SC", "SimSun", serif; }
 
 /* 图表 */
-figure { margin: 26px 0; text-align: center; }
-figure img { max-width: 100%; height: auto; border: 1px solid #EAE5DC; }
-figcaption { font-size: 13.5px; color: #5A6472; margin-top: 8px; text-align: center; }
-.table-wrap { margin: 22px 0; }
-table { border-collapse: collapse; width: 100%; margin: 22px 0; font-size: 14px; }
+figure { margin: 28px 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; height: auto; border: 0; }
+figcaption { font-size: 13px; color: #555555; margin-top: 10px; text-align: center; line-height: 1.6; }
+.table-wrap { margin: 22px 0; break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 22px 0; font-size: 14px; break-inside: avoid; }
 caption { caption-side: top; font-size: 14px; color: #8B2635; font-weight: 700;
   margin-bottom: 8px; text-align: center; }
-th, td { border: .5pt solid #D9D3C9; padding: 8px 10px; vertical-align: top; line-height: 1.6; }
-th { background: #FDFCF9; color: #8B2635; font-family: "SimHei", "黑体", sans-serif; text-align: center; }
+th, td { border: 0; border-bottom: 1px solid #EEEEEE; padding: 9px 10px; vertical-align: top; line-height: 1.65; }
+th { background: transparent; color: #8B2635; font-family: "Noto Serif CJK SC", "Songti SC", serif; text-align: left; }
 td { text-align: left; }
 
 /* 书目 */
 .bib h2 { font-size: 19px; }
 .bib ol { list-style: none; padding: 0; margin: .6em 0 1.2em; }
-.bib li { font-size: 14px; line-height: 1.75; padding: .15em 0 .15em 2em;
-  text-indent: -2em; border-bottom: .5pt dotted #EAE5DC; }
+.bib li { font-size: 13px; line-height: 1.7; padding: .15em 0 .15em 1.5em;
+  text-indent: -1.5em; border-bottom: 0; color: #333333; }
 
 /* 书名页 */
 .title-page { text-align: center; padding: 72px 0 88px; }
-.title-page .tp-kicker { font-family: "SimHei", "黑体", sans-serif; font-size: 11px;
-  letter-spacing: .35em; color: #A9801C; margin-bottom: 72px; }
-.title-page .tp-title { font-family: "SimHei", "黑体", sans-serif; font-size: 44px;
-  font-weight: 700; color: #8B2635; margin: 0 0 32px; line-height: 1.35; }
-.title-page .tp-sub { font-family: "KaiTi", "楷体", serif; font-size: 18px;
-  color: #5A6472; line-height: 1.9; max-width: 27em; margin: 0 auto 48px; }
-.title-page .tp-author { font-family: "SimHei", "黑体", sans-serif; font-size: 19px;
-  margin: 48px 0 12px; }
-.title-page .tp-meta { font-family: "SimSun", "宋体", serif; font-size: 14px;
-  color: #5A6472; line-height: 1.9; }
+.title-page .tp-kicker { font-family: "Noto Serif CJK SC", "Songti SC", serif; font-size: 12px;
+  letter-spacing: .35em; color: #8B2635; margin-bottom: 60px; }
+.title-page .tp-title { font-family: "Noto Serif CJK SC", "Songti SC", "SimSun", serif; font-size: 34px;
+  font-weight: 700; color: #8B2635; margin: 0 0 28px; line-height: 1.35; }
+.title-page .tp-sub { font-family: "Noto Serif CJK SC", "Songti SC", serif; font-size: 17px;
+  color: #333333; line-height: 1.8; max-width: 27em; margin: 0 auto 40px; }
+.title-page .tp-author { font-family: "Noto Serif CJK SC", "Songti SC", serif; font-size: 16px;
+  margin: 40px 0 12px; color: #111111; }
+.title-page .tp-meta { font-family: "Noto Serif CJK SC", "Songti SC", "SimSun", serif; font-size: 13px;
+  color: #555555; line-height: 1.9; }
 
 /* 前置件 */
 .front-section { margin: 48px 0 40px; }
-.front-section h2 { font-family: "SimHei", "黑体", sans-serif; font-size: 22px;
-  color: #8B2635; border: 0; padding: 0; text-align: center; margin: 0 0 32px; }
+.front-section h2 { font-family: "Noto Serif CJK SC", "Songti SC", serif; font-size: 20px;
+  color: #8B2635; border: 0; padding: 0; text-align: center; margin: 0 0 28px; }
 .front-section > p { text-indent: 2em; margin: 0 0 .9em; }
-.front-section .sign { text-align: right; text-indent: 0; margin-top: 32px; color: #5A6472; }
-.abstract, .content-summary { background: #FDFCF9; border: 1px solid #D9D3C9;
-  padding: 24px 28px; margin: 24px 0; font-size: 15px; line-height: 1.85; }
+.front-section .sign { text-align: right; text-indent: 0; margin-top: 28px; color: #555555; }
+.abstract, .content-summary { background: transparent; border: 0; border-left: 2px solid #BBBBBB;
+  padding: 4px 0 4px 14px; margin: 20px 0; font-size: 16px; line-height: 1.8; }
 .abstract p, .content-summary p { text-indent: 2em; margin: 0 0 1em; }
-.keywords { font-size: 14px; color: #5A6472; text-indent: 0; }
+.keywords { font-size: 14px; color: #555555; text-indent: 0; }
 .preface p { text-indent: 2em; margin: 0 0 .9em; }
-.preface .sign { text-align: right; text-indent: 0; margin-top: 32px; color: #5A6472; }
+.preface .sign { text-align: right; text-indent: 0; margin-top: 28px; color: #555555; }
 
 /* 目录 / 图目录 / 表目录 */
-nav.toc, .list-section { margin: 48px 0; }
-nav.toc h2, .list-section h2 { font-size: 22px; color: #8B2635; border: 0;
-  padding: 0; text-align: center; margin: 0 0 32px; }
+nav.toc, .list-section { margin: 44px 0; }
+nav.toc h2, .list-section h2 { font-size: 20px; color: #8B2635; border: 0;
+  padding: 0; text-align: center; margin: 0 0 24px; }
 nav.toc ol, .list-section ol { list-style: none; padding: 0; margin: 0; }
 nav.toc li, .list-section li { margin: 0 0 8px; font-size: 15px;
-  border-bottom: 1px dotted #D9D3C9; padding-bottom: 4px; line-height: 1.55; }
-nav.toc li.sub, .list-section li.sub { padding-left: 2em; font-size: 14px; }
-nav.toc a, .list-section a { color: #1F2933; text-decoration: none; }
+  border-bottom: 0; padding-bottom: 0; line-height: 1.55; }
+nav.toc li.sub, .list-section li.sub { padding-left: 2em; font-size: 14px; color: #333333; }
+nav.toc a, .list-section a { color: #111111; text-decoration: none; }
 nav.toc a:hover, .list-section a:hover { color: #8B2635; }
 
 /* 后置件 */
 .back-section { margin: 56px 0 0; }
 .back-section h2 { font-size: 19px; }
-.biblio-note { background: #FDFCF9; border-left: 3px solid #A9801C;
-  padding: 20px 24px; margin: 24px 0; font-size: 14px; line-height: 1.8; }
+.biblio-note { background: transparent; border-left: 2px solid #BBBBBB;
+  padding: 4px 0 4px 14px; margin: 20px 0; font-size: 15px; line-height: 1.8; }
 .biblio-note p { text-indent: 0; margin: 0 0 .6em; }
 .afterword p { text-indent: 2em; margin: 0 0 .9em; }
-.foot { margin-top: 48px; padding-top: 24px; border-top: 2px solid #8B2635;
-  font-size: 14px; color: #5A6472; line-height: 1.8; }
+.foot { margin-top: 48px; padding-top: 20px; border-top: 1px solid #DDDDDD;
+  font-size: 14px; color: #555555; line-height: 1.8; }
 .foot h2 { font-size: 17px; border: 0; padding: 0; color: #8B2635; }
-.endmark { text-align: center; margin: 48px 0 0; color: #A9801C;
+.endmark { text-align: center; margin: 40px 0 0; color: #8B2635;
   font-size: 18px; letter-spacing: .5em; }
 
 @media (max-width: 720px) {
-  .page { margin: 0; padding: 24px 20px 48px; border: 0; box-shadow: none; }
-  body { font-size: 16px; line-height: 1.85; }
-  h1 { font-size: 21px; margin: 40px 0 16px; }
+  .page { margin: 0; padding: 0 16px 56px; border: 0; box-shadow: none; }
+  body { font-size: 17px; line-height: 1.8; }
+  h1 { font-size: 21px; margin: 44px 0 18px; }
   h2 { font-size: 18px; }
   h3 { font-size: 16px; }
-  .scene, .check { padding: 14px 16px; }
-  .abstract, .content-summary { padding: 18px 20px; }
-  .title-page .tp-title { font-size: 34px; }
+  .scene, .check { padding: 4px 0 4px 12px; }
+  .abstract, .content-summary { padding: 4px 0 4px 12px; }
+  .title-page .tp-title { font-size: 28px; }
   .title-page .tp-sub { font-size: 16px; }
   table { font-size: 13px; }
   th, td { padding: 6px 7px; }
 }
 
+
 </style>
 </head>
 <body>
-<style id="wb-back-css">#wb-back{position:fixed;left:12px;top:12px;z-index:80;display:inline-flex;align-items:center;font:600 12px/1 "PingFang SC","Microsoft YaHei",sans-serif;color:#5b6673;background:rgba(255,255,255,.9);border:1px solid #dfe3e8;border-radius:999px;padding:8px 13px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.07);opacity:.75;transition:opacity .18s,color .18s,border-color .18s}#wb-back:hover{opacity:1;color:#8B2635;border-color:#8B2635}@media print{#wb-back{display:none}}</style>
-<a id="wb-back" href="../index.html" title="返回书库">← 书库</a>
-
 <div class="page">
 <section class="title-page">
 <div class="tp-kicker">ACTIVE STANCE · SUBJECTIVITY, PROACTIVE PERSONALITY AND FOUR LAYERS</div>
 <div class="tp-title">主体观</div>
 <div class="tp-sub">主体性、主动人格与四层实践<br>——被层层裹挟的处境中，如何重新成为行动的主体</div>
 <div class="tp-sub" style="font-size:13pt;color:#8B2635">作为《主动紧张》的续集<br>学术架构与分层书目大纲</div>
-<div class="tp-author">伐檀　著</div>
-<div class="tp-meta">电子读物 · 在线阅读版</div>
+<div class="tp-author">吴坎坎　著</div>
+<div class="tp-meta">Kindle 模式 · 电子读物</div>
 </section><section class="front-section" id="content-summary">
 <h2>内容提要</h2>
 <div class="abstract">
@@ -730,7 +733,7 @@ nav.toc a:hover, .list-section a:hover { color: #8B2635; }
 <li>★ Bandura, A. (1997). Self-Efficacy: The Exercise of Control. New York: W. H. Freeman.</li>
 <li>★ Giddens, A. (1984). The Constitution of Society: Outline of the Theory of Structuration. Cambridge: Polity.</li>
 <li>☆ Bourdieu, P. (1977). Outline of a Theory of Practice. Cambridge: Cambridge University Press.</li>
-<li>★ 伐檀 (2026).《主动紧张：跨层级应对框架与分层书目大纲》. 本书前作.</li>
+<li>★ 吴坎坎 (2026).《主动紧张：跨层级应对框架与分层书目大纲》. 本书前作.</li>
 <li>☆ Meichenbaum, D. (1985). Stress Inoculation Training. New York: Pergamon.</li>
 <li>☆ Tedeschi, R. G., &amp; Calhoun, L. G. (1995). Trauma and Transformation: Growing in the Aftermath of Suffering. Thousand Oaks: Sage.</li>
 </ol></div>
