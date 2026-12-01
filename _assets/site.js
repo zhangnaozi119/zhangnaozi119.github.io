@@ -8,7 +8,8 @@
 
   const COMMON = {
     zh: {
-      nav_home: '首页', nav_website: '网站', nav_books: '书库', nav_software: '软件',
+      nav_home: '首页', nav_website: '网站', nav_books: '书库', nav_knowledge: '知识库',
+      nav_software: '软件',
       nav_hardware: '硬件', nav_business: '思路', nav_github: 'GitHub',
       theme_light: '☀ 浅色', theme_dark: '☾ 深色', lang_label: 'EN',
       back_home: '← 返回首页', read_book: '开始阅读', view_grid: '网格', view_list: '列表',
@@ -18,7 +19,8 @@
       site_sub: 'CHANGNAOZI · PERSONAL SITE'
     },
     en: {
-      nav_home: 'Home', nav_website: 'Website', nav_books: 'Library', nav_software: 'Software',
+      nav_home: 'Home', nav_website: 'Website', nav_books: 'Library', nav_knowledge: 'Knowledge',
+      nav_software: 'Software',
       nav_hardware: 'Hardware', nav_business: 'Ideas', nav_github: 'GitHub',
       theme_light: '☀ Light', theme_dark: '☾ Dark', lang_label: '中',
       back_home: '← Back home', read_book: 'Read now', view_grid: 'Grid', view_list: 'List',
