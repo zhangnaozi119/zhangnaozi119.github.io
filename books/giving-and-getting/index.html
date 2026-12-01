@@ -137,7 +137,8 @@ body[data-size="20"] li { font-size:20px !important; }
 body[data-size="22"] li { font-size:22px !important; }
 .rd-hit { background:#ffe08a !important; color:#111 !important; }
 .rd-annot { background:#fff3a3 !important; border-bottom:1px solid #d9c35a !important; color:inherit !important; }
-.rd-bar { position:fixed; top:0; left:0; height:3px; background:#8B2635; width:0; z-index:10020; transition:width .12s linear; }
+.rd-bar-wrap { position:fixed; top:0; left:0; right:0; height:4px; background:#e6e6e6; z-index:10020; }
+.rd-bar { height:100%; background:#8B2635; width:0; transition:width .12s linear; }
 .rd-fab {
   position:fixed; right:18px; bottom:18px; z-index:10021; width:46px; height:46px;
   border-radius:50%; background:#8B2635; color:#fff; border:0; padding:0;
@@ -566,9 +567,11 @@ body.rd-focus .rd-fab { opacity:.35; }
   }
   killLegacy();
 
-  var bar = document.createElement('div'); bar.className = 'rd-bar'; document.body.appendChild(bar);
+  var track = document.createElement('div'); track.className = 'rd-bar-wrap';
+  var bar = document.createElement('div'); bar.className = 'rd-bar';
+  track.appendChild(bar); document.body.appendChild(track);
   var fab = document.createElement('button'); fab.className = 'rd-fab'; fab.textContent = '\u2630'; fab.title = '阅读工具'; document.body.appendChild(fab);
-  var panel = document.createElement('div'); panel.className = 'rd-panel'; panel.style.display = 'none';
+  var panel = document.createElement('div'); panel.className = 'rd-panel';
   panel.innerHTML =
     '<div class="rd-h"><span>阅读工具 · ' + esc(TITLE) + '</span><button class="rd-x" title="收起">\u00d7</button></div>' +
     '<div class="rd-row"><span class="rd-lab">主题</span>' +
@@ -859,18 +862,22 @@ body.rd-focus .rd-fab { opacity:.35; }
     var show = panel.style.display === 'none';
     panel.style.display = show ? 'block' : 'none';
     fab.textContent = show ? '\u00d7' : '\u2630';
+    set('panel', show ? '1' : '0');
     if (show) { buildToc(); renderBms(); updateActive(); }
   };
-  panel.querySelector('.rd-x').onclick = function () { panel.style.display = 'none'; fab.textContent = '\u2630'; };
-  document.addEventListener('click', function (e) {
-    if (panel.style.display === 'none') return;
-    if (!panel.contains(e.target) && e.target !== fab) { panel.style.display = 'none'; fab.textContent = '\u2630'; }
-  });
+  panel.querySelector('.rd-x').onclick = function () {
+    panel.style.display = 'none'; fab.textContent = '\u2630'; set('panel', '0');
+  };
 
   /* ---------- 启动 ---------- */
   applyPrefs();
+  /* 桌面默认展开工具面板（直接可见目录／搜索／书签）；窄屏默认收起避免遮挡，偏好记忆 */
+  var wantOpen = get('panel', window.innerWidth < 720 ? '0' : '1') === '1';
+  panel.style.display = wantOpen ? 'block' : 'none';
+  fab.textContent = wantOpen ? '\u00d7' : '\u2630';
   buildToc();
   restoreNotes();
+  renderBms();
   onScroll();
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
