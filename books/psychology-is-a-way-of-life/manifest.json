@@ -1,0 +1,12 @@
+{
+  "name": "心理学是一种生活方式 · 张脑子书库",
+  "short_name": "心理学是一种生活方式",
+  "description": "完整档阅读器：可离线阅读，支持书签、标注、搜索与主题切换。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#8B2635",
+  "lang": "zh-CN"
+}
