@@ -4,33 +4,7 @@
 <meta charset="UTF-8">
 <title>一座城 一个故事 · 全书稿 · 长脑子</title>
 <style>
-@page {
-    size: A5;
-    margin: 18mm 14mm 16mm 18mm;
-    @top-left {
-        content: '《一座城 一个故事》';
-        font-family: 'Source Han Serif SC', '思源宋体', 'Noto Serif CJK SC', '宋体', 'SimSun', 'Microsoft YaHei', '微软雅黑', serif;
-        font-size: 8pt;
-        color: #5a4f43;
-        border-bottom: 0.5pt solid #5a4f43;
-        padding-bottom: 1mm;
-    }
-    @top-right {
-        content: '写给少年的城市记忆书';
-        font-family: 'Source Han Serif SC', '思源宋体', 'Noto Serif CJK SC', '宋体', 'SimSun', 'Microsoft YaHei', '微软雅黑', serif;
-        font-size: 8pt;
-        color: #5a4f43;
-        border-bottom: 0.5pt solid #5a4f43;
-        padding-bottom: 1mm;
-    }
-    @bottom-center {
-        content: '— ' counter(page) ' —';
-        font-family: 'Source Han Serif SC', '思源宋体', 'Noto Serif CJK SC', '宋体', 'SimSun', 'Microsoft YaHei', '微软雅黑', serif;
-        font-size: 9pt;
-        color: #5a4f43;
-        margin-top: 4mm;
-    }
-}
+
 
 * {
     box-sizing: border-box;
@@ -44,12 +18,7 @@
     --seal: #9a2929;
 }
 
-@page :first {
-    margin: 0;
-    @top-left, @top-right, @bottom-center {
-        content: none;
-    }
-}
+
 
 body {
     margin: 0;
@@ -535,6 +504,54 @@ section > h1 {
         font-size: 11pt;
     }
 }
+</style>
+<style id="kindle-mode">
+
+/* Kindle 阅读模式 — 统一覆盖层（2026-12-01） */
+@page { size: auto; margin: 0; }
+html, body { -webkit-text-size-adjust: 100%; }
+body, body[data-theme], body[data-theme="sepia"], body[data-theme="night"], body[data-theme="dark"] {
+  background: #fff !important;
+  color: #111 !important;
+  font-family: "Noto Serif CJK SC","Songti SC","SimSun","宋体",serif !important;
+  font-size: 18px !important;
+  line-height: 1.8 !important;
+  margin: 0 auto !important;
+  padding: 0 20px 64px !important;
+  max-width: 680px !important;
+}
+.page, .wrap, .book, #reader, #ui-main, #ui-layout,
+section[role="cover"], section[role="body"] {
+  max-width: 100% !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #fff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+h1, h2, h3, h4, .cover-title, .cover-subtitle, .tp-title, .kicker, .book-title {
+  font-family: "Noto Serif CJK SC","Songti SC","SimSun",serif !important;
+}
+h1 { font-size: 23px !important; color: #8B2635 !important; font-weight: 700 !important;
+  border-bottom: 1px solid #ddd !important; padding-bottom: 10px !important;
+  margin: 60px 0 22px !important; line-height: 1.45 !important; scroll-margin-top: 20px !important; }
+h2 { font-size: 19px !important; color: #2E5A88 !important; font-weight: 700 !important;
+  border: 0 !important; margin: 36px 0 14px !important; line-height: 1.5 !important; }
+h3 { font-size: 17px !important; color: #111 !important; font-weight: 700 !important;
+  margin: 24px 0 8px !important; }
+p, li { color: #111 !important; line-height: 1.8 !important; }
+p { font-size: 18px !important; }
+figure, table, blockquote { break-inside: avoid; }
+figure img { max-width: 100% !important; height: auto !important; border: 0 !important; box-shadow: none !important; }
+table { width: 100% !important; font-size: 14px !important; border-collapse: collapse !important; }
+th, td { background: #fff !important; border-bottom: 1px solid #eee !important; }
+* { box-shadow: none !important; text-shadow: none !important; }
+@media (max-width: 720px) {
+  body, body[data-theme], .page, .wrap, .book, #reader, #ui-main, #ui-layout,
+  section[role="cover"], section[role="body"] { padding: 0 16px 56px !important; font-size: 17px !important; }
+}
+
 </style>
 </head>
 <body>
