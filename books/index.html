@@ -1,536 +1,536 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>书库 · 张脑子</title>
-<meta name="description" content="Kindle 风格的私人书库——中英简介列表，所有书可在线读完。">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%238B2635'/><text x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='serif' font-weight='bold'>书</text></svg>">
-<link rel="stylesheet" href="../_assets/site.css">
-<style>
-  /* 书架书名在深色主题下对比不足，显式取正文墨色 */
-  .book-card h3, .book-row h3 { color: var(--ink); }
-  .book-card .zn-prog i { transition: width .3s ease; }
-</style>
-<script>
-window.PAGE_DICT = {
-  zh:{
-    page_title:'书库 · 张脑子',
-    lib_eyebrow:'私人书库', lib_h:'我的书架', lib_p:'像 Kindle 一样：封面、书架、翻开来读。所有书都能在浏览器里直接读完。',
-    lib_count:'7 本已上架', lib_sort:'最近添加',
-    b1_title:'心理学是一种生活方式', b1_author:'坎总 · hy4flash 合著', b1_meta:'28 章 · 31 张图表 · 10.5 万字',
-    b1_desc:'心理学不是一门学问，而是一套可以过出来的生活方式。从与自己相处、与他人相处，到与痛苦相处、在中国语境里重新理解自己。',
-    b1_cover:'心理学<br>是一种<br>生活方式',
-    b2_title:'回到感觉', b2_author:'坎总 · DeepSeek 合著', b2_meta:'序章 + 六部分 21 章 · 14 张图表 · 11.7 万字',
-    b2_desc:'人的抽象能力在增长，心理困扰也在增长——这两件事是同一件事的两面。痛苦没有变多，是它换了一种表达形态。',
-    b2_cover:'回到<br>感觉', b2_sub:'内耗与落地',
-    b3_title:'一座城 一个故事', b3_author:'张脑子', b3_meta:'序章 + 34 城 · 59.8 万字字符源',
-    b3_desc:'以城市为单元，用地理小卡片、故事主菜与记忆钩子，把一座城的名字、性格与来处讲成一个记得住的故事。',
-    b3_cover:'一座城<br>一个<br>故事', b3_sub:'城市记忆',
-    b4_title:'情绪的进化', b4_author:'张脑子', b4_meta:'作者序 + 前言 + 六部分 22 章 · 14 张图表 · 203 万字符源',
-    b4_desc:'从演化视角梳理情绪：它为何存在、如何分类、按什么次序登场，以及进化错配如何代价性地作用于现代心理健康。',
-    b4_cover:'情绪的<br>进化', b4_sub:'演化视角',
-    b5_title:'情绪收支', b5_author:'坎总 著', b5_meta:'十二章 · 九图 · 1.93万字',
-    b5_desc:'心理健康的真谛是情绪收支的平衡；从亚里士多德的中道到韦伯的铁笼，追问压力与快乐的个人与时代根源。',
-    b5_cover:'情绪<br>收支', b5_sub:'心理健康的输入—输出平衡论',
-    b6_title:'主体观', b6_author:'坎总 著', b6_meta:'序论+五卷+终论+深度专题 · 23幅图8张表 · 3.2万字',
-    b6_desc:'主动不是性格特质，而是主体在因果链条中的位置——从主体性哲学到机会结构的四层实践框架。',
-    b6_cover:'主体<br>观', b6_sub:'《主动紧张》续作：主体位置的生成条件',
-    b7_title:'主动紧张', b7_author:'坎总 著', b7_meta:'理念框架+五层模型+深度专题 · 16幅图17张表 · 全书稿',
-    b7_desc:'问题不是压力太大，而是设定权、终止权与目的权的失落——一套有剂量、可终止、指向明确的张力应对框架。',
-    b7_cover:'主动<br>紧张', b7_sub:'从身体到社会文化的张力主权',
-    read:'开始阅读 →', details:'书籍详情',
-    note_title:'阅读提示', note:'七本书都是单文件 HTML，图表全部内嵌，可离线保存。正文含目录、进度记录与章节跳转；手机与电脑都能读。',
-    aa:'Aa 阅读外观', aa_white:'白', aa_sepia:'羊皮纸', aa_dark:'夜',
-    detail_about:'关于这本书', detail_structure:'结构', detail_toc:'目录速览',
-    d1:'序章 + 六编 28 章 + 30 天心理生活实验 + 四个附录。',
-    d2:'贯穿主线：看见 → 读懂 → 选择 → 行动。',
-    d3:'三位贯穿人物：阿岚、老周、小满，从第一编走到第六编。',
-    d4:'第四编集中呈现应激、创伤、哀伤、不确定性恐惧与危机现场心理急救。',
-    d5:'第五编回到中国语境：关系中的自我、传统智慧、面子与人情、本土化研究路径。',
-    e1:'序章 + 六部分 21 章 + 结语 + 三个附录：识别信号与转介路径、21 天落地协议表、落地六维观察表。',
-    e2:'贯穿框架：个体 → 家庭 → 群体 → 组织 → 文明 → 综合，六个尺度共用一套机制描述。',
-    e3:'一个贯穿人物：周远。从会议室里汇报卡壳的三秒，走到行业惯例里的一句“坏消息要带方案”。',
-    e4:'第二十章专设一节「什么证据会推翻这个模型」，写明五类可证伪条件。',
-    e5:'第二十一章四个案例全部来自一线现场。没有一个是成功案例，只有“能过下去”的案例。',
-    e6:'附一节使用边界：不把感觉浪漫化、不把层级说成对立、不承诺疗效、不美化原始。',
-    f1:'序章 + 34 座城市 + 后记「三招记忆法」。',
-    f2:'每城三件套：地理小卡片、故事主菜、记忆钩子。',
-    f3:'覆盖北京、宁夏、新疆、香港、澳门、台湾等地。',
-    fn5_1:'十二章正文，从购物车到情绪经济与疗愈经济，追问压力、快乐与时代。',
-    fn5_2:'核心论点：输入与输出的动态平衡是心理健康的底层机制。',
-    fn5_3:'新增「中道与自控」哲学章与「铁笼与附近」社会学章。',
-    fn5_4:'九张白底学术风图表、32 条可核验文献，全部内嵌可离线阅读。',
-    fn5_5:'每章配场景、边读边测与一句话小结，附一周能量账本，可复制使用。',
-    fn6_1:'全书 22 章：序论、五卷、终论与四章深度专题。',
-    fn6_2:'核心命题：主动不是性格特质，而是主体在因果链条中的位置。',
-    fn6_3:'新增四章硬内容：预测加工、承认操作化、机会结构测量、行为遗传学。',
-    fn6_4:'23 幅概念图与 8 张数据表，图表全部内嵌可离线阅读。',
-    fn6_5:'187 条分层书目，含 29 条 DOI 与 12 条 PMID 可核验标识。',
-    fn7_1:'三权诊断、五要素操作语法与五层递进模型。',
-    fn7_2:'核心命题：张力的问题不在强度，而在设定权、终止权与目的权的失落。',
-    fn7_3:'第五部分深度专题：神经内分泌机制、剂量—反应、干预方案比较与案例剖析。',
-    fn7_4:'16 幅概念图与 17 张表，覆盖身体到社会文化五个层级。',
-    fn7_5:'183 条分层书目与四道伦理闸门，明确禁止把结构问题改写为个人责任。'
-    g1:'作者序 + 前言 + 六部分 22 章 + 结语 + 参考文献 + 主题索引。',
-    g2:'六部分：导论 / 情绪种类 / 进化序列 / 社会功能 / 发展与个体差异 / 心理健康与未来。',
-    g3:'核心问题：情绪为何值得一部进化史，以及它如何塑造也更现代人的心理。'
-  },
-  en:{
-    page_title:'Library · Zhang Naozi',
-    lib_eyebrow:'Private library', lib_h:'My bookshelf', lib_p:'Just like a Kindle: covers, a shelf, and a book to open. Everything reads in the browser.',
-    lib_count:'7 titles', lib_sort:'Recently added',
-    b1_title:'Psychology Is a Way of Life', b1_author:'By Kan & hy4flash', b1_meta:'28 chapters · 31 figures · 105k characters',
-    b1_desc:'Psychology is not a subject to study but a way to live. From being with yourself and others, to living with pain, and rereading yourself in a Chinese context.',
-    b1_cover:'Psychology<br>is a Way<br>of Life',
-    b2_title:'Back to Feeling', b2_author:'By Kan & DeepSeek', b2_meta:'Prologue + 6 parts, 21 chapters · 14 figures · 117k characters',
-    b2_desc:'Abstraction grows, and so does psychological distress — two sides of the same coin. Pain did not increase; it changed the form in which it speaks.',
-    b2_cover:'Back<br>to<br>Feeling', b2_sub:'Friction and Grounding',
-    b3_title:'A City, A Story', b3_author:'By Zhang Naozi', b3_meta:'Prologue + 34 cities · 598k characters',
-    b3_desc:'One city at a time: geography cards, the main story, and memory hooks that make a place and its name stick.',
-    b3_cover:'A City<br>A Story', b3_sub:'City memory',
-    b4_title:'The Evolution of Emotion', b4_author:'By Zhang Naozi', b4_meta:'Preface + 6 parts, 22 chapters · 14 figures · 2.03m characters',
-    b4_desc:'An evolutionary account of emotion: why it exists, how it is classified, the order in which it appears, and the cost of mismatch on modern mental health.',
-    b4_cover:'The<br>Evolution<br>of Emotion', b4_sub:'Evolutionary view',
-    b5_title:'The Emotional Ledger', b5_author:'By Kan', b5_meta:'12 chapters · 9 figures · 19.3k chars',
-    b5_desc:'Mental health is a flexible balance of emotional giving and getting, traced from Aristotle’s golden mean to Weber’s iron cage.',
-    b5_cover:'Emotional<br>Ledger', b5_sub:'The Input-Output Balance of Mental Health',
-    b6_title:'On Agency', b6_author:'By Kan', b6_meta:'Intro+5 volumes+4 depth chapters · 23 figs · 32k chars',
-    b6_desc:'Agency is not a trait but a position in the causal chain — a four-layer framework from philosophy to institutions.',
-    b6_cover:'On<br>Agency', b6_sub:'Sequel to Active Tension',
-    b7_title:'Active Tension', b7_author:'By Kan', b7_meta:'Framework+5 levels+depth topics · 16 figs · full manuscript',
-    b7_desc:'The problem is not too much stress but the loss of three rights — a dosed, stoppable, purposeful framework for tension.',
-    b7_cover:'Active<br>Tension', b7_sub:'From body to culture',
-    read:'Start reading →', details:'Book details',
-    note_title:'Reading notes', note:'All seven books are single HTML files with every figure embedded — save them for offline reading. Each includes contents, reading-position tracking, and chapter navigation.',
-    aa:'Aa appearance', aa_white:'White', aa_sepia:'Sepia', aa_dark:'Night',
-    detail_about:'About this book', detail_structure:'Structure', detail_toc:'At a glance',
-    d1:'Prologue + six parts, 28 chapters + a 30-day experiment + four appendices.',
-    d2:'Through-line: See → Understand → Choose → Act.',
-    d3:'Three recurring characters — Arlan, Lao Zhou, and Xiaoman — walk from part one to part six.',
-    d4:'Part four focuses on stress, trauma, grief, intolerance of uncertainty, and psychological first aid.',
-    d5:'Part five returns to the Chinese context: the relational self, traditional wisdom, face and renqing, and localized research.',
-    e1:'Prologue + six parts, 21 chapters + epilogue + three appendices: warning signs and referral, a 21-day protocol, a six-dimension observation sheet.',
-    e2:'Through-line: individual → family → community → organization → civilization → synthesis, one mechanism described at six scales.',
-    e3:'One recurring figure, Zhou Yuan: from a three-second freeze while reporting in a meeting to an industry habit of never bringing bad news without a plan.',
-    e4:'Chapter 20 devotes a section to what evidence would overturn the model, listing five falsifiability conditions.',
-    e5:'The four cases in chapter 21 all come from fieldwork. None is a success story, only stories of getting by.',
-    e6:'A closing note on limits: no romancing of feeling, no pitting cognition against it, no promise of cure, no idealizing of the primitive.',
-    f1:'Prologue + 34 cities + an afterword on three memory techniques.',
-    f2:'Each city: a geography card, the main story, and a memory hook.',
-    f3:'Covers Beijing, Ningxia, Xinjiang, Hong Kong (China), Macao (China), Taiwan (China), and more.',
-    fn5_1:'Twelve chapters, from the shopping cart to the economies of emotion and healing.',
-    fn5_2:'Core thesis: dynamic balance between input and output underlies mental health.',
-    fn5_3:'New chapters on the philosophical golden mean and the sociological roots of imbalance.',
-    fn5_4:'Nine academic-style figures and 32 verifiable references, all embedded for offline use.',
-    fn5_5:'Each chapter opens with a scene, a self-check and a one-line takeaway; includes a copyable weekly energy ledger.',
-    fn6_1:'22 chapters: intro, five volumes, conclusion, and four depth chapters.',
-    fn6_2:'Core thesis: agency is a position in the causal chain, not a trait.',
-    fn6_3:'Four new chapters: predictive processing, recognition, opportunity structure, behavior genetics.',
-    fn6_4:'23 concept figures and 8 tables, all embedded for offline reading.',
-    fn6_5:'187 annotated references with 29 verified DOIs and 12 PMIDs.',
-    fn7_1:'Three-rights diagnosis, five-element grammar, and a five-level model.',
-    fn7_2:'The problem is not intensity but the loss of setting, stopping, and purpose rights.',
-    fn7_3:'Depth topics: neuroendocrine mechanisms, dose-response, intervention comparison, case analysis.',
-    fn7_4:'16 concept figures and 17 tables spanning body to culture.',
-    fn7_5:'183 annotated references and four ethical gates against victim-blaming.'
-    g1:'Preface + 6 parts, 22 chapters + epilogue + references + index.',
-    g2:'Six parts: introduction / kinds of emotion / evolutionary sequence / social functions / development and differences / mental health and the future.',
-    g3:'Core question: why emotion deserves an evolutionary history, and how it shapes — and strains — modern mental life.'
-  }
-};
-</script>
-</head>
-<body>
-
-<nav class="nav"><div class="wrap nav-in">
-  <a class="logo" href="../index.html"><span class="logo-mark">脑</span><span>张脑子<small data-i18n="site_sub">ZHANGNAOZI · PERSONAL SITE</small></span></a>
-  <div class="nav-links">
-    <a href="../index.html" data-i18n="nav_home">首页</a>
-    <a href="../brain/index.html" data-i18n="nav_website">网站</a>
-    <a href="index.html" class="active" data-i18n="nav_books">书库</a>
-    <a href="../software/index.html" data-i18n="nav_software">软件开发</a>
-    <a href="../hardware/index.html" data-i18n="nav_hardware">硬件开发</a>
-    <a href="../business/index.html" data-i18n="nav_business">商业思路</a>
-  </div>
-  <div class="nav-tools">
-    <button class="tool" data-theme-toggle>☾ 深色</button>
-    <button class="tool lang-toggle" data-lang-toggle aria-label="Switch to English"><span class="zh">EN</span><span class="en">中</span></button>
-    <button class="menu-btn" data-menu aria-label="menu">☰</button>
-  </div>
-</div></nav>
-
-<div class="page-head"><div class="wrap">
-  <span class="eyebrow" data-i18n="lib_eyebrow">私人书库</span>
-  <h1 data-i18n="lib_h">我的书架</h1>
-  <p data-i18n="lib_p">像 Kindle 一样：封面、书架、翻开来读。所有书都能在浏览器里直接读完。</p>
-</div></div>
-
-<section class="section library"><div class="wrap">
-  <div class="lib-bar">
-    <div><h2 data-i18n="lib_count">7 本已上架</h2><span class="muted" style="font-size:12px" data-i18n="lib_sort">最近添加</span></div>
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <span class="aa-pill">🅰️ <span data-i18n="aa">Aa 阅读外观</span>
-        <button class="tool" id="aa-white" style="padding:2px 7px;font-size:11px" data-i18n="aa_white">白</button>
-        <button class="tool" id="aa-sepia" style="padding:2px 7px;font-size:11px" data-i18n="aa_sepia">羊皮纸</button>
-        <button class="tool" id="aa-dark" style="padding:2px 7px;font-size:11px" data-i18n="aa_dark">夜</button>
-      </span>
-      <div class="view-switch">
-        <button id="view-grid" class="on" data-i18n="view_grid">网格</button>
-        <button id="view-list" data-i18n="view_list">列表</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="shelf-line"></div>
-  <div id="book-grid" class="book-grid">
-    <a class="book-card" href="psychology-is-a-way-of-life/index.html">
-      <div class="cover"><div class="ct" data-i18n-html="b1_cover">心理学<br>是一种<br>生活方式</div><div class="cb" data-i18n="b1_author">坎总 · hy4flash 合著</div></div>
-      <h3 data-i18n="b1_title">心理学是一种生活方式</h3>
-      <div class="by" data-i18n="b1_author">坎总 · hy4flash 合著</div>
-      <div class="meta-line" data-i18n="b1_meta">28 章 · 31 张图表 · 10.5 万字</div>
-    </a>
-    <a class="book-card" href="huiganjue/index.html">
-      <div class="cover"><div class="ct" data-i18n-html="b2_cover">回到<br>感觉</div><div class="cb" data-i18n="b2_author">坎总 · DeepSeek 合著</div></div>
-      <h3 data-i18n="b2_title">回到感觉</h3>
-      <div class="by" data-i18n="b2_author">坎总 · DeepSeek 合著</div>
-      <div class="meta-line" data-i18n="b2_meta">序章 + 六部分 21 章 · 14 张图表 · 11.7 万字</div>
-    </a>
-    <a class="book-card" href="city-stories/index.html">
-      <div class="cover"><div class="ct" data-i18n-html="b3_cover">一座城<br>一个<br>故事</div><div class="cb" data-i18n="b3_author">张脑子</div></div>
-      <h3 data-i18n="b3_title">一座城 一个故事</h3>
-      <div class="by" data-i18n="b3_author">张脑子</div>
-      <div class="meta-line" data-i18n="b3_meta">序章 + 34 城 · 59.8 万字符源</div>
-    </a>
-    <a class="book-card" href="emotion-evolution/index.html">
-      <div class="cover"><div class="ct" data-i18n-html="b4_cover">情绪的<br>进化</div><div class="cb" data-i18n="b4_author">张脑子</div></div>
-      <h3 data-i18n="b4_title">情绪的进化</h3>
-      <div class="by" data-i18n="b4_author">张脑子</div>
-      <div class="meta-line" data-i18n="b4_meta">22 章 · 14 张图表</div>
-    </a>
-    <a class="book-card" href="giving-and-getting/index.html">
-      <div class="cover"><div class="ct" data-i18n-html="b5_cover">情绪<br>收支</div><div class="cb" data-i18n="b5_author">坎总 著</div></div>
-      <h3 data-i18n="b5_title">情绪收支</h3>
-      <div class="by" data-i18n="b5_author">坎总 著</div>
-      <div class="meta-line" data-i18n="b5_meta">十二章 · 九图 · 1.93万字</div>
-    </a>
-    <a class="book-card" href="zhutiguan/index.html">
-      <div class="cover"><div class="ct" data-i18n-html="b6_cover">主体<br>观</div><div class="cb" data-i18n="b6_author">坎总 著</div></div>
-      <h3 data-i18n="b6_title">主体观</h3>
-      <div class="by" data-i18n="b6_author">坎总 著</div>
-      <div class="meta-line" data-i18n="b6_meta">序论+五卷+终论+深度专题 · 23幅图8张表 · 3.2万字</div>
-    </a>
-    <a class="book-card" href="active-tension/index.html">
-      <div class="cover"><div class="ct" data-i18n-html="b7_cover">主动<br>紧张</div><div class="cb" data-i18n="b7_author">坎总 著</div></div>
-      <h3 data-i18n="b7_title">主动紧张</h3>
-      <div class="by" data-i18n="b7_author">坎总 著</div>
-      <div class="meta-line" data-i18n="b7_meta">理念框架+五层模型+深度专题 · 16幅图17张表 · 全书稿</div>
-    </a>
-  </div>
-
-  <div id="book-list" class="book-list" style="display:none">
-    <a class="book-row" href="psychology-is-a-way-of-life/index.html">
-      <div class="mini-cover"></div>
-      <div style="flex:1;min-width:0">
-        <h3 data-i18n="b1_title">心理学是一种生活方式</h3>
-        <div class="muted" style="font-size:12px" data-i18n="b1_author">坎总 · hy4flash 合著</div>
-        <div class="muted" style="font-size:11.5px" data-i18n="b1_meta">28 章 · 31 张图表 · 10.5 万字</div>
-      </div>
-      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
-    </a>
-    <a class="book-row" href="huiganjue/index.html">
-      <div class="mini-cover"></div>
-      <div style="flex:1;min-width:0">
-        <h3 data-i18n="b2_title">回到感觉</h3>
-        <div class="muted" style="font-size:12px" data-i18n="b2_author">坎总 · DeepSeek 合著</div>
-        <div class="muted" style="font-size:11.5px" data-i18n="b2_meta">序章 + 六部分 21 章 · 14 张图表 · 11.7 万字</div>
-      </div>
-      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
-    </a>
-    <a class="book-row" href="city-stories/index.html">
-      <div class="mini-cover"></div>
-      <div style="flex:1;min-width:0">
-        <h3 data-i18n="b3_title">一座城 一个故事</h3>
-        <div class="muted" style="font-size:12px" data-i18n="b3_author">张脑子</div>
-        <div class="muted" style="font-size:11.5px" data-i18n="b3_meta">序章 + 34 城 · 59.8 万字符源</div>
-      </div>
-      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
-    </a>
-    <a class="book-row" href="emotion-evolution/index.html">
-      <div class="mini-cover"></div>
-      <div style="flex:1;min-width:0">
-        <h3 data-i18n="b4_title">情绪的进化</h3>
-        <div class="muted" style="font-size:12px" data-i18n="b4_author">张脑子</div>
-        <div class="muted" style="font-size:11.5px" data-i18n="b4_meta">22 章 · 14 张图表</div>
-      </div>
-      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
-    </a>
-    <a class="book-row" href="giving-and-getting/index.html">
-      <div class="mini-cover"></div>
-      <div style="flex:1;min-width:0">
-        <h3 data-i18n="b5_title">情绪收支</h3>
-        <div class="muted" style="font-size:12px" data-i18n="b5_author">坎总 著</div>
-        <div class="muted" style="font-size:11.5px" data-i18n="b5_meta">十二章 · 九图 · 1.93万字</div>
-      </div>
-      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
-    </a>
-    <a class="book-row" href="zhutiguan/index.html">
-      <div class="mini-cover"></div>
-      <div style="flex:1;min-width:0">
-        <h3 data-i18n="b6_title">主体观</h3>
-        <div class="muted" style="font-size:12px" data-i18n="b6_author">坎总 著</div>
-        <div class="muted" style="font-size:11.5px" data-i18n="b6_meta">序论+五卷+终论+深度专题 · 23幅图8张表 · 3.2万字</div>
-      </div>
-      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
-    </a>
-    <a class="book-row" href="active-tension/index.html">
-      <div class="mini-cover"></div>
-      <div style="flex:1;min-width:0">
-        <h3 data-i18n="b7_title">主动紧张</h3>
-        <div class="muted" style="font-size:12px" data-i18n="b7_author">坎总 著</div>
-        <div class="muted" style="font-size:11.5px" data-i18n="b7_meta">理念框架+五层模型+深度专题 · 16幅图17张表 · 全书稿</div>
-      </div>
-      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
-    </a>
-  </div>
-
-  <div class="reader-note"><span style="font-size:18px">🅰️</span><div><b data-i18n="note_title">阅读提示：</b> <span data-i18n="note">本书为单文件 HTML，31 张图表全部内嵌，可离线保存。正文包含可折叠目录、阅读进度条与章节内导航；手机与电脑都能读。</span></div></div>
-</div></section>
-
-<section class="section"><div class="wrap narrow">
-  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b1_title">心理学是一种生活方式</h2><p data-i18n="b1_desc">心理学不是一门学问，而是一套可以过出来的生活方式。</p></div>
-  <div class="card">
-    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
-    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="d1">序章 + 六编 28 章 + 30 天心理生活实验 + 四个附录。</p></div>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d2">贯穿主线：看见 → 读懂 → 选择 → 行动。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d3">三位贯穿人物：阿岚、老周、小满，从第一编走到第六编。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d4">第四编集中呈现应激、创伤、哀伤、不确定性恐惧与危机现场心理急救。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d5">第五编回到中国语境：关系中的自我、传统智慧、面子与人情、本土化研究路径。</p>
-    <div style="margin-top:24px"><a class="btn btn-primary" href="psychology-is-a-way-of-life/index.html" data-i18n="read">开始阅读 →</a></div>
-  </div>
-</div></section>
-
-<section class="section"><div class="wrap narrow">
-  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b2_title">回到感觉</h2><p data-i18n="b2_desc">人的抽象能力在增长，心理困扰也在增长——这两件事是同一件事的两面。</p></div>
-  <div class="card">
-    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
-    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="e1">序章 + 六部分 21 章 + 结语 + 三个附录。</p></div>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e2">贯穿框架：个体 → 家庭 → 群体 → 组织 → 文明 → 综合。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e3">一个贯穿人物：周远。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e4">第二十章专设一节「什么证据会推翻这个模型」。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e5">第二十一章四个案例全部来自一线现场。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e6">附一节使用边界。</p>
-    <div style="margin-top:24px"><a class="btn btn-primary" href="huiganjue/index.html" data-i18n="read">开始阅读 →</a></div>
-  </div>
-</div></section>
-
-<section class="section"><div class="wrap narrow">
-  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b3_title">一座城 一个故事</h2><p data-i18n="b3_desc">以城市为单元，把一座城的名字、性格与来处讲成一个记得住的故事。</p></div>
-  <div class="card">
-    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
-    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="f1">序章 + 34 座城市 + 后记「三招记忆法」。</p></div>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="f2">每城三件套：地理小卡片、故事主菜、记忆钩子。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="f3">覆盖北京、宁夏、新疆、香港、澳门、台湾等地。</p>
-    <div style="margin-top:24px"><a class="btn btn-primary" href="city-stories/index.html" data-i18n="read">开始阅读 →</a></div>
-  </div>
-</div></section>
-
-<section class="section"><div class="wrap narrow">
-  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b4_title">情绪的进化</h2><p data-i18n="b4_desc">从演化视角梳理情绪的来处、分类、次序与现代代价。</p></div>
-  <div class="card">
-    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
-    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="g1">作者序 + 前言 + 六部分 22 章 + 结语 + 参考文献 + 主题索引。</p></div>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="g2">六部分：导论 / 情绪种类 / 进化序列 / 社会功能 / 发展与个体差异 / 心理健康与未来。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="g3">核心问题：情绪为何值得一部进化史，以及它如何塑造现代人。</p>
-    <div style="margin-top:24px"><a class="btn btn-primary" href="emotion-evolution/index.html" data-i18n="read">开始阅读 →</a></div>
-  </div>
-</div></section>
-
-<section class="section"><div class="wrap narrow">
-  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b5_title">情绪收支</h2><p data-i18n="b5_desc">心理健康的真谛是情绪收支的平衡；从亚里士多德的中道到韦伯的铁笼，追问压力与快乐的个人与时代根源。</p></div>
-  <div class="card">
-    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
-    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn5_1">十二章正文，从购物车到情绪经济与疗愈经济，追问压力、快乐与时代。</p></div>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn5_2">核心论点：输入与输出的动态平衡是心理健康的底层机制。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn5_3">新增「中道与自控」哲学章与「铁笼与附近」社会学章。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn5_4">九张白底学术风图表、32 条可核验文献，全部内嵌可离线阅读。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn5_5">每章配场景、边读边测与一句话小结，附一周能量账本，可复制使用。</p>
-    <div style="margin-top:24px"><a class="btn btn-primary" href="giving-and-getting/index.html" data-i18n="read">开始阅读 →</a></div>
-  </div>
-</div></section>
-
-<section class="section"><div class="wrap narrow">
-  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b6_title">主体观</h2><p data-i18n="b6_desc">主动不是性格特质，而是主体在因果链条中的位置——从主体性哲学到机会结构的四层实践框架。</p></div>
-  <div class="card">
-    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
-    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn6_1">全书 22 章：序论、五卷、终论与四章深度专题。</p></div>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn6_2">核心命题：主动不是性格特质，而是主体在因果链条中的位置。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn6_3">新增四章硬内容：预测加工、承认操作化、机会结构测量、行为遗传学。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn6_4">23 幅概念图与 8 张数据表，图表全部内嵌可离线阅读。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn6_5">187 条分层书目，含 29 条 DOI 与 12 条 PMID 可核验标识。</p>
-    <div style="margin-top:24px"><a class="btn btn-primary" href="zhutiguan/index.html" data-i18n="read">开始阅读 →</a></div>
-  </div>
-</div></section>
-
-<section class="section"><div class="wrap narrow">
-  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b7_title">主动紧张</h2><p data-i18n="b7_desc">问题不是压力太大，而是设定权、终止权与目的权的失落——一套有剂量、可终止、指向明确的张力应对框架。</p></div>
-  <div class="card">
-    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
-    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn7_1">三权诊断、五要素操作语法与五层递进模型。</p></div>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn7_2">核心命题：张力的问题不在强度，而在设定权、终止权与目的权的失落。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn7_3">第五部分深度专题：神经内分泌机制、剂量—反应、干预方案比较与案例剖析。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn7_4">16 幅概念图与 17 张表，覆盖身体到社会文化五个层级。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn7_5">183 条分层书目与四道伦理闸门，明确禁止把结构问题改写为个人责任。</p>
-    <div style="margin-top:24px"><a class="btn btn-primary" href="active-tension/index.html" data-i18n="read">开始阅读 →</a></div>
-  </div>
-</div></section>
-
-<footer><div class="wrap">
-  <div class="foot-grid">
-    <div><h4>📚 <span data-i18n="nav_books">书库</span></h4><p style="opacity:.7;margin:0" data-i18n="footer_slogan">把想法做成东西，把日子过成作品。</p></div>
-    <div><h4 data-i18n="footer_modules">站点模块</h4><ul>
-      <li><a href="../brain/index.html" data-i18n="nav_website">网站</a></li><li><a href="index.html" data-i18n="nav_books">书库</a></li>
-      <li><a href="../software/index.html" data-i18n="nav_software">软件开发</a></li><li><a href="../hardware/index.html" data-i18n="nav_hardware">硬件开发</a></li>
-      <li><a href="../business/index.html" data-i18n="nav_business">商业思路</a></li></ul></div>
-    <div><h4 data-i18n="footer_elsewhere">Elsewhere</h4><ul><li><a href="https://github.com/zhangnaozi119">GitHub</a></li><li><a href="mailto:284530777@qq.com">Email</a></li></ul></div>
-  </div>
-  <div class="foot-bottom"><span>© 2026 <span data-i18n="foot_made">坎总 · 与 AI 合著</span></span><span data-i18n="foot_rights">保留所有权利</span></div>
-</div></footer>
-
-<script src="../_assets/site.js"></script>
-<script>
-function ready(fn){ document.readyState==='loading' ? document.addEventListener('DOMContentLoaded',fn) : fn(); }
-ready(function(){
-  var grid=document.getElementById('book-grid'), list=document.getElementById('book-list');
-  var gb=document.getElementById('view-grid'), lb=document.getElementById('view-list');
-  function setView(v){
-    grid.style.display = v==='grid'?'grid':'none';
-    list.style.display = v==='list'?'flex':'none';
-    gb.classList.toggle('on', v==='grid'); lb.classList.toggle('on', v==='list');
-  }
-  gb.onclick=function(){setView('grid')}; lb.onclick=function(){setView('list')};
-  document.querySelectorAll('[data-i18n-html]').forEach(function(el){
-    function upd(d){ var v=d[el.getAttribute('data-i18n-html')]; if(v!==undefined) el.innerHTML=v; }
-    upd(window.ZN.dict(window.ZN.lang()));
-    document.addEventListener('langchange',function(e){upd(e.detail.dict)});
-  });
-  function theme(t){ document.documentElement.setAttribute('data-theme',t); localStorage.setItem('zn-theme',t); }
-  document.getElementById('aa-white').onclick=function(){theme('light')};
-  document.getElementById('aa-sepia').onclick=function(){theme('light');document.documentElement.style.setProperty('--bg','#F4ECD8')};
-  document.getElementById('aa-dark').onclick=function(){theme('dark');document.documentElement.style.removeProperty('--bg')};
-});
-</script>
-<script>
-(function () {
-  var TITLES = {
-    'active-tension': ['主动紧张', 'Active Tension'],
-    'zhutiguan': ['主体观', 'On Agency'],
-    'giving-and-getting': ['情绪收支', 'The Emotional Ledger'],
-    'huiganjue': ['回到感觉', 'Back to Feeling'],
-    'city-stories': ['一座城 一个故事', 'A City, A Story'],
-    'emotion-evolution': ['情绪的进化', 'The Evolution of Emotion'],
-    'psychology-is-a-way-of-life': ['心理学是一种生活方式', 'Psychology Is a Way of Life']
-  };
-  function en() { try { return window.ZN && window.ZN.lang && window.ZN.lang() === 'en'; } catch (e) { return false; } }
-  function getPos(slug) { try { return JSON.parse(localStorage.getItem('zn:pos:' + slug) || 'null'); } catch (e) { return null; } }
-  function noteCount(slug) { try { var a = JSON.parse(localStorage.getItem('zn:notes:' + slug) || '[]'); return a && a.length ? a.length : 0; } catch (e) { return 0; } }
-  function ago(ts) {
-    var m = Math.round((Date.now() - ts) / 60000);
-    if (en()) return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago';
-    return m < 1 ? '刚刚' : m < 60 ? m + ' 分钟前' : m < 1440 ? Math.round(m / 60) + ' 小时前' : Math.round(m / 1440) + ' 天前';
-  }
-  function slugOf(href) { for (var k in TITLES) { if (href.indexOf(k) > -1) return k; } return ''; }
-  function track(p, small) {
-    var wrap = document.createElement('div');
-    wrap.className = 'zn-prog';
-    wrap.style.cssText = 'margin-top:' + (small ? '6px' : '9px');
-    var t = document.createElement('div');
-    t.style.cssText = 'height:4px;border-radius:2px;overflow:hidden;background:rgba(128,128,128,.22)';
-    var f = document.createElement('i');
-    f.style.cssText = 'display:block;height:100%;width:' + p + '%;background:var(--accent,#8B2635)';
-    t.appendChild(f);
-    var lab = document.createElement('div');
-    lab.style.cssText = 'font-size:11px;line-height:1.7;color:var(--ink-2,#8B7A6A);margin-top:4px';
-    lab.textContent = en() ? p + '% read' : '读到 ' + p + '%';
-    wrap.appendChild(t);
-    wrap.appendChild(lab);
-    return wrap;
-  }
-  function paintStrip(latest) {
-    var old = document.getElementById('zn-continue');
-    if (old && old.parentNode) old.parentNode.removeChild(old);
-    if (!latest) return;
-    var t = TITLES[latest.slug] || ['', ''];
-    var strip = document.createElement('div');
-    strip.id = 'zn-continue';
-    strip.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;' +
-      'border:1px solid var(--line,rgba(139,38,53,.18));border-radius:12px;padding:14px 18px;margin:0 0 18px;' +
-      'background:rgba(139,38,53,.05)';
-    var left = document.createElement('div');
-    var eye = document.createElement('div');
-    eye.style.cssText = 'font-size:11px;letter-spacing:.14em;color:var(--ink-2,#8B7A6A)';
-    eye.textContent = en() ? 'CONTINUE READING' : '继 续 阅 读';
-    var name = document.createElement('div');
-    name.style.cssText = 'font-size:15px;font-weight:700;margin-top:4px';
-    name.textContent = en() ? t[1] : t[0];
-    var meta = document.createElement('div');
-    meta.style.cssText = 'font-size:12px;color:var(--ink-2,#8B7A6A);margin-top:3px';
-    meta.textContent = (en() ? latest.p + '% · ' : '已读 ' + latest.p + '% · ') + ago(latest.t);
-    left.appendChild(eye);
-    left.appendChild(name);
-    left.appendChild(meta);
-    var go = document.createElement('a');
-    go.className = 'btn btn-primary';
-    go.href = latest.slug + '/index.html';
-    go.style.cssText = 'padding:9px 16px;font-size:12.5px;white-space:nowrap';
-    go.textContent = en() ? 'Pick up →' : '接着读 →';
-    strip.appendChild(left);
-    strip.appendChild(go);
-    var anchor = document.querySelector('.shelf-line') || document.getElementById('book-grid');
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(strip, anchor);
-  }
-  function render() {
-    var latest = null;
-    var cards = document.querySelectorAll('a.book-card, a.book-row');
-    for (var i = 0; i < cards.length; i++) {
-      var a = cards[i];
-      var slug = slugOf(a.getAttribute('href') || '');
-      if (!slug) continue;
-      var old = a.querySelector('.zn-prog');
-      if (old && old.parentNode) old.parentNode.removeChild(old);
-      var oldNote = a.querySelector('.zn-notes');
-      if (oldNote && oldNote.parentNode) oldNote.parentNode.removeChild(oldNote);
-      var host = a.classList.contains('book-row') ? a.querySelector('div') : a;
-      var nn = noteCount(slug);
-      if (nn > 0 && host) {
-        var nb = document.createElement('div');
-        nb.className = 'zn-notes';
-        nb.style.cssText = 'margin-top:6px;font-size:11px;color:var(--ink-2,#8B7A6A);' +
-          'display:inline-block;padding:2px 8px;border:1px solid var(--line,rgba(139,38,53,.18));' +
-          'border-radius:10px;background:rgba(139,38,53,.05)';
-        nb.textContent = en() ? nn + ' notes' : nn + ' 条笔记';
-        host.appendChild(nb);
-      }
-      var pos = getPos(slug);
-      var btn = a.querySelector('.btn-primary');
-      if (!pos || !(pos.p > 2)) {
-        if (btn) btn.textContent = en() ? 'Start reading →' : '开始阅读 →';
-        continue;
-      }
-      if (host) host.appendChild(track(pos.p, a.classList.contains('book-row')));
-      if (btn) btn.textContent = en() ? 'Continue →' : '继续阅读 →';
-      if (!latest || pos.t > latest.t) latest = { slug: slug, p: pos.p, t: pos.t };
-    }
-    paintStrip(latest);
-  }
-  function boot() {
-    render();
-    document.addEventListener('langchange', render);
-    window.addEventListener('storage', render);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
-})();
-</script>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>书库 · 长脑子</title>
+<meta name="description" content="Kindle 风格的私人书库——中英简介列表，所有书可在线读完。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%238B2635'/><text x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='serif' font-weight='bold'>书</text></svg>">
+<link rel="stylesheet" href="../_assets/site.css">
+<style>
+  /* 书架书名在深色主题下对比不足，显式取正文墨色 */
+  .book-card h3, .book-row h3 { color: var(--ink); }
+  .book-card .zn-prog i { transition: width .3s ease; }
+</style>
+<script>
+window.PAGE_DICT = {
+  zh:{
+    page_title:'书库 · 长脑子',
+    lib_eyebrow:'私人书库', lib_h:'我的书架', lib_p:'像 Kindle 一样：封面、书架、翻开来读。所有书都能在浏览器里直接读完。',
+    lib_count:'7 本已上架', lib_sort:'最近添加',
+    b1_title:'心理学是一种生活方式', b1_author:'伐檀 · hy4flash 合著', b1_meta:'28 章 · 31 张图表 · 10.5 万字',
+    b1_desc:'心理学不是一门学问，而是一套可以过出来的生活方式。从与自己相处、与他人相处，到与痛苦相处、在中国语境里重新理解自己。',
+    b1_cover:'心理学<br>是一种<br>生活方式',
+    b2_title:'回到感觉', b2_author:'伐檀 · DeepSeek 合著', b2_meta:'序章 + 六部分 21 章 · 14 张图表 · 11.7 万字',
+    b2_desc:'人的抽象能力在增长，心理困扰也在增长——这两件事是同一件事的两面。痛苦没有变多，是它换了一种表达形态。',
+    b2_cover:'回到<br>感觉', b2_sub:'内耗与落地',
+    b3_title:'一座城 一个故事', b3_author:'长脑子', b3_meta:'序章 + 34 城 · 59.8 万字字符源',
+    b3_desc:'以城市为单元，用地理小卡片、故事主菜与记忆钩子，把一座城的名字、性格与来处讲成一个记得住的故事。',
+    b3_cover:'一座城<br>一个<br>故事', b3_sub:'城市记忆',
+    b4_title:'情绪的进化', b4_author:'长脑子', b4_meta:'作者序 + 前言 + 六部分 22 章 · 14 张图表 · 203 万字符源',
+    b4_desc:'从演化视角梳理情绪：它为何存在、如何分类、按什么次序登场，以及进化错配如何代价性地作用于现代心理健康。',
+    b4_cover:'情绪的<br>进化', b4_sub:'演化视角',
+    b5_title:'情绪收支', b5_author:'伐檀 著', b5_meta:'十二章 · 九图 · 1.93万字',
+    b5_desc:'心理健康的真谛是情绪收支的平衡；从亚里士多德的中道到韦伯的铁笼，追问压力与快乐的个人与时代根源。',
+    b5_cover:'情绪<br>收支', b5_sub:'心理健康的输入—输出平衡论',
+    b6_title:'主体观', b6_author:'伐檀 著', b6_meta:'序论+五卷+终论+深度专题 · 23幅图8张表 · 3.2万字',
+    b6_desc:'主动不是性格特质，而是主体在因果链条中的位置——从主体性哲学到机会结构的四层实践框架。',
+    b6_cover:'主体<br>观', b6_sub:'《主动紧张》续作：主体位置的生成条件',
+    b7_title:'主动紧张', b7_author:'伐檀 著', b7_meta:'理念框架+五层模型+深度专题 · 16幅图17张表 · 全书稿',
+    b7_desc:'问题不是压力太大，而是设定权、终止权与目的权的失落——一套有剂量、可终止、指向明确的张力应对框架。',
+    b7_cover:'主动<br>紧张', b7_sub:'从身体到社会文化的张力主权',
+    read:'开始阅读 →', details:'书籍详情',
+    note_title:'阅读提示', note:'七本书都是单文件 HTML，图表全部内嵌，可离线保存。正文含目录、进度记录与章节跳转；手机与电脑都能读。',
+    aa:'Aa 阅读外观', aa_white:'白', aa_sepia:'羊皮纸', aa_dark:'夜',
+    detail_about:'关于这本书', detail_structure:'结构', detail_toc:'目录速览',
+    d1:'序章 + 六编 28 章 + 30 天心理生活实验 + 四个附录。',
+    d2:'贯穿主线：看见 → 读懂 → 选择 → 行动。',
+    d3:'三位贯穿人物：阿岚、老周、小满，从第一编走到第六编。',
+    d4:'第四编集中呈现应激、创伤、哀伤、不确定性恐惧与危机现场心理急救。',
+    d5:'第五编回到中国语境：关系中的自我、传统智慧、面子与人情、本土化研究路径。',
+    e1:'序章 + 六部分 21 章 + 结语 + 三个附录：识别信号与转介路径、21 天落地协议表、落地六维观察表。',
+    e2:'贯穿框架：个体 → 家庭 → 群体 → 组织 → 文明 → 综合，六个尺度共用一套机制描述。',
+    e3:'一个贯穿人物：周远。从会议室里汇报卡壳的三秒，走到行业惯例里的一句“坏消息要带方案”。',
+    e4:'第二十章专设一节「什么证据会推翻这个模型」，写明五类可证伪条件。',
+    e5:'第二十一章四个案例全部来自一线现场。没有一个是成功案例，只有“能过下去”的案例。',
+    e6:'附一节使用边界：不把感觉浪漫化、不把层级说成对立、不承诺疗效、不美化原始。',
+    f1:'序章 + 34 座城市 + 后记「三招记忆法」。',
+    f2:'每城三件套：地理小卡片、故事主菜、记忆钩子。',
+    f3:'覆盖北京、宁夏、新疆、香港、澳门、台湾等地。',
+    fn5_1:'十二章正文，从购物车到情绪经济与疗愈经济，追问压力、快乐与时代。',
+    fn5_2:'核心论点：输入与输出的动态平衡是心理健康的底层机制。',
+    fn5_3:'新增「中道与自控」哲学章与「铁笼与附近」社会学章。',
+    fn5_4:'九张白底学术风图表、32 条可核验文献，全部内嵌可离线阅读。',
+    fn5_5:'每章配场景、边读边测与一句话小结，附一周能量账本，可复制使用。',
+    fn6_1:'全书 22 章：序论、五卷、终论与四章深度专题。',
+    fn6_2:'核心命题：主动不是性格特质，而是主体在因果链条中的位置。',
+    fn6_3:'新增四章硬内容：预测加工、承认操作化、机会结构测量、行为遗传学。',
+    fn6_4:'23 幅概念图与 8 张数据表，图表全部内嵌可离线阅读。',
+    fn6_5:'187 条分层书目，含 29 条 DOI 与 12 条 PMID 可核验标识。',
+    fn7_1:'三权诊断、五要素操作语法与五层递进模型。',
+    fn7_2:'核心命题：张力的问题不在强度，而在设定权、终止权与目的权的失落。',
+    fn7_3:'第五部分深度专题：神经内分泌机制、剂量—反应、干预方案比较与案例剖析。',
+    fn7_4:'16 幅概念图与 17 张表，覆盖身体到社会文化五个层级。',
+    fn7_5:'183 条分层书目与四道伦理闸门，明确禁止把结构问题改写为个人责任。'
+    g1:'作者序 + 前言 + 六部分 22 章 + 结语 + 参考文献 + 主题索引。',
+    g2:'六部分：导论 / 情绪种类 / 进化序列 / 社会功能 / 发展与个体差异 / 心理健康与未来。',
+    g3:'核心问题：情绪为何值得一部进化史，以及它如何塑造也更现代人的心理。'
+  },
+  en:{
+    page_title:'Library · Chang Naozi',
+    lib_eyebrow:'Private library', lib_h:'My bookshelf', lib_p:'Just like a Kindle: covers, a shelf, and a book to open. Everything reads in the browser.',
+    lib_count:'7 titles', lib_sort:'Recently added',
+    b1_title:'Psychology Is a Way of Life', b1_author:'By Fatan & hy4flash', b1_meta:'28 chapters · 31 figures · 105k characters',
+    b1_desc:'Psychology is not a subject to study but a way to live. From being with yourself and others, to living with pain, and rereading yourself in a Chinese context.',
+    b1_cover:'Psychology<br>is a Way<br>of Life',
+    b2_title:'Back to Feeling', b2_author:'By Fatan & DeepSeek', b2_meta:'Prologue + 6 parts, 21 chapters · 14 figures · 117k characters',
+    b2_desc:'Abstraction grows, and so does psychological distress — two sides of the same coin. Pain did not increase; it changed the form in which it speaks.',
+    b2_cover:'Back<br>to<br>Feeling', b2_sub:'Friction and Grounding',
+    b3_title:'A City, A Story', b3_author:'By Chang Naozi', b3_meta:'Prologue + 34 cities · 598k characters',
+    b3_desc:'One city at a time: geography cards, the main story, and memory hooks that make a place and its name stick.',
+    b3_cover:'A City<br>A Story', b3_sub:'City memory',
+    b4_title:'The Evolution of Emotion', b4_author:'By Chang Naozi', b4_meta:'Preface + 6 parts, 22 chapters · 14 figures · 2.03m characters',
+    b4_desc:'An evolutionary account of emotion: why it exists, how it is classified, the order in which it appears, and the cost of mismatch on modern mental health.',
+    b4_cover:'The<br>Evolution<br>of Emotion', b4_sub:'Evolutionary view',
+    b5_title:'The Emotional Ledger', b5_author:'By Fatan', b5_meta:'12 chapters · 9 figures · 19.3k chars',
+    b5_desc:'Mental health is a flexible balance of emotional giving and getting, traced from Aristotle’s golden mean to Weber’s iron cage.',
+    b5_cover:'Emotional<br>Ledger', b5_sub:'The Input-Output Balance of Mental Health',
+    b6_title:'On Agency', b6_author:'By Fatan', b6_meta:'Intro+5 volumes+4 depth chapters · 23 figs · 32k chars',
+    b6_desc:'Agency is not a trait but a position in the causal chain — a four-layer framework from philosophy to institutions.',
+    b6_cover:'On<br>Agency', b6_sub:'Sequel to Active Tension',
+    b7_title:'Active Tension', b7_author:'By Fatan', b7_meta:'Framework+5 levels+depth topics · 16 figs · full manuscript',
+    b7_desc:'The problem is not too much stress but the loss of three rights — a dosed, stoppable, purposeful framework for tension.',
+    b7_cover:'Active<br>Tension', b7_sub:'From body to culture',
+    read:'Start reading →', details:'Book details',
+    note_title:'Reading notes', note:'All seven books are single HTML files with every figure embedded — save them for offline reading. Each includes contents, reading-position tracking, and chapter navigation.',
+    aa:'Aa appearance', aa_white:'White', aa_sepia:'Sepia', aa_dark:'Night',
+    detail_about:'About this book', detail_structure:'Structure', detail_toc:'At a glance',
+    d1:'Prologue + six parts, 28 chapters + a 30-day experiment + four appendices.',
+    d2:'Through-line: See → Understand → Choose → Act.',
+    d3:'Three recurring characters — Arlan, Lao Zhou, and Xiaoman — walk from part one to part six.',
+    d4:'Part four focuses on stress, trauma, grief, intolerance of uncertainty, and psychological first aid.',
+    d5:'Part five returns to the Chinese context: the relational self, traditional wisdom, face and renqing, and localized research.',
+    e1:'Prologue + six parts, 21 chapters + epilogue + three appendices: warning signs and referral, a 21-day protocol, a six-dimension observation sheet.',
+    e2:'Through-line: individual → family → community → organization → civilization → synthesis, one mechanism described at six scales.',
+    e3:'One recurring figure, Zhou Yuan: from a three-second freeze while reporting in a meeting to an industry habit of never bringing bad news without a plan.',
+    e4:'Chapter 20 devotes a section to what evidence would overturn the model, listing five falsifiability conditions.',
+    e5:'The four cases in chapter 21 all come from fieldwork. None is a success story, only stories of getting by.',
+    e6:'A closing note on limits: no romancing of feeling, no pitting cognition against it, no promise of cure, no idealizing of the primitive.',
+    f1:'Prologue + 34 cities + an afterword on three memory techniques.',
+    f2:'Each city: a geography card, the main story, and a memory hook.',
+    f3:'Covers Beijing, Ningxia, Xinjiang, Hong Kong (China), Macao (China), Taiwan (China), and more.',
+    fn5_1:'Twelve chapters, from the shopping cart to the economies of emotion and healing.',
+    fn5_2:'Core thesis: dynamic balance between input and output underlies mental health.',
+    fn5_3:'New chapters on the philosophical golden mean and the sociological roots of imbalance.',
+    fn5_4:'Nine academic-style figures and 32 verifiable references, all embedded for offline use.',
+    fn5_5:'Each chapter opens with a scene, a self-check and a one-line takeaway; includes a copyable weekly energy ledger.',
+    fn6_1:'22 chapters: intro, five volumes, conclusion, and four depth chapters.',
+    fn6_2:'Core thesis: agency is a position in the causal chain, not a trait.',
+    fn6_3:'Four new chapters: predictive processing, recognition, opportunity structure, behavior genetics.',
+    fn6_4:'23 concept figures and 8 tables, all embedded for offline reading.',
+    fn6_5:'187 annotated references with 29 verified DOIs and 12 PMIDs.',
+    fn7_1:'Three-rights diagnosis, five-element grammar, and a five-level model.',
+    fn7_2:'The problem is not intensity but the loss of setting, stopping, and purpose rights.',
+    fn7_3:'Depth topics: neuroendocrine mechanisms, dose-response, intervention comparison, case analysis.',
+    fn7_4:'16 concept figures and 17 tables spanning body to culture.',
+    fn7_5:'183 annotated references and four ethical gates against victim-blaming.'
+    g1:'Preface + 6 parts, 22 chapters + epilogue + references + index.',
+    g2:'Six parts: introduction / kinds of emotion / evolutionary sequence / social functions / development and differences / mental health and the future.',
+    g3:'Core question: why emotion deserves an evolutionary history, and how it shapes — and strains — modern mental life.'
+  }
+};
+</script>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap nav-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">脑</span><span>长脑子<small data-i18n="site_sub">CHANGNAOZI · PERSONAL SITE</small></span></a>
+  <div class="nav-links">
+    <a href="../index.html" data-i18n="nav_home">首页</a>
+    <a href="../brain/index.html" data-i18n="nav_website">网站</a>
+    <a href="index.html" class="active" data-i18n="nav_books">书库</a>
+    <a href="../software/index.html" data-i18n="nav_software">软件开发</a>
+    <a href="../hardware/index.html" data-i18n="nav_hardware">硬件开发</a>
+    <a href="../business/index.html" data-i18n="nav_business">商业思路</a>
+  </div>
+  <div class="nav-tools">
+    <button class="tool" data-theme-toggle>☾ 深色</button>
+    <button class="tool lang-toggle" data-lang-toggle aria-label="Switch to English"><span class="zh">EN</span><span class="en">中</span></button>
+    <button class="menu-btn" data-menu aria-label="menu">☰</button>
+  </div>
+</div></nav>
+
+<div class="page-head"><div class="wrap">
+  <span class="eyebrow" data-i18n="lib_eyebrow">私人书库</span>
+  <h1 data-i18n="lib_h">我的书架</h1>
+  <p data-i18n="lib_p">像 Kindle 一样：封面、书架、翻开来读。所有书都能在浏览器里直接读完。</p>
+</div></div>
+
+<section class="section library"><div class="wrap">
+  <div class="lib-bar">
+    <div><h2 data-i18n="lib_count">7 本已上架</h2><span class="muted" style="font-size:12px" data-i18n="lib_sort">最近添加</span></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span class="aa-pill">🅰️ <span data-i18n="aa">Aa 阅读外观</span>
+        <button class="tool" id="aa-white" style="padding:2px 7px;font-size:11px" data-i18n="aa_white">白</button>
+        <button class="tool" id="aa-sepia" style="padding:2px 7px;font-size:11px" data-i18n="aa_sepia">羊皮纸</button>
+        <button class="tool" id="aa-dark" style="padding:2px 7px;font-size:11px" data-i18n="aa_dark">夜</button>
+      </span>
+      <div class="view-switch">
+        <button id="view-grid" class="on" data-i18n="view_grid">网格</button>
+        <button id="view-list" data-i18n="view_list">列表</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shelf-line"></div>
+  <div id="book-grid" class="book-grid">
+    <a class="book-card" href="psychology-is-a-way-of-life/index.html">
+      <div class="cover"><div class="ct" data-i18n-html="b1_cover">心理学<br>是一种<br>生活方式</div><div class="cb" data-i18n="b1_author">伐檀 · hy4flash 合著</div></div>
+      <h3 data-i18n="b1_title">心理学是一种生活方式</h3>
+      <div class="by" data-i18n="b1_author">伐檀 · hy4flash 合著</div>
+      <div class="meta-line" data-i18n="b1_meta">28 章 · 31 张图表 · 10.5 万字</div>
+    </a>
+    <a class="book-card" href="huiganjue/index.html">
+      <div class="cover"><div class="ct" data-i18n-html="b2_cover">回到<br>感觉</div><div class="cb" data-i18n="b2_author">伐檀 · DeepSeek 合著</div></div>
+      <h3 data-i18n="b2_title">回到感觉</h3>
+      <div class="by" data-i18n="b2_author">伐檀 · DeepSeek 合著</div>
+      <div class="meta-line" data-i18n="b2_meta">序章 + 六部分 21 章 · 14 张图表 · 11.7 万字</div>
+    </a>
+    <a class="book-card" href="city-stories/index.html">
+      <div class="cover"><div class="ct" data-i18n-html="b3_cover">一座城<br>一个<br>故事</div><div class="cb" data-i18n="b3_author">长脑子</div></div>
+      <h3 data-i18n="b3_title">一座城 一个故事</h3>
+      <div class="by" data-i18n="b3_author">长脑子</div>
+      <div class="meta-line" data-i18n="b3_meta">序章 + 34 城 · 59.8 万字符源</div>
+    </a>
+    <a class="book-card" href="emotion-evolution/index.html">
+      <div class="cover"><div class="ct" data-i18n-html="b4_cover">情绪的<br>进化</div><div class="cb" data-i18n="b4_author">长脑子</div></div>
+      <h3 data-i18n="b4_title">情绪的进化</h3>
+      <div class="by" data-i18n="b4_author">长脑子</div>
+      <div class="meta-line" data-i18n="b4_meta">22 章 · 14 张图表</div>
+    </a>
+    <a class="book-card" href="giving-and-getting/index.html">
+      <div class="cover"><div class="ct" data-i18n-html="b5_cover">情绪<br>收支</div><div class="cb" data-i18n="b5_author">伐檀 著</div></div>
+      <h3 data-i18n="b5_title">情绪收支</h3>
+      <div class="by" data-i18n="b5_author">伐檀 著</div>
+      <div class="meta-line" data-i18n="b5_meta">十二章 · 九图 · 1.93万字</div>
+    </a>
+    <a class="book-card" href="zhutiguan/index.html">
+      <div class="cover"><div class="ct" data-i18n-html="b6_cover">主体<br>观</div><div class="cb" data-i18n="b6_author">伐檀 著</div></div>
+      <h3 data-i18n="b6_title">主体观</h3>
+      <div class="by" data-i18n="b6_author">伐檀 著</div>
+      <div class="meta-line" data-i18n="b6_meta">序论+五卷+终论+深度专题 · 23幅图8张表 · 3.2万字</div>
+    </a>
+    <a class="book-card" href="active-tension/index.html">
+      <div class="cover"><div class="ct" data-i18n-html="b7_cover">主动<br>紧张</div><div class="cb" data-i18n="b7_author">伐檀 著</div></div>
+      <h3 data-i18n="b7_title">主动紧张</h3>
+      <div class="by" data-i18n="b7_author">伐檀 著</div>
+      <div class="meta-line" data-i18n="b7_meta">理念框架+五层模型+深度专题 · 16幅图17张表 · 全书稿</div>
+    </a>
+  </div>
+
+  <div id="book-list" class="book-list" style="display:none">
+    <a class="book-row" href="psychology-is-a-way-of-life/index.html">
+      <div class="mini-cover"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b1_title">心理学是一种生活方式</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b1_author">伐檀 · hy4flash 合著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b1_meta">28 章 · 31 张图表 · 10.5 万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+    <a class="book-row" href="huiganjue/index.html">
+      <div class="mini-cover"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b2_title">回到感觉</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b2_author">伐檀 · DeepSeek 合著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b2_meta">序章 + 六部分 21 章 · 14 张图表 · 11.7 万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+    <a class="book-row" href="city-stories/index.html">
+      <div class="mini-cover"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b3_title">一座城 一个故事</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b3_author">长脑子</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b3_meta">序章 + 34 城 · 59.8 万字符源</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+    <a class="book-row" href="emotion-evolution/index.html">
+      <div class="mini-cover"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b4_title">情绪的进化</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b4_author">长脑子</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b4_meta">22 章 · 14 张图表</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+    <a class="book-row" href="giving-and-getting/index.html">
+      <div class="mini-cover"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b5_title">情绪收支</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b5_author">伐檀 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b5_meta">十二章 · 九图 · 1.93万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+    <a class="book-row" href="zhutiguan/index.html">
+      <div class="mini-cover"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b6_title">主体观</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b6_author">伐檀 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b6_meta">序论+五卷+终论+深度专题 · 23幅图8张表 · 3.2万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+    <a class="book-row" href="active-tension/index.html">
+      <div class="mini-cover"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b7_title">主动紧张</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b7_author">伐檀 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b7_meta">理念框架+五层模型+深度专题 · 16幅图17张表 · 全书稿</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+  </div>
+
+  <div class="reader-note"><span style="font-size:18px">🅰️</span><div><b data-i18n="note_title">阅读提示：</b> <span data-i18n="note">本书为单文件 HTML，31 张图表全部内嵌，可离线保存。正文包含可折叠目录、阅读进度条与章节内导航；手机与电脑都能读。</span></div></div>
+</div></section>
+
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b1_title">心理学是一种生活方式</h2><p data-i18n="b1_desc">心理学不是一门学问，而是一套可以过出来的生活方式。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="d1">序章 + 六编 28 章 + 30 天心理生活实验 + 四个附录。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d2">贯穿主线：看见 → 读懂 → 选择 → 行动。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d3">三位贯穿人物：阿岚、老周、小满，从第一编走到第六编。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d4">第四编集中呈现应激、创伤、哀伤、不确定性恐惧与危机现场心理急救。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d5">第五编回到中国语境：关系中的自我、传统智慧、面子与人情、本土化研究路径。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="psychology-is-a-way-of-life/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b2_title">回到感觉</h2><p data-i18n="b2_desc">人的抽象能力在增长，心理困扰也在增长——这两件事是同一件事的两面。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="e1">序章 + 六部分 21 章 + 结语 + 三个附录。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e2">贯穿框架：个体 → 家庭 → 群体 → 组织 → 文明 → 综合。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e3">一个贯穿人物：周远。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e4">第二十章专设一节「什么证据会推翻这个模型」。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e5">第二十一章四个案例全部来自一线现场。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e6">附一节使用边界。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="huiganjue/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b3_title">一座城 一个故事</h2><p data-i18n="b3_desc">以城市为单元，把一座城的名字、性格与来处讲成一个记得住的故事。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="f1">序章 + 34 座城市 + 后记「三招记忆法」。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="f2">每城三件套：地理小卡片、故事主菜、记忆钩子。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="f3">覆盖北京、宁夏、新疆、香港、澳门、台湾等地。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="city-stories/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b4_title">情绪的进化</h2><p data-i18n="b4_desc">从演化视角梳理情绪的来处、分类、次序与现代代价。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="g1">作者序 + 前言 + 六部分 22 章 + 结语 + 参考文献 + 主题索引。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="g2">六部分：导论 / 情绪种类 / 进化序列 / 社会功能 / 发展与个体差异 / 心理健康与未来。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="g3">核心问题：情绪为何值得一部进化史，以及它如何塑造现代人。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="emotion-evolution/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b5_title">情绪收支</h2><p data-i18n="b5_desc">心理健康的真谛是情绪收支的平衡；从亚里士多德的中道到韦伯的铁笼，追问压力与快乐的个人与时代根源。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn5_1">十二章正文，从购物车到情绪经济与疗愈经济，追问压力、快乐与时代。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn5_2">核心论点：输入与输出的动态平衡是心理健康的底层机制。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn5_3">新增「中道与自控」哲学章与「铁笼与附近」社会学章。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn5_4">九张白底学术风图表、32 条可核验文献，全部内嵌可离线阅读。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn5_5">每章配场景、边读边测与一句话小结，附一周能量账本，可复制使用。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="giving-and-getting/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b6_title">主体观</h2><p data-i18n="b6_desc">主动不是性格特质，而是主体在因果链条中的位置——从主体性哲学到机会结构的四层实践框架。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn6_1">全书 22 章：序论、五卷、终论与四章深度专题。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn6_2">核心命题：主动不是性格特质，而是主体在因果链条中的位置。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn6_3">新增四章硬内容：预测加工、承认操作化、机会结构测量、行为遗传学。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn6_4">23 幅概念图与 8 张数据表，图表全部内嵌可离线阅读。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn6_5">187 条分层书目，含 29 条 DOI 与 12 条 PMID 可核验标识。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="zhutiguan/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b7_title">主动紧张</h2><p data-i18n="b7_desc">问题不是压力太大，而是设定权、终止权与目的权的失落——一套有剂量、可终止、指向明确的张力应对框架。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn7_1">三权诊断、五要素操作语法与五层递进模型。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn7_2">核心命题：张力的问题不在强度，而在设定权、终止权与目的权的失落。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn7_3">第五部分深度专题：神经内分泌机制、剂量—反应、干预方案比较与案例剖析。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn7_4">16 幅概念图与 17 张表，覆盖身体到社会文化五个层级。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn7_5">183 条分层书目与四道伦理闸门，明确禁止把结构问题改写为个人责任。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="active-tension/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>📚 <span data-i18n="nav_books">书库</span></h4><p style="opacity:.7;margin:0" data-i18n="footer_slogan">把想法做成东西，把日子过成作品。</p></div>
+    <div><h4 data-i18n="footer_modules">站点模块</h4><ul>
+      <li><a href="../brain/index.html" data-i18n="nav_website">网站</a></li><li><a href="index.html" data-i18n="nav_books">书库</a></li>
+      <li><a href="../software/index.html" data-i18n="nav_software">软件开发</a></li><li><a href="../hardware/index.html" data-i18n="nav_hardware">硬件开发</a></li>
+      <li><a href="../business/index.html" data-i18n="nav_business">商业思路</a></li></ul></div>
+    <div><h4 data-i18n="footer_elsewhere">Elsewhere</h4><ul><li><a href="https://github.com/zhangnaozi119">GitHub</a></li><li><a href="mailto:284530777@qq.com">Email</a></li></ul></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 <span data-i18n="foot_made">伐檀 · 与 AI 合著</span></span><span data-i18n="foot_rights">保留所有权利</span></div>
+</div></footer>
+
+<script src="../_assets/site.js"></script>
+<script>
+function ready(fn){ document.readyState==='loading' ? document.addEventListener('DOMContentLoaded',fn) : fn(); }
+ready(function(){
+  var grid=document.getElementById('book-grid'), list=document.getElementById('book-list');
+  var gb=document.getElementById('view-grid'), lb=document.getElementById('view-list');
+  function setView(v){
+    grid.style.display = v==='grid'?'grid':'none';
+    list.style.display = v==='list'?'flex':'none';
+    gb.classList.toggle('on', v==='grid'); lb.classList.toggle('on', v==='list');
+  }
+  gb.onclick=function(){setView('grid')}; lb.onclick=function(){setView('list')};
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+    function upd(d){ var v=d[el.getAttribute('data-i18n-html')]; if(v!==undefined) el.innerHTML=v; }
+    upd(window.ZN.dict(window.ZN.lang()));
+    document.addEventListener('langchange',function(e){upd(e.detail.dict)});
+  });
+  function theme(t){ document.documentElement.setAttribute('data-theme',t); localStorage.setItem('zn-theme',t); }
+  document.getElementById('aa-white').onclick=function(){theme('light')};
+  document.getElementById('aa-sepia').onclick=function(){theme('light');document.documentElement.style.setProperty('--bg','#F4ECD8')};
+  document.getElementById('aa-dark').onclick=function(){theme('dark');document.documentElement.style.removeProperty('--bg')};
+});
+</script>
+<script>
+(function () {
+  var TITLES = {
+    'active-tension': ['主动紧张', 'Active Tension'],
+    'zhutiguan': ['主体观', 'On Agency'],
+    'giving-and-getting': ['情绪收支', 'The Emotional Ledger'],
+    'huiganjue': ['回到感觉', 'Back to Feeling'],
+    'city-stories': ['一座城 一个故事', 'A City, A Story'],
+    'emotion-evolution': ['情绪的进化', 'The Evolution of Emotion'],
+    'psychology-is-a-way-of-life': ['心理学是一种生活方式', 'Psychology Is a Way of Life']
+  };
+  function en() { try { return window.ZN && window.ZN.lang && window.ZN.lang() === 'en'; } catch (e) { return false; } }
+  function getPos(slug) { try { return JSON.parse(localStorage.getItem('zn:pos:' + slug) || 'null'); } catch (e) { return null; } }
+  function noteCount(slug) { try { var a = JSON.parse(localStorage.getItem('zn:notes:' + slug) || '[]'); return a && a.length ? a.length : 0; } catch (e) { return 0; } }
+  function ago(ts) {
+    var m = Math.round((Date.now() - ts) / 60000);
+    if (en()) return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago';
+    return m < 1 ? '刚刚' : m < 60 ? m + ' 分钟前' : m < 1440 ? Math.round(m / 60) + ' 小时前' : Math.round(m / 1440) + ' 天前';
+  }
+  function slugOf(href) { for (var k in TITLES) { if (href.indexOf(k) > -1) return k; } return ''; }
+  function track(p, small) {
+    var wrap = document.createElement('div');
+    wrap.className = 'zn-prog';
+    wrap.style.cssText = 'margin-top:' + (small ? '6px' : '9px');
+    var t = document.createElement('div');
+    t.style.cssText = 'height:4px;border-radius:2px;overflow:hidden;background:rgba(128,128,128,.22)';
+    var f = document.createElement('i');
+    f.style.cssText = 'display:block;height:100%;width:' + p + '%;background:var(--accent,#8B2635)';
+    t.appendChild(f);
+    var lab = document.createElement('div');
+    lab.style.cssText = 'font-size:11px;line-height:1.7;color:var(--ink-2,#8B7A6A);margin-top:4px';
+    lab.textContent = en() ? p + '% read' : '读到 ' + p + '%';
+    wrap.appendChild(t);
+    wrap.appendChild(lab);
+    return wrap;
+  }
+  function paintStrip(latest) {
+    var old = document.getElementById('zn-continue');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (!latest) return;
+    var t = TITLES[latest.slug] || ['', ''];
+    var strip = document.createElement('div');
+    strip.id = 'zn-continue';
+    strip.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;' +
+      'border:1px solid var(--line,rgba(139,38,53,.18));border-radius:12px;padding:14px 18px;margin:0 0 18px;' +
+      'background:rgba(139,38,53,.05)';
+    var left = document.createElement('div');
+    var eye = document.createElement('div');
+    eye.style.cssText = 'font-size:11px;letter-spacing:.14em;color:var(--ink-2,#8B7A6A)';
+    eye.textContent = en() ? 'CONTINUE READING' : '继 续 阅 读';
+    var name = document.createElement('div');
+    name.style.cssText = 'font-size:15px;font-weight:700;margin-top:4px';
+    name.textContent = en() ? t[1] : t[0];
+    var meta = document.createElement('div');
+    meta.style.cssText = 'font-size:12px;color:var(--ink-2,#8B7A6A);margin-top:3px';
+    meta.textContent = (en() ? latest.p + '% · ' : '已读 ' + latest.p + '% · ') + ago(latest.t);
+    left.appendChild(eye);
+    left.appendChild(name);
+    left.appendChild(meta);
+    var go = document.createElement('a');
+    go.className = 'btn btn-primary';
+    go.href = latest.slug + '/index.html';
+    go.style.cssText = 'padding:9px 16px;font-size:12.5px;white-space:nowrap';
+    go.textContent = en() ? 'Pick up →' : '接着读 →';
+    strip.appendChild(left);
+    strip.appendChild(go);
+    var anchor = document.querySelector('.shelf-line') || document.getElementById('book-grid');
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(strip, anchor);
+  }
+  function render() {
+    var latest = null;
+    var cards = document.querySelectorAll('a.book-card, a.book-row');
+    for (var i = 0; i < cards.length; i++) {
+      var a = cards[i];
+      var slug = slugOf(a.getAttribute('href') || '');
+      if (!slug) continue;
+      var old = a.querySelector('.zn-prog');
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      var oldNote = a.querySelector('.zn-notes');
+      if (oldNote && oldNote.parentNode) oldNote.parentNode.removeChild(oldNote);
+      var host = a.classList.contains('book-row') ? a.querySelector('div') : a;
+      var nn = noteCount(slug);
+      if (nn > 0 && host) {
+        var nb = document.createElement('div');
+        nb.className = 'zn-notes';
+        nb.style.cssText = 'margin-top:6px;font-size:11px;color:var(--ink-2,#8B7A6A);' +
+          'display:inline-block;padding:2px 8px;border:1px solid var(--line,rgba(139,38,53,.18));' +
+          'border-radius:10px;background:rgba(139,38,53,.05)';
+        nb.textContent = en() ? nn + ' notes' : nn + ' 条笔记';
+        host.appendChild(nb);
+      }
+      var pos = getPos(slug);
+      var btn = a.querySelector('.btn-primary');
+      if (!pos || !(pos.p > 2)) {
+        if (btn) btn.textContent = en() ? 'Start reading →' : '开始阅读 →';
+        continue;
+      }
+      if (host) host.appendChild(track(pos.p, a.classList.contains('book-row')));
+      if (btn) btn.textContent = en() ? 'Continue →' : '继续阅读 →';
+      if (!latest || pos.t > latest.t) latest = { slug: slug, p: pos.p, t: pos.t };
+    }
+    paintStrip(latest);
+  }
+  function boot() {
+    render();
+    document.addEventListener('langchange', render);
+    window.addEventListener('storage', render);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>

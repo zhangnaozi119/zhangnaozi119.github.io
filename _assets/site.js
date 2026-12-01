@@ -1,5 +1,5 @@
 /* ===========================================================
-   张脑子 · 双语 + 主题引擎
+   长脑子 · 双语 + 主题引擎
    用法：页面定义 window.PAGE_DICT = {zh:{...},en:{...}} 再引入本文件
    元素标记：data-i18n="key" / data-i18n-ph="key" / data-i18n-title="key"
    =========================================================== */
@@ -13,9 +13,9 @@
       theme_light: '☀ 浅色', theme_dark: '☾ 深色', lang_label: 'EN',
       back_home: '← 返回首页', read_book: '开始阅读', view_grid: '网格', view_list: '列表',
       footer_about: '关于本站', footer_slogan: '把想法做成东西，把日子过成作品。',
-      footer_modules: '站点模块', footer_elsewhere: ' elsewhere', foot_made: '坎总 · hy4flash 合著',
-      foot_rights: '保留所有权利', up: '回到顶部', site_name: '张脑子',
-      site_sub: 'ZHANGNAOZI · PERSONAL SITE'
+      footer_modules: '站点模块', footer_elsewhere: ' elsewhere', foot_made: '伐檀 · hy4flash 合著',
+      foot_rights: '保留所有权利', up: '回到顶部', site_name: '长脑子',
+      site_sub: 'CHANGNAOZI · PERSONAL SITE'
     },
     en: {
       nav_home: 'Home', nav_website: 'Website', nav_books: 'Library', nav_software: 'Software',
@@ -23,9 +23,9 @@
       theme_light: '☀ Light', theme_dark: '☾ Dark', lang_label: '中',
       back_home: '← Back home', read_book: 'Read now', view_grid: 'Grid', view_list: 'List',
       footer_about: 'About', footer_slogan: 'Turn ideas into things, and days into work.',
-      footer_modules: 'Modules', footer_elsewhere: 'Elsewhere', foot_made: 'By Kan & hy4flash',
-      foot_rights: 'All rights reserved', up: 'Back to top', site_name: 'Zhang Naozi',
-      site_sub: 'ZHANGNAOZI · PERSONAL SITE'
+      footer_modules: 'Modules', footer_elsewhere: 'Elsewhere', foot_made: 'By Fatan & hy4flash',
+      foot_rights: 'All rights reserved', up: 'Back to top', site_name: 'Chang Naozi',
+      site_sub: 'CHANGNAOZI · PERSONAL SITE'
     }
   };
 
