@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>🔒 加密文档 · 长脑子知识库</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F5F7FF;color:#20242B;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif}
+.lock{max-width:520px;margin:14vh auto;background:#fff;border:1px solid #DFE5F7;border-radius:16px;padding:40px;box-shadow:0 20px 60px rgba(20,40,90,.10)}
+.badge{display:inline-block;background:#FBEFF1;color:#8B2635;font-size:12px;font-weight:700;padding:5px 13px;border-radius:20px;letter-spacing:.08em}
+h1{font-size:26px;margin:20px 0 10px}p{color:#6B7280;font-size:13.5px;line-height:1.8}
+input{width:100%;padding:14px 16px;border:1px solid #DFE5F7;border-radius:10px;font-size:15px;margin:18px 0 10px;outline:none}
+input:focus{border-color:#8B2635}button{width:100%;padding:13px;background:#8B2635;color:#fff;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer}
+button:hover{background:#75202e}.err{color:#B42318;font-size:13px;min-height:20px;margin-top:8px}
+.tip{font-size:11.5px;color:#98A2B3;margin-top:20px;border-top:1px solid #DFE5F7;padding-top:16px}
+#content{display:none;max-width:980px;margin:34px auto;padding:0 24px 80px}
+#toolbar{max-width:980px;margin:0 auto;padding:16px 24px 0;display:none}
+#toolbar a{color:#2E5A88;font-size:13px;text-decoration:none}
+@media(max-width:700px){.lock{margin:8vh 16px;padding:28px}}
+</style></head><body>
+<div class="lock" id="lock"><span class="badge">🔒 仅本人可见</span>
+<h1>军事 · 公安 · 潜水心理综述专区</h1>
+<p>本文档已加密存储。请输入访问密码以在浏览器中解密阅读；密码不会发送到任何服务器。</p>
+<input type="password" id="pass" placeholder="访问密码" autocomplete="current-password">
+<button id="go">解锁阅读</button><div class="err" id="err"></div>
+<div class="tip">密码由站点主人持有。同一浏览器标签页内解锁一次后，访问其他加密文档无需重复输入。</div></div>
+<div id="content"></div><script>
+const D={"salt": "vEdRJ3gVfjJXodaExsFZXA==", "iv": "UxQnZwbu4RhZ/bIM", "ct": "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", "title": "军事 · 公安 · 潜水心理综述专区"};
+function b64dec(s){const b=atob(s);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+async function derive(pass,salt){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64dec(salt),iterations:120000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);}
+async function unlock(pass){
+ try{
+  const key=await derive(pass,D.salt);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64dec(D.iv)},key,b64dec(D.ct));
+  const data=JSON.parse(new TextDecoder().decode(plain));
+  if(data.style){const st=document.createElement('style');st.textContent=data.style;document.head.appendChild(st);}
+  document.getElementById('content').innerHTML=data.body;
+  document.title=data.title+' · 长脑子知识库';
+  document.getElementById('lock').style.display='none';
+  document.getElementById('content').style.display='block';
+  const tb=document.getElementById('toolbar');if(tb)tb.style.display='block';
+  sessionStorage.setItem('kz_private_pass',pass);
+  return true;
+ }catch(e){return false;}
+}
+document.getElementById('go').addEventListener('click',async()=>{
+ const p=document.getElementById('pass').value;
+ if(!p){document.getElementById('err').textContent='请输入访问密码';return;}
+ document.getElementById('err').textContent='正在验证…';
+ if(await unlock(p)){document.getElementById('err').textContent='';}
+ else{document.getElementById('err').textContent='密码错误，或内容已损坏';}
+});
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('go').click();});
+(function(){const p=sessionStorage.getItem('kz_private_pass');if(p)unlock(p);})();
+</script></body></html>
