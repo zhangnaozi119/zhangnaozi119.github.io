@@ -214,10 +214,41 @@ nav.toc a:hover, .list-section a:hover { color: #8B2635; }
 </style>
 <style id="kindle-reader-enhance">
 
-/* ===== 完整档阅读增强层（叠加于 Kindle 覆盖层之上，不改动正文） ===== */
+/* reader-enhance-v3 · 完整档阅读增强层（叠加于 Kindle 覆盖层之上，不改动正文）
+   v3：修复夜间/纸色主题下容器白底与扩展内容块配色（note/scene/check/key/ref/figcaption/footer） */
 html { scroll-behavior: smooth; }
 body[data-theme="sepia"] { background:#f4ecd8 !important; color:#3b2f2f !important; }
 body[data-theme="night"] { background:#121212 !important; color:#d8d8d8 !important; }
+/* v3 · 纸色主题：容器与正文 */
+body[data-theme="sepia"] .page, body[data-theme="sepia"] .wrap, body[data-theme="sepia"] .book,
+body[data-theme="sepia"] #reader, body[data-theme="sepia"] #ui-main, body[data-theme="sepia"] #ui-layout,
+body[data-theme="sepia"] section[role="cover"], body[data-theme="sepia"] section[role="body"] {
+  background:#f4ecd8 !important; border-color:#d9c9a8 !important;
+}
+body[data-theme="sepia"] p, body[data-theme="sepia"] li, body[data-theme="sepia"] h3,
+body[data-theme="sepia"] td, body[data-theme="sepia"] th { color:#3b2f2f !important; }
+body[data-theme="sepia"] h1 { color:#7a2230 !important; }
+body[data-theme="sepia"] h2 { color:#2b4f76 !important; }
+body[data-theme="sepia"] .note, body[data-theme="sepia"] .scene, body[data-theme="sepia"] .check,
+body[data-theme="sepia"] .key, body[data-theme="sepia"] .ref, body[data-theme="sepia"] figcaption,
+body[data-theme="sepia"] footer, body[data-theme="sepia"] .check li { color:#4a3f33 !important; }
+/* v3 · 夜间主题：容器与正文 */
+body[data-theme="night"] .page, body[data-theme="night"] .wrap, body[data-theme="night"] .book,
+body[data-theme="night"] #reader, body[data-theme="night"] #ui-main, body[data-theme="night"] #ui-layout,
+body[data-theme="night"] section[role="cover"], body[data-theme="night"] section[role="body"] {
+  background:#121212 !important; border-color:#333 !important;
+}
+body[data-theme="night"] .note, body[data-theme="night"] .scene, body[data-theme="night"] .check,
+body[data-theme="night"] .key, body[data-theme="night"] .ref, body[data-theme="night"] figcaption,
+body[data-theme="night"] footer, body[data-theme="night"] .check li, body[data-theme="night"] .summary li,
+body[data-theme="night"] .obj li, body[data-theme="night"] .exercise li, body[data-theme="night"] .cover .author,
+body[data-theme="night"] .cover .sub, body[data-theme="night"] .kicker { color:#c9c9c9 !important; }
+body[data-theme="night"] strong { color:#e6b0b4 !important; }
+body[data-theme="night"] table, body[data-theme="night"] tr, body[data-theme="night"] td,
+body[data-theme="night"] th { background:transparent !important; border-color:#333 !important; }
+body[data-theme="night"] th { color:#9dbbe0 !important; }
+body[data-theme="night"] hr, body[data-theme="night"] .key { border-color:#333 !important; }
+body[data-theme="night"] figure img { opacity:.92; }
 body[data-theme="night"] p, body[data-theme="night"] li, body[data-theme="night"] h3,
 body[data-theme="night"] td, body[data-theme="night"] th, body[data-theme="night"] blockquote {
   color:#d8d8d8 !important;
