@@ -3,7 +3,7 @@
 <head data-page-node-id="GZd3OHviWAdG7UosGMqR94">
 <meta charset="UTF-8" data-page-node-id="hy80u8qTgOadUaK2ZsMwvg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="nSbBqixGQFKRvJS5KHRqqL">
-<title>心理学词汇中国化 · 词库 v3.9</title>
+<title>心理学词汇中国化 · 词库 v3.9.1</title>
 <meta name="description" content="心理学概念 × 中国传统文化词库：174 心理学概念、1386 候选词、31 中国学派、25 心理学流派。" data-page-node-id="sXRb43Boj0oEc0hxCOfJdn">
 <style>
 /* ============ 升级版主题 v2.0 ============ */
@@ -227,9 +227,11 @@ footer.app-footer .cl{color:var(--accent);font-weight:700;}
   .intro-body ul{padding-left:17px;}
   .stats{gap:8px;padding:6px 14px;}
   .stats .stat-item strong{font-size:16px;}
-  .search-bar{padding:8px 12px;}
-  #search-input{font-size:13px;padding:9px 14px;}
+  .search-bar{padding:8px 12px;flex-wrap:wrap;gap:8px;}
+  #search-input{flex:1 1 100%;max-width:none;font-size:13px;padding:9px 14px;}
+  .result-count{font-size:12px;padding:6px 10px;}
   .filter-toggle{font-size:11px;padding:7px 9px;}
+  .toolbar button{font-size:11px;padding:7px 10px;}
   .view-toggle{padding:0 12px;gap:6px;}
   .view-toggle button{font-size:11px;padding:9px 6px;}
   .overview{grid-template-columns:repeat(2,1fr);padding:0 12px;gap:6px;}
@@ -262,25 +264,26 @@ footer.app-footer .cl{color:var(--accent);font-weight:700;}
     <span class="stat-item" data-page-node-id="bJLrMCNHPEi0gwKi7fkqj3"><strong data-page-node-id="1pwxRoDsC9QOdi447MJfjN">1386</strong>候选词</span>
     <span class="stat-item" data-page-node-id="wkqHSpaCS28onoYlrr0wFk"><strong data-page-node-id="sHtdOhGEpqSjD2ZC7CU4HR">31</strong>学派</span>
   </div>
-  <p class="meta" data-page-node-id="yTotBVQVDwsqI0DUpm5O5V">VERSION v3.9 · 2026-12-03</p>
+  <p class="meta" data-page-node-id="yTotBVQVDwsqI0DUpm5O5V">VERSION v3.9.1 · 2026-12-03</p>
 </header>
 
 <details class="intro-card" id="intro-card" open>
-  <summary>📖 使用指引 · 30 秒上手（点击收起）</summary>
+  <summary>📖 30 秒上手 · 这是什么 / 怎么用（点击收起）</summary>
   <div class="intro-body">
-    <p>本库把 <strong>174 个心理学概念</strong>与 <strong>1386 条中国传统文化词汇</strong>逐条对照，用于教学、文化互鉴与临床桥接。<strong>它不是诊断工具，也不表示概念等同。</strong></p>
+    <p><strong>174 个心理学概念 × 1386 条传统文化词汇</strong>，用于教学、文化互鉴与临床桥接；<strong>非诊断工具，不代表概念等同</strong>。</p>
     <ul>
-      <li><strong>找词</strong>：顶部搜索支持中文、全拼（<code>nian</code> → 念）与首字母（<code>kj</code> → 克己）；也可切换「按心理学概念」/「按中国传统文化学派」逐层浏览。</li>
-      <li><strong>读表</strong>：每条对应词给出学派、原文·释文、对应点与映射类型；<strong>词源 / 功能 / 类比</strong>三者性质不同，类比 ≠ 等同。</li>
-      <li><strong>取用</strong>：可导出当前筛选为 CSV、打印自动展开折叠区；形如 <code>#concepts?c=grief</code> 的链接可直达并高亮词条。</li>
+      <li><strong>找词</strong>：中文 / 全拼 <code>nian</code> / 首字母 <code>kj</code>；默认仅匹配词条，关掉开关可搜出处与释文。</li>
+      <li><strong>读表</strong>：学派 / 原文·释文 / 对应点 / 映射类型；词源 ≠ 功能 ≠ 类比，类比 ≠ 等同。</li>
+      <li><strong>取用</strong>：📜 仅看有原文、⬇ 导出 CSV、🖨 打印、<code>#concepts?c=grief</code> 深链直达。</li>
     </ul>
-    <p class="intro-note">⚠️ 原文仅收录有典可据者（<strong>463</strong> 条，附 ⧉ 核验外链），无定本者留空不编造。映射方法论与免责声明见<a href="#methodology">页末</a>。</p>
+    <p class="intro-note">原文仅收录有典可据者（<strong>463</strong> 条，附 ⧉ 核验外链），无定本留空。详见<a href="#methodology">页末方法论</a>。</p>
   </div>
 </details>
 
 <div class="search-bar" data-page-node-id="JHMNrgGrnKQbGYP6SCkLNF">
-  <input type="text" id="search-input" aria-label="搜索词条、学派、出处、核心义（支持全拼与首字母）" placeholder="搜索词条、学派、出处、核心义...（如：念、nian、kj、自知之明）" autocomplete="off" spellcheck="false" data-page-node-id="vL9wCK2OtSaRxN0Vft0C2k">
+  <input type="text" id="search-input" aria-label="搜索词条（支持全拼与首字母）；关闭精确开关后可搜出处与释文" placeholder="搜索词条（如：念、nian、kj、自知之明）" autocomplete="off" spellcheck="false" data-page-node-id="vL9wCK2OtSaRxN0Vft0C2k">
   <span class="result-count" data-page-node-id="vJUS6CFX01jWnWEYMEgPCp">共 <strong id="result-count" data-page-node-id="h4SrjdyqdQ8KmHkUHk4Gw2">1386</strong> 条</span>
+  <button type="button" class="filter-toggle" id="exact-only" aria-pressed="true" title="默认只匹配词条与拼音；关闭后可搜出处、释文、对应点">🎯 仅匹配词条 ✓</button>
   <button type="button" class="filter-toggle" id="orig-only" aria-pressed="false" title="只显示已附古籍原文与核验链接的对应词">📜 仅看有原文</button>
   <span class="toolbar" role="group" aria-label="导出与打印"><button id="export-csv" type="button" aria-label="导出当前筛选结果为 CSV 文件">⬇ 导出</button><button id="print-btn" type="button" aria-label="打印本页（自动展开全部折叠区）">🖨 打印</button></span>
 </div>
@@ -308,12 +311,13 @@ footer.app-footer .cl{color:var(--accent);font-weight:700;}
 </details>
 
 <footer class="app-footer" data-page-node-id="p8TPFA025krHWvWJMMDnPP">
-  <p data-page-node-id="jxG5FgyxsXQVNTgzCD2QVC">心理学概念 × 中国传统文化词库 v3.9</p>
+  <p data-page-node-id="jxG5FgyxsXQVNTgzCD2QVC">心理学概念 × 中国传统文化词库 v3.9.1</p>
   <p data-page-node-id="ZVN63tmQAt3qrFo6DkCT7F">维护：坎爸 + <span class="cl" data-page-node-id="CkV1jsuz1BAE7UWnkPhJxc">Claw 🦞</span> · 2026-09-28</p>
   <details class="changelog" data-page-node-id="fvZSfIaA8sr3Exk7ENjgVQ">
     <summary data-page-node-id="vDqFbjCFr6XkMl3nE5zGPg">迭代历史</summary>
     <ul class="changelog-list" data-page-node-id="iTomBXKNCQzzDwCkmQyvTt">
-      <li class="current" data-page-node-id="v39NEW01"><strong data-page-node-id="v39NEW02">v3.9</strong> 产品体验六项升级（PM 评审后）：① 首屏新增「30 秒上手」使用指引卡（默认展开可收起，讲清是什么 / 怎么找 / 怎么读 / 怎么取，并链至页末方法论）；② 5 列对比表在窄屏可横向滑动（表格最小宽度 660px + 滑动提示）；③ 新增「📜 仅看有原文」筛选开关，一键只看 463 条有典可据词条（导出 CSV 同步生效）；④ 搜索按相关性排序（完全命中词条 &gt; 包含 &gt; 出处 &gt; 释文 &gt; 对应点 &gt; 学派 &gt; 拼音，流派 / 学派 / 词条三级排序）；⑤ 修正初始计数硬编码 1268→1386；⑥ 默认视图由「按学派」改为「按心理学概念」（主场景优先）；新增 4 套专项校验脚本，七套回归全过
+      <li class="current" data-page-node-id="v391NEW01"><strong data-page-node-id="v391NEW02">v3.9.1</strong> 用户走查后修复：① 移动端搜索栏改换行布局，消除整页横向溢出（原「仅看有原文」按钮把导出/打印挤出视口，body.scrollWidth 587→390）；② 引导卡精简 + 窄屏默认收起（移动端高度 375px→42px，首屏重新可见词条）；③ 新增「🎯 仅匹配词条」开关并默认开启，搜「念」从 64 条杂项收敛为 10 条纯词条，关闭可恢复全字段检索；④ 学派视图首个学派卡默认展开；浏览器实测 + 专项 13/13 + 七套回归全过
+      <li data-page-node-id="v39NEW01"><strong data-page-node-id="v39NEW02">v3.9</strong> 产品体验六项升级（PM 评审后）：① 首屏新增「30 秒上手」使用指引卡（默认展开可收起，讲清是什么 / 怎么找 / 怎么读 / 怎么取，并链至页末方法论）；② 5 列对比表在窄屏可横向滑动（表格最小宽度 660px + 滑动提示）；③ 新增「📜 仅看有原文」筛选开关，一键只看 463 条有典可据词条（导出 CSV 同步生效）；④ 搜索按相关性排序（完全命中词条 &gt; 包含 &gt; 出处 &gt; 释文 &gt; 对应点 &gt; 学派 &gt; 拼音，流派 / 学派 / 词条三级排序）；⑤ 修正初始计数硬编码 1268→1386；⑥ 默认视图由「按学派」改为「按心理学概念」（主场景优先）；新增 4 套专项校验脚本，七套回归全过
       <li data-page-node-id="v38NEW01"><strong data-page-node-id="v38NEW02">v3.8</strong> 原文核验链接：463 条已回灌原文逐条生成「⧉ 核验」外链——先秦两汉经典路由至中国哲学书电子化计划（ctext）全文检索，诗文小说/理学/佛典/近现代路由至维基文库全文检索；链接以原文引句为检索词，点击即达权威库核验页面，零错链（不预设篇目 URL）；渲染于对比表「原文·释文」列原文句尾
       <li data-page-node-id="v37NEW01"><strong data-page-node-id="v37NEW02">v3.7</strong> 原文回灌收官（第二批四批共 214 条）：D 古典类 27 条（忍/内敛/相思/痴情/萦怀/郁悒/手足无措/愈挫愈勇/麻木不仁/斩草除根等）；E 程朱理学·古琴·风水 26 条（存天理灭人欲=朱子语类、主一之谓敬、敬以直内、高山流水=列子汤问、弦断有谁听=岳飞小重山、坐忘、葬书风水定义、抱朴子我命在我不在天等）；F 谚语成语 22 条（伴君如伴虎=韩非说难、承负=太平经、众口铄金、叶落归根=景德传灯录、习惯如自然=汉书贾谊传、卖油翁等）；G 散点清源 61 条（天行健/慎独/天人合一=张载正蒙/黄粱梦=枕中记/自相矛盾/三人成虎/方寸乱矣/望而知之谓之神等）；同步精化 source 至具体篇目 136 处；全库 orig 非空 463/1386（33.4%），其余多为民间谚语/风水命理/小说叙事类无古籍定本条目
       <li data-page-node-id="v36NEW01"><strong data-page-node-id="v36NEW02">v3.6</strong> 双轨升级：① 排序——传统文化学派（31）与心理学流派（25）均按诞生时间重排（墨/名/阴阳/纵横/心学/书画/蒙学/隐逸/茶道等后补学派归位；心理学流派从 1872 情绪心理学起按时代排序）；② 原文回灌大扫荡——按经史子集/文学/释道/近现代分三批回灌 214 条古籍原句（四书五经、老庄、史记、战国策、晋书、世说新语、三字经、传习录、坛经、红楼梦、水浒传、鲁迅等），并纠偏 17 处 source 标签（发乎情→毛诗序、自欺→大学、特立独行→礼记儒行、以己度人→荀子非相、挟天子→战国策秦策、欲不可从→礼记曲礼、立竿见影→周易参同契、内用黄老→汉书元帝纪、德不配位→周易系辞、反求诸己→孟子、涵养→二程遗书、灵明→传习录、平常心是道→景德传灯录等）；全库 orig 非空 327/1386
@@ -371,7 +375,16 @@ footer.app-footer .cl{color:var(--accent);font-weight:700;}
   function escapeHtml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
   function highlight(text, q) { const safe = escapeHtml(text); if (!q) return safe; const escapedQ = escapeHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return safe.replace(new RegExp(escapedQ, 'gi'), m => '<mark>'+m+'</mark>'); }
   function normQ(s) { return String(s || '').toLowerCase().replace(/[\s，。、；：,.;:；'’"“”()（）·\-—_/!?？！]/g, ''); }
-  function matches(c, q) { if (state.origOnly && !c.orig) return false; if (!q) return true; const lq = normQ(q); if (['term','school','source','meaning','correspondence'].some(k => normQ(c[k]).includes(lq))) return true; const p = PY[c.term]; return !!(p && (p.f.indexOf(lq) >= 0 || p.i === lq)); }
+  function matches(c, q) {
+    if (state.origOnly && !c.orig) return false;
+    if (!q) return true;
+    const lq = normQ(q);
+    if (normQ(c.term).indexOf(lq) >= 0) return true;
+    const p = PY[c.term];
+    if (p && (p.f.indexOf(lq) >= 0 || p.i === lq)) return true;
+    if (state.exactMatch) return false;
+    return ['school','source','meaning','correspondence'].some(k => normQ(c[k]).indexOf(lq) >= 0);
+  }
   // 搜索相关性评分：完全命中词条 > 词条包含 > 出处 > 释文 > 对应点 > 学派 > 拼音首字母/全拼
   function relevance(c, q) {
     if (!q) return 0;
@@ -455,7 +468,7 @@ footer.app-footer .cl{color:var(--accent);font-weight:700;}
   };
 
   let currentView = 'concepts';
-  const state = { query: '', activeTerm: null, collapsedCards: new Set(), origOnly: false };
+  const state = { query: '', activeTerm: null, collapsedCards: new Set(), origOnly: false, exactMatch: true };
 
   // 心理学流派（大类）：把每个心理学概念归入其所属流派，概念视图据此分组
   const PSY_TRADITIONS = {
@@ -971,6 +984,13 @@ footer.app-footer .cl{color:var(--accent);font-weight:700;}
     origOnlyBtn.textContent = state.origOnly ? '📜 仅看有原文 ✓' : '📜 仅看有原文';
     render();
   });
+  const exactBtn = document.getElementById('exact-only');
+  exactBtn.addEventListener('click', () => {
+    state.exactMatch = !state.exactMatch;
+    exactBtn.setAttribute('aria-pressed', String(state.exactMatch));
+    exactBtn.textContent = state.exactMatch ? '🎯 仅匹配词条 ✓' : '🎯 全字段搜索';
+    render();
+  });
   searchInput.addEventListener('keydown', e => { if (e.key === 'Escape') { searchInput.value = ''; state.query = ''; state.activeTerm = null; render(); updateHash(); } });
   viewToggle.addEventListener('click', e => {
     const btn = e.target.closest('button');
@@ -1040,9 +1060,16 @@ footer.app-footer .cl{color:var(--accent);font-weight:700;}
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
   document.getElementById('print-btn').addEventListener('click', () => window.print());
-  // 概念视图：各流派默认折叠；学派视图：各学派默认折叠（用户点击展开后保持展开）
+  // 概念视图：各流派默认折叠；学派视图：首个学派默认展开，其余折叠
   Object.keys(PSY_TRADITIONS).forEach(t => state.collapsedCards.add('trad-' + t));
-  SCHOOLS.forEach(s => state.collapsedCards.add('school-' + s.id));
+  SCHOOLS.forEach((s, i) => { if (i > 0) state.collapsedCards.add('school-' + s.id); });
+  // 引导卡在窄屏默认收起，避免首屏被说明文字占满（桌面仍默认展开）
+  try {
+    if (window.matchMedia && window.matchMedia('(max-width:768px)').matches) {
+      const intro = document.getElementById('intro-card');
+      if (intro) intro.open = false;
+    }
+  } catch (err) {}
   if (!applyHash()) render();
   updateHash();
 })();
