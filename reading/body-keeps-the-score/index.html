@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跟我一起读《身体从未忘记》</title>
+<style>
+  :root{
+    --ink:#2b2b2b; --muted:#6b6660; --line:#d8d2c8; --paper:#ffffff;
+    --bg:#faf9f6; --red:#8b2635; --red-soft:#f7eef0; --blue:#2e5a88; --blue-soft:#eef3f8;
+    --green:#3f6b52;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Songti SC","SimSun","Noto Serif SC","Source Han Serif SC",serif;
+    font-size:16px; line-height:1.9;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:40px 22px 80px}
+  header.cover{
+    background:var(--paper); border:1px solid var(--line); border-top:4px solid var(--red);
+    padding:38px 42px 30px; margin-bottom:26px;
+  }
+  .kicker{font-size:13px; letter-spacing:.18em; color:var(--red); margin:0 0 14px}
+  h1{font-size:34px; line-height:1.35; margin:0 0 10px; font-weight:600; color:var(--ink)}
+  .subtitle{font-size:17px; color:var(--muted); margin:0 0 22px}
+  .meta{border-top:1px dashed var(--line); padding-top:16px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:8px 26px}
+  nav.toc{background:var(--paper); border:1px solid var(--line); padding:18px 24px; margin-bottom:26px}
+  nav.toc b{font-size:13px; color:var(--red); letter-spacing:.1em}
+  nav.toc ul{margin:10px 0 0; padding-left:0; list-style:none; columns:2; column-gap:34px}
+  nav.toc li{margin:4px 0; break-inside:avoid}
+  nav.toc a{color:var(--blue); text-decoration:none}
+  nav.toc a:hover{text-decoration:underline}
+  section.card{background:var(--paper); border:1px solid var(--line); padding:28px 34px; margin-bottom:20px}
+  h2{font-size:22px; margin:0 0 18px; padding-left:14px; border-left:4px solid var(--red); font-weight:600; line-height:1.4}
+  h3{font-size:17px; margin:26px 0 10px; color:var(--red); font-weight:600}
+  p{margin:0 0 14px}
+  .lead{font-size:17px; color:#3a3530}
+  strong{font-weight:600}
+  .term{color:var(--red); font-weight:600}
+  .quote{background:var(--red-soft); border-left:3px solid var(--red); padding:14px 20px; margin:18px 0; color:#5d2b34; font-size:15px}
+  .note{background:var(--blue-soft); border-left:3px solid var(--blue); padding:14px 20px; margin:18px 0; color:#24415f; font-size:15px}
+  figure{margin:24px 0; text-align:center}
+  figure svg{max-width:100%; height:auto; border:1px solid var(--line); background:#fff}
+  figcaption{font-size:13px; color:var(--muted); margin-top:8px}
+  table{width:100%; border-collapse:collapse; margin:18px 0; font-size:14.5px}
+  th,td{border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top}
+  th{background:var(--red-soft); color:var(--red); font-weight:600; white-space:nowrap}
+  tr:nth-child(even) td{background:#fdfcfb}
+  details{margin:14px 0; border:1px solid var(--line)}
+  summary{cursor:pointer; padding:12px 16px; background:#f6f4f0; font-weight:600; color:var(--blue)}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  .details-body{padding:16px 20px}
+  .details-body p:last-child{margin-bottom:0}
+  ol.refs{padding-left:22px}
+  ol.refs li{margin-bottom:10px; font-size:14px}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:30px; padding-top:20px; border-top:1px solid var(--line)}
+  @media (max-width:640px){
+    header.cover,section.card{padding:22px 20px}
+    h1{font-size:27px}
+    nav.toc ul{columns:1}
+    table{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<nav style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid #d8d2c8"><div style="max-width:900px;margin:auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><a href="../index.html" style="font-family:Songti SC,SimSun,serif;font-weight:600;color:#8b2635;text-decoration:none;font-size:15px">读书笔记 · Reading notes</a><div style="display:flex;gap:13px;flex-wrap:wrap;font-size:13px;color:#6b6660"><a href="../../index.html" style="text-decoration:none">首页</a><a href="../index.html" style="text-decoration:none;color:#8b2635">读书笔记</a><a href="../../books/index.html" style="text-decoration:none">书库</a><a href="../../knowledge/index.html" style="text-decoration:none">知识库</a><a href="../../software/index.html" style="text-decoration:none">软件</a><a href="../../hardware/index.html" style="text-decoration:none">硬件</a><a href="../../business/index.html" style="text-decoration:none">思路</a></div></div></nav>
+<div class="wrap">
+
+<header class="cover">
+  <p class="kicker">读书笔记 · 陪伴式精读</p>
+  <h1>跟我一起读《身体从未忘记》</h1>
+  <p class="subtitle">当语言失效、警报长鸣：创伤如何写在身体里，又如何被身体重新改写</p>
+  <div class="meta">
+    <span>📖 书目：巴塞尔·范德考克《身体从未忘记：心理创伤疗愈中的大脑、心智和身体》（The Body Keeps the Score）</span>
+    <span>🗓 笔记日期：2026-12-03</span>
+    <span>✍️ 阅读视角：心理创伤 / 哀伤 / 应急心理服务 / 亲子与团队</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <b>目录</b>
+  <ul>
+    <li><a href="#s1">一、卷首：为什么身体不肯放过我们</a></li>
+    <li><a href="#s2">二、全书全景与核心命题</a></li>
+    <li><a href="#s3">三、骨架：创伤改写了三个脑系统</a></li>
+    <li><a href="#s4">四、主题精读：从谈论创伤到驯服警报</a></li>
+    <li><a href="#s5">五、带进三个真实场景</a></li>
+    <li><a href="#s6">六、批判性阅读：边界与误用</a></li>
+    <li><a href="#s7">七、一页速查表</a></li>
+    <li><a href="#s8">八、金句与延伸</a></li>
+    <li><a href="#s9">九、创造层：把笔记变成作品</a></li>
+  </ul>
+</nav>
+
+<section class="card" id="s1">
+  <h2>一、卷首：为什么身体不肯放过我们</h2>
+  <p class="lead">我带着一个具体的问题读这本书：为什么一位能把事故经过讲得清清楚楚的消防员，会在深夜被一声关门声惊醒？为什么道理都懂、叙述也完整，身体却依然停在事发那一刻？如果创伤是一段记忆，为什么它不肯像普通往事那样被时间带走？</p>
+  <p>范德考克（Bessel van der Kolk）给出的回答，构成了全书最有力的一句话：<strong>创伤不在往事里，创伤在身体里</strong>。大脑的语言中枢在极端应激下会离线，因此最深的创伤往往无法被讲述；它退回到感觉、图像、姿势与内脏反应之中，以「身体记忆」的形式持续存在。所谓「身体从未忘记」，说的正是这件事。</p>
+  <div class="quote">「被解读为创伤的记忆，会铭刻在身体里，并以闪回、躯体症状与莫名的警觉反复出现——仿佛事件从未结束。」</div>
+  <p>这一命题改变的不是「创伤是什么」的定义，而是「疗愈从哪里入手」的顺序：如果创伤储存在语言之前的身体层面，那么谈话就不可能是唯一的入口。整本书，本质上是为「语言失效之后，我们还能做什么」寻找答案。</p>
+</section>
+
+<section class="card" id="s2">
+  <h2>二、全书全景与核心命题</h2>
+  <p>范德考克是荷兰裔美国精神病学家，长期在波士顿的创伤中心工作，本书英文原名 <em>The Body Keeps the Score: Brain, Mind, and Body in the Healing of Trauma</em>，中文版由机械工业出版社出版。他的实践对象涵盖越战老兵、性创伤幸存者、儿童虐待受害者与灾难救援人员——这些人群身上共同的处境，是「知道发生了什么」与「身体不肯相信它已经结束」之间的裂缝。</p>
+  <p>全书可以压缩为一条因果链：</p>
+  <div class="note"><strong>极端应激 → 语言中枢离线 → 记忆碎片化为感觉与图像 → 警报系统持续高敏 → 身体反复「重演」创伤 → 疗愈必须绕过语言、从身体与安全感重新入手</strong><br>这条链条解释了为什么「讲出来就好了」是一个危险的神话，也解释了为什么正念、瑜伽、眼动、运动这些看似与「谈话治疗」无关的方法，会在创伤治疗中占据核心位置。</div>
+  <p>书中反复对照两类记忆，它们是理解全书的钥匙：</p>
+  <table>
+    <tr><th style="width:18%">维度</th><th>普通记忆</th><th>创伤记忆</th></tr>
+    <tr><td>编码方式</td><td>有时间、地点、情节的叙事</td><td>碎片化的感觉、图像、声音、气味</td></tr>
+    <tr><td>提取方式</td><td>主动回忆，可讲述</td><td>被触发后「闪回」，仿佛正在发生</td></tr>
+    <tr><td>时间标记</td><td>「那是过去的事」</td><td>没有时间戳，身体认为「此刻仍在」</td></tr>
+    <tr><td>语言通道</td><td>布洛卡区参与，可命名</td><td>布洛卡区活动下降，难以言说</td></tr>
+    <tr><td>身体反应</td><td>可平静叙述</td><td>心跳、肌肉紧绷、呼吸变浅、僵住</td></tr>
+  </table>
+  <p>理解这张表，就理解了为什么创伤幸存者常说的不是「我记得」，而是「我感觉它还在发生」。</p>
+  <figure>
+  <svg viewBox="0 0 780 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="普通记忆与创伤记忆的分岔对照">
+    <defs>
+      <marker id="ar0" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 z" fill="#6b6660"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="780" height="292" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">两种记忆的分岔：语言中枢是否在线，决定了记忆能否被归档为「过去」</text>
+
+      <text x="30" y="50" font-size="13" fill="#2e5a88" font-weight="bold">普通记忆</text>
+      <text x="30" y="164" font-size="13" fill="#8b2635" font-weight="bold">创伤记忆</text>
+
+      <rect x="30" y="58" width="128" height="82" rx="5" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="94" y="86" text-anchor="middle" font-size="13" fill="#2e5a88" font-weight="bold">经历事件</text>
+      <text x="94" y="110" text-anchor="middle" font-size="11" fill="#24415f">有惊无险</text>
+      <text x="94" y="128" text-anchor="middle" font-size="11" fill="#24415f">未超阈值</text>
+
+      <rect x="178" y="58" width="128" height="82" rx="5" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="242" y="86" text-anchor="middle" font-size="13" fill="#2e5a88" font-weight="bold">海马体归档</text>
+      <text x="242" y="110" text-anchor="middle" font-size="11" fill="#24415f">打上时间地点</text>
+      <text x="242" y="128" text-anchor="middle" font-size="11" fill="#24415f">标记「已过去」</text>
+
+      <rect x="326" y="58" width="128" height="82" rx="5" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="390" y="86" text-anchor="middle" font-size="13" fill="#2e5a88" font-weight="bold">布洛卡区在线</text>
+      <text x="390" y="110" text-anchor="middle" font-size="11" fill="#24415f">可以命名感受</text>
+      <text x="390" y="128" text-anchor="middle" font-size="11" fill="#24415f">组织成语言</text>
+
+      <rect x="474" y="58" width="128" height="82" rx="5" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="538" y="86" text-anchor="middle" font-size="13" fill="#2e5a88" font-weight="bold">完整叙事</text>
+      <text x="538" y="110" text-anchor="middle" font-size="11" fill="#24415f">「那是过去的事」</text>
+      <text x="538" y="128" text-anchor="middle" font-size="11" fill="#24415f">能讲述与反思</text>
+
+      <rect x="622" y="58" width="128" height="82" rx="5" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="686" y="86" text-anchor="middle" font-size="13" fill="#2e5a88" font-weight="bold">随时间淡化</text>
+      <text x="686" y="110" text-anchor="middle" font-size="11" fill="#24415f">可被回忆</text>
+      <text x="686" y="128" text-anchor="middle" font-size="11" fill="#24415f">不再触发警报</text>
+
+      <line x1="158" y1="99" x2="174" y2="99" stroke="#6b6660" stroke-width="1.6" marker-end="url(#ar0)"/>
+      <line x1="306" y1="99" x2="322" y2="99" stroke="#6b6660" stroke-width="1.6" marker-end="url(#ar0)"/>
+      <line x1="454" y1="99" x2="470" y2="99" stroke="#6b6660" stroke-width="1.6" marker-end="url(#ar0)"/>
+      <line x1="602" y1="99" x2="618" y2="99" stroke="#6b6660" stroke-width="1.6" marker-end="url(#ar0)"/>
+
+      <rect x="30" y="172" width="128" height="82" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="94" y="200" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">极端应激</text>
+      <text x="94" y="224" text-anchor="middle" font-size="11" fill="#5d2b34">超出承受阈值</text>
+      <text x="94" y="242" text-anchor="middle" font-size="11" fill="#5d2b34">警报系统拉响</text>
+
+      <rect x="178" y="172" width="128" height="82" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="242" y="200" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">语言中枢离线</text>
+      <text x="242" y="224" text-anchor="middle" font-size="11" fill="#5d2b34">布洛卡区活动下降</text>
+      <text x="242" y="242" text-anchor="middle" font-size="11" fill="#5d2b34">有感受却找不到词</text>
+
+      <rect x="326" y="172" width="128" height="82" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="390" y="200" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">碎片化记忆</text>
+      <text x="390" y="224" text-anchor="middle" font-size="11" fill="#5d2b34">感觉·图像·气味</text>
+      <text x="390" y="242" text-anchor="middle" font-size="11" fill="#5d2b34">无情节与顺序</text>
+
+      <rect x="474" y="172" width="128" height="82" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="538" y="200" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">无时间戳</text>
+      <text x="538" y="224" text-anchor="middle" font-size="11" fill="#5d2b34">身体认为「仍在」</text>
+      <text x="538" y="242" text-anchor="middle" font-size="11" fill="#5d2b34">无法归档为过去</text>
+
+      <rect x="622" y="172" width="128" height="82" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="686" y="200" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">触发即闪回</text>
+      <text x="686" y="224" text-anchor="middle" font-size="11" fill="#5d2b34">仿佛正在发生</text>
+      <text x="686" y="242" text-anchor="middle" font-size="11" fill="#5d2b34">反复重演不淡化</text>
+
+      <line x1="158" y1="213" x2="174" y2="213" stroke="#6b6660" stroke-width="1.6" marker-end="url(#ar0)"/>
+      <line x1="306" y1="213" x2="322" y2="213" stroke="#6b6660" stroke-width="1.6" marker-end="url(#ar0)"/>
+      <line x1="454" y1="213" x2="470" y2="213" stroke="#6b6660" stroke-width="1.6" marker-end="url(#ar0)"/>
+      <line x1="602" y1="213" x2="618" y2="213" stroke="#6b6660" stroke-width="1.6" marker-end="url(#ar0)"/>
+
+      <text x="390" y="282" text-anchor="middle" font-size="12" fill="#3f6b52">分岔点：应激强度决定语言中枢是否仍在线——这决定了记忆被写成「故事」还是「身体状态」</text>
+    </g>
+  </svg>
+  <figcaption>图 1 ｜ 两种记忆的分岔：普通记忆经语言归档为「过去」，创伤记忆因语言中枢离线而滞留为身体状态。</figcaption>
+  </figure>
+</section>
+
+<section class="card" id="s3">
+  <h2>三、骨架：创伤改写了三个脑系统</h2>
+  <p>全书最扎实的神经科学骨架，是三个脑系统的改变。它们不是三个独立器官，而是一套相互制约的警报—定位—制动回路。</p>
+
+  <figure>
+  <svg viewBox="0 0 780 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="创伤改写的三个脑系统">
+    <defs>
+      <marker id="ar1" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 z" fill="#8b2635"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="780" height="268" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">创伤改写的三个脑系统：警报过载 · 定位失灵 · 制动失效</text>
+
+      <rect x="26" y="58" width="220" height="132" rx="6" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="136" y="86" text-anchor="middle" font-size="18" fill="#8b2635" font-weight="bold">① 杏仁核 · 警报器</text>
+      <text x="136" y="114" text-anchor="middle" font-size="12" fill="#5d2b34">过度敏感，误报危险</text>
+      <text x="136" y="136" text-anchor="middle" font-size="12" fill="#5d2b34">关门声 = 爆炸声</text>
+      <text x="136" y="158" text-anchor="middle" font-size="12" fill="#5d2b34">后果：惊跳、警觉、愤怒</text>
+
+      <rect x="280" y="58" width="220" height="132" rx="6" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="390" y="86" text-anchor="middle" font-size="18" fill="#8b2635" font-weight="bold">② 海马体 · 定位器</text>
+      <text x="390" y="114" text-anchor="middle" font-size="12" fill="#5d2b34">体积缩小，时间标记丢失</text>
+      <text x="390" y="136" text-anchor="middle" font-size="12" fill="#5d2b34">记忆碎片化，无法归档</text>
+      <text x="390" y="158" text-anchor="middle" font-size="12" fill="#5d2b34">后果：闪回、时空错乱</text>
+
+      <rect x="534" y="58" width="220" height="132" rx="6" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="644" y="86" text-anchor="middle" font-size="18" fill="#2e5a88" font-weight="bold">③ 前额叶 · 制动器</text>
+      <text x="644" y="114" text-anchor="middle" font-size="12" fill="#24415f">活动降低，无法抑制警报</text>
+      <text x="644" y="136" text-anchor="middle" font-size="12" fill="#24415f">「知道安全」却「感觉危险」</text>
+      <text x="644" y="158" text-anchor="middle" font-size="12" fill="#24415f">后果：刹车失灵、冲动</text>
+
+      <line x1="246" y1="124" x2="276" y2="124" stroke="#8b2635" stroke-width="1.6" marker-end="url(#ar1)"/>
+      <line x1="500" y1="124" x2="530" y2="124" stroke="#8b2635" stroke-width="1.6" marker-end="url(#ar1)"/>
+
+      <text x="390" y="222" text-anchor="middle" font-size="13" fill="#3f6b52">警报过载 + 定位失灵 + 制动失效 = 身体持续活在「过去」</text>
+      <text x="390" y="246" text-anchor="middle" font-size="12" fill="#6b6660">注：此图为机制示意，非精确神经环路；布洛卡区在应激下活动下降，见下文「语言失效」</text>
+    </g>
+  </svg>
+  <figcaption>图 2 ｜ 创伤改写的三个脑系统：杏仁核、海马体与前额叶构成警报—定位—制动回路，任一环节失衡都会放大创伤反应。</figcaption>
+  </figure>
+
+  <h3>① 杏仁核：警报器过载</h3>
+  <p><span class="term">杏仁核</span>负责探测威胁。创伤后它的阈值显著降低——原本中性的刺激（关门声、回声、某种气味）被判定为危险，警报反复拉响。这解释了创伤幸存者的<strong>过度警觉</strong>：不是「胆小」，而是警报系统被重新校准到了极易触发的状态。</p>
+
+  <h3>② 海马体：定位器失灵</h3>
+  <p><span class="term">海马体</span>负责给记忆打上时间与地点的标签，让我们知道「那是过去」。创伤应激下海马体活动受抑、体积可能缩小，记忆因此无法被正确归档：它带着强烈的生理感受，却缺乏「已过去」的时间标记。于是闪回发生时，身体无法区分「回忆」与「正在发生」。</p>
+
+  <h3>③ 前额叶：制动器失效</h3>
+  <p><span class="term">内侧前额叶</span>是警报的刹车。创伤后它对杏仁核的抑制减弱——这正是「知道安全却感觉危险」的神经基础。理性告诉自己「这里没有爆炸」，身体却仍在准备逃跑或僵住。三者叠加，构成图 1 所示的回路失衡。</p>
+
+  <div class="note">这一「身体记忆」视角，也是本笔记后续创作的起点：如果创伤以身体状态而非语言叙事的形式保存，那么哀伤是否也有一部分写在身体里？第九节的示范命题正是由此生长。</div>
+</section>
+
+<section class="card" id="s4">
+  <h2>四、主题精读：从谈论创伤到驯服警报</h2>
+
+  <h3>1. 语言失效：为什么「讲出来」不够</h3>
+  <p>书中一个关键发现是：在极端应激状态下，<strong>布洛卡区</strong>（语言产生中枢）的活动显著下降。这意味着最深的创伤往往发生在「失语」之中——当事人有强烈的感受与图像，却找不到词。强迫其「把经过讲清楚」，不仅徒劳，还可能加深羞耻感：「我连话都说不清，是不是我的问题？」</p>
+  <div class="quote">「创伤最残酷的悖论之一：它摧毁了诉说创伤的能力。」</div>
+  <figure>
+  <svg viewBox="0 0 780 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="语言失效的恶性循环">
+    <defs>
+      <marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 z" fill="#8b2635"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="780" height="240" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">语言失效的恶性循环：为什么「讲出来就好了」可能造成二次伤害</text>
+
+      <rect x="30" y="48" width="128" height="82" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="94" y="76" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">① 极端应激</text>
+      <text x="94" y="100" text-anchor="middle" font-size="11" fill="#5d2b34">警报系统拉响</text>
+      <text x="94" y="118" text-anchor="middle" font-size="11" fill="#5d2b34">语言中枢受抑</text>
+
+      <rect x="178" y="48" width="128" height="82" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="242" y="76" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">② 布洛卡区</text>
+      <text x="242" y="100" text-anchor="middle" font-size="11" fill="#5d2b34">活动显著下降</text>
+      <text x="242" y="118" text-anchor="middle" font-size="11" fill="#5d2b34">感受无法命名</text>
+
+      <rect x="326" y="48" width="128" height="82" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="390" y="76" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">③ 找不到词</text>
+      <text x="390" y="100" text-anchor="middle" font-size="11" fill="#5d2b34">图像与感觉俱在</text>
+      <text x="390" y="118" text-anchor="middle" font-size="11" fill="#5d2b34">沉默或混乱</text>
+
+      <rect x="474" y="48" width="128" height="82" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="538" y="76" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">④ 被要求讲清楚</text>
+      <text x="538" y="100" text-anchor="middle" font-size="11" fill="#5d2b34">反复追问细节</text>
+      <text x="538" y="118" text-anchor="middle" font-size="11" fill="#5d2b34">越讲越挫败</text>
+
+      <rect x="622" y="48" width="128" height="82" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="686" y="76" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">⑤ 羞耻与孤立</text>
+      <text x="686" y="100" text-anchor="middle" font-size="11" fill="#5d2b34">「是不是我的问题」</text>
+      <text x="686" y="118" text-anchor="middle" font-size="11" fill="#5d2b34">更不愿开口</text>
+
+      <line x1="158" y1="89" x2="174" y2="89" stroke="#8b2635" stroke-width="1.6" marker-end="url(#ar4)"/>
+      <line x1="306" y1="89" x2="322" y2="89" stroke="#8b2635" stroke-width="1.6" marker-end="url(#ar4)"/>
+      <line x1="454" y1="89" x2="470" y2="89" stroke="#8b2635" stroke-width="1.6" marker-end="url(#ar4)"/>
+      <line x1="602" y1="89" x2="618" y2="89" stroke="#8b2635" stroke-width="1.6" marker-end="url(#ar4)"/>
+
+      <path d="M686,130 L686,166 L94,166 L94,132" fill="none" stroke="#8b2635" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#ar4)"/>
+      <text x="390" y="186" text-anchor="middle" font-size="12" fill="#8b2635">更不愿开口 → 羞耻加固沉默 → 循环闭合</text>
+      <text x="390" y="218" text-anchor="middle" font-size="12" fill="#3f6b52">出路：先确认安全，用非语言通道打破循环；叙述只在耐受窗口内发生</text>
+    </g>
+  </svg>
+  <figcaption>图 3 ｜ 语言失效的恶性循环：强迫叙述会把「找不到词」放大为羞耻与孤立，唯有先建立安全感才能打破循环。</figcaption>
+  </figure>
+
+  <h3>2. 身体重演：症状是未完成的动作</h3>
+  <p>范德考克强调，许多躯体症状是「被中断的防御动作」的残留：当时没能逃跑、没能反抗，动作的冲动被冻结在肌肉与姿势里。因此疗愈不只是「谈开」，还包括让身体完成那些未完成的动作——这是瑜伽、动作疗法与躯体体验疗法（Somatic Experiencing）的理论立足点。</p>
+
+  <h3>3. 三条疗愈路径：自上而下、自下而上、中层整合</h3>
+  <p>全书第三部分可以整理为三条路径。它们的区别不在「谁更高级」，而在<strong>从哪一层进入</strong>：</p>
+
+  <figure>
+  <svg viewBox="0 0 780 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="创伤疗愈三条路径">
+    <defs>
+      <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 z" fill="#2e5a88"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="780" height="290" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">三条疗愈路径：从语言、从身体、从觉知进入</text>
+
+      <rect x="24" y="52" width="228" height="170" rx="6" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="138" y="78" text-anchor="middle" font-size="15" fill="#8b2635" font-weight="bold">自上而下 · 语言</text>
+      <text x="138" y="104" text-anchor="middle" font-size="12" fill="#5d2b34">谈话治疗 / 认知重构</text>
+      <text x="138" y="126" text-anchor="middle" font-size="12" fill="#5d2b34">暴露疗法 / 叙事重建</text>
+      <text x="138" y="150" text-anchor="middle" font-size="12" fill="#5d2b34">入口：前额叶</text>
+      <text x="138" y="176" text-anchor="middle" font-size="12" fill="#5d2b34">前提：布洛卡区可工作</text>
+      <text x="138" y="202" text-anchor="middle" font-size="11" fill="#6b6660">适合：可清晰叙述者</text>
+
+      <rect x="276" y="52" width="228" height="170" rx="6" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="390" y="78" text-anchor="middle" font-size="15" fill="#2e5a88" font-weight="bold">自下而上 · 身体</text>
+      <text x="390" y="104" text-anchor="middle" font-size="12" fill="#24415f">瑜伽 / 呼吸 / 动作</text>
+      <text x="390" y="126" text-anchor="middle" font-size="12" fill="#24415f">躯体体验 / 按摩 / 运动</text>
+      <text x="390" y="150" text-anchor="middle" font-size="12" fill="#24415f">入口：内感受与肌肉</text>
+      <text x="390" y="176" text-anchor="middle" font-size="12" fill="#24415f">前提：先建立身体安全感</text>
+      <text x="390" y="202" text-anchor="middle" font-size="11" fill="#6b6660">适合：语言失效者</text>
+
+      <rect x="528" y="52" width="228" height="170" rx="6" fill="#e6efe9" stroke="#3f6b52"/>
+      <text x="642" y="78" text-anchor="middle" font-size="15" fill="#3f6b52" font-weight="bold">中层整合 · 觉知</text>
+      <text x="642" y="104" text-anchor="middle" font-size="12" fill="#3f6b52">正念 / 眼动脱敏 EMDR</text>
+      <text x="642" y="126" text-anchor="middle" font-size="12" fill="#3f6b52">神经反馈 / 艺术与戏剧</text>
+      <text x="642" y="150" text-anchor="middle" font-size="12" fill="#3f6b52">入口：觉知与信息整合</text>
+      <text x="642" y="176" text-anchor="middle" font-size="12" fill="#3f6b52">前提：耐受窗口内</text>
+      <text x="642" y="202" text-anchor="middle" font-size="11" fill="#6b6660">适合：稳定期整合</text>
+
+      <line x1="252" y1="138" x2="272" y2="138" stroke="#2e5a88" stroke-width="1.6" marker-end="url(#ar2)"/>
+      <line x1="504" y1="138" x2="524" y2="138" stroke="#2e5a88" stroke-width="1.6" marker-end="url(#ar2)"/>
+
+      <text x="390" y="252" text-anchor="middle" font-size="13" fill="#3f6b52">三路径不是替代关系，而是按耐受窗口与语言能力选择的组合</text>
+      <text x="390" y="274" text-anchor="middle" font-size="12" fill="#6b6660">原则：先稳定身体，再处理记忆，最后重建叙事</text>
+    </g>
+  </svg>
+  <figcaption>图 4 ｜ 三条疗愈路径：语言、身体、觉知各自从不同层级进入；选择依据是当事人的语言能力与耐受窗口，而非方法优劣。</figcaption>
+  </figure>
+
+  <table>
+    <tr><th style="width:16%">路径</th><th style="width:24%">代表方法</th><th>适用与限制</th></tr>
+    <tr><td>自上而下</td><td>谈话治疗、认知行为、叙事暴露</td><td>适合能清晰叙述者；对语言失效或高度解离者效果有限</td></tr>
+    <tr><td>自下而上</td><td>瑜伽、呼吸训练、躯体体验、运动</td><td>适合身体症状突出者；须先建立身体安全感，避免诱发闪回</td></tr>
+    <tr><td>中层整合</td><td>正念、EMDR、神经反馈、艺术与戏剧</td><td>适合稳定期的信息整合；仍需监测耐受窗口，防止过度激活</td></tr>
+  </table>
+
+  <h3>4. 一个贯穿全书的次序：安全感先于处理</h3>
+  <p>无论选择哪条路径，范德考克都把<strong>安全感</strong>放在第一位。创伤治疗不是「把创伤挖出来」，而是先让神经系统相信「现在安全了」，再谈处理记忆。这个次序与创伤急救中的「稳定化优先」完全一致——这也是本书对一线心理援助最具操作价值的提醒。</p>
+</section>
+
+<section class="card" id="s5">
+  <h2>五、带进三个真实场景</h2>
+  <p>下面把「先稳定身体、再处理记忆、最后重建叙事」的次序落到三类日常语境。注意：<strong>改写不是套话，而是把语言从「追问经过」转向「确认安全」</strong>。</p>
+  <table>
+    <tr><th style="width:15%">场景</th><th style="width:25%">常见说法（追问经过）</th><th style="width:43%">创伤知情式改写（先稳身体）</th><th style="width:17%">关键要点</th></tr>
+    <tr>
+      <td>应急心理服务<br>（消防指战员）</td>
+      <td>「你把当时的事再说一遍，详细点。」</td>
+      <td>「我们先不谈经过。你现在坐在这里，能感觉到椅子的支撑吗？如果愿意，慢慢看一眼房间，找一个让你觉得此刻安全的东西。」</td>
+      <td>先建立此刻的安全感；叙述只在耐受窗口内进行</td>
+    </tr>
+    <tr>
+      <td>亲子沟通<br>（经历惊吓的孩子）</td>
+      <td>「别怕，那件事已经过去了，你怎么还想？」</td>
+      <td>「你的身体还记得那件事，它现在很紧张。我们先一起慢慢呼吸，感觉脚踩在地上——你不需要现在讲出来。」</td>
+      <td>承认身体记忆的真实性；不强迫语言化</td>
+    </tr>
+    <tr>
+      <td>学术团队协作<br>（成员受挫后）</td>
+      <td>「你状态不对，先调整一下，把方案改完。」</td>
+      <td>「先停一下。你注意到自己现在肩膀很紧、呼吸很浅吗？我们休息两分钟。等你觉得能思考了，再一起看方案。」</td>
+      <td>把「状态不对」换成可观察的身体信号；先调节再任务</td>
+    </tr>
+  </table>
+  <figure>
+  <svg viewBox="0 0 780 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三场景的介入顺序矩阵">
+    <rect x="0" y="0" width="780" height="310" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">三场景的介入顺序：先安全 → 再调节 → 后叙述</text>
+
+      <rect x="140" y="44" width="190" height="28" rx="3" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="235" y="63" text-anchor="middle" font-size="12" fill="#8b2635" font-weight="bold">① 先安全 · 确认此刻</text>
+      <rect x="340" y="44" width="190" height="28" rx="3" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="435" y="63" text-anchor="middle" font-size="12" fill="#2e5a88" font-weight="bold">② 再调节 · 稳住身体</text>
+      <rect x="540" y="44" width="190" height="28" rx="3" fill="#e6efe9" stroke="#3f6b52"/>
+      <text x="635" y="63" text-anchor="middle" font-size="12" fill="#3f6b52" font-weight="bold">③ 后叙述 · 耐受窗口内</text>
+
+      <rect x="24" y="84" width="106" height="56" rx="3" fill="#f6f4f0" stroke="#d8d2c8"/>
+      <text x="77" y="118" text-anchor="middle" font-size="12" fill="#2b2b2b">消防指战员</text>
+      <rect x="140" y="84" width="190" height="56" fill="#fff" stroke="#d8d2c8"/>
+      <text x="235" y="106" text-anchor="middle" font-size="11" fill="#5d2b34">找一个此刻</text>
+      <text x="235" y="126" text-anchor="middle" font-size="11" fill="#5d2b34">觉得安全的东西</text>
+      <rect x="340" y="84" width="190" height="56" fill="#fff" stroke="#d8d2c8"/>
+      <text x="435" y="106" text-anchor="middle" font-size="11" fill="#24415f">感觉椅子</text>
+      <text x="435" y="126" text-anchor="middle" font-size="11" fill="#24415f">对自己的支撑</text>
+      <rect x="540" y="84" width="190" height="56" fill="#fff" stroke="#d8d2c8"/>
+      <text x="635" y="106" text-anchor="middle" font-size="11" fill="#3f6b52">愿意时才谈经过</text>
+      <text x="635" y="126" text-anchor="middle" font-size="11" fill="#3f6b52">不追问细节</text>
+
+      <rect x="24" y="148" width="106" height="56" rx="3" fill="#f6f4f0" stroke="#d8d2c8"/>
+      <text x="77" y="182" text-anchor="middle" font-size="12" fill="#2b2b2b">受惊的孩子</text>
+      <rect x="140" y="148" width="190" height="56" fill="#fff" stroke="#d8d2c8"/>
+      <text x="235" y="170" text-anchor="middle" font-size="11" fill="#5d2b34">身体记得</text>
+      <text x="235" y="190" text-anchor="middle" font-size="11" fill="#5d2b34">不是你的错</text>
+      <rect x="340" y="148" width="190" height="56" fill="#fff" stroke="#d8d2c8"/>
+      <text x="435" y="170" text-anchor="middle" font-size="11" fill="#24415f">一起慢慢呼吸</text>
+      <text x="435" y="190" text-anchor="middle" font-size="11" fill="#24415f">脚踩在地上</text>
+      <rect x="540" y="148" width="190" height="56" fill="#fff" stroke="#d8d2c8"/>
+      <text x="635" y="170" text-anchor="middle" font-size="11" fill="#3f6b52">不需要现在讲</text>
+      <text x="635" y="190" text-anchor="middle" font-size="11" fill="#3f6b52">先安静陪着</text>
+
+      <rect x="24" y="212" width="106" height="56" rx="3" fill="#f6f4f0" stroke="#d8d2c8"/>
+      <text x="77" y="246" text-anchor="middle" font-size="12" fill="#2b2b2b">受挫的团队成员</text>
+      <rect x="140" y="212" width="190" height="56" fill="#fff" stroke="#d8d2c8"/>
+      <text x="235" y="234" text-anchor="middle" font-size="11" fill="#5d2b34">先停一下</text>
+      <text x="235" y="254" text-anchor="middle" font-size="11" fill="#5d2b34">休息两分钟</text>
+      <rect x="340" y="212" width="190" height="56" fill="#fff" stroke="#d8d2c8"/>
+      <text x="435" y="234" text-anchor="middle" font-size="11" fill="#24415f">注意肩膀紧</text>
+      <text x="435" y="254" text-anchor="middle" font-size="11" fill="#24415f">呼吸变浅</text>
+      <rect x="540" y="212" width="190" height="56" fill="#fff" stroke="#d8d2c8"/>
+      <text x="635" y="234" text-anchor="middle" font-size="11" fill="#3f6b52">能思考之后</text>
+      <text x="635" y="254" text-anchor="middle" font-size="11" fill="#3f6b52">再一起看方案</text>
+
+      <text x="390" y="296" text-anchor="middle" font-size="12" fill="#3f6b52">共同结构：先让神经系统相信「此刻安全」，再谈身体调节，最后才在耐受窗口内重建叙事</text>
+    </g>
+  </svg>
+  <figcaption>图 5 ｜ 三场景共用同一介入顺序：确认安全 → 稳住身体 → 重建叙述；差别只在具体措辞，不在次序。</figcaption>
+  </figure>
+  <div class="note"><strong>创伤场景的特别提醒：</strong>身体取向的介入（呼吸、瑜伽、动作）并非人人适用。对部分当事人，关注呼吸或身体会直接触发闪回与惊恐。必须先评估耐受窗口，采用「小剂量、可退出、可暂停」的方式；任何身体练习都应以「当事人可以随时停下」为前提。书中最重要的提醒不是「做任何一种疗法」，而是<strong>先确认身体是否安全</strong>。</div>
+</section>
+
+<section class="card" id="s6">
+  <h2>六、批判性阅读：边界与误用</h2>
+  <p>一本深刻改变了创伤治疗图景的书，也需要被审慎使用。以下四点，是读完之后应当保留的清醒。</p>
+
+  <figure>
+  <svg viewBox="0 0 780 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="创伤介入的适用边界连续谱">
+    <rect x="0" y="0" width="780" height="212" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">创伤介入的适用边界：安全感先于一切处理</text>
+
+      <rect x="38" y="44" width="350" height="24" rx="3" fill="#f7eef0" stroke="#8b2635" stroke-dasharray="5,4"/>
+      <text x="213" y="61" text-anchor="middle" font-size="12" fill="#8b2635">急性期 · 耐受窗口狭窄：不宜深挖记忆</text>
+
+      <rect x="38" y="94" width="168" height="38" fill="#8b2635"/>
+      <text x="122" y="118" text-anchor="middle" font-size="13" fill="#ffffff">安全与稳定化</text>
+      <rect x="206" y="94" width="168" height="38" fill="#c98d96"/>
+      <text x="290" y="118" text-anchor="middle" font-size="13" fill="#ffffff">身体调节</text>
+      <rect x="374" y="94" width="168" height="38" fill="#2e5a88"/>
+      <text x="458" y="118" text-anchor="middle" font-size="13" fill="#ffffff">记忆处理</text>
+      <rect x="542" y="94" width="200" height="38" fill="#3f6b52"/>
+      <text x="642" y="118" text-anchor="middle" font-size="13" fill="#ffffff">叙事整合与成长</text>
+
+      <line x1="38" y1="140" x2="742" y2="140" stroke="#d8d2c8" stroke-width="1"/>
+      <text x="122" y="156" text-anchor="middle" font-size="11" fill="#6b6660">先稳住</text>
+      <text x="458" y="156" text-anchor="middle" font-size="11" fill="#6b6660">再处理</text>
+      <text x="642" y="156" text-anchor="middle" font-size="11" fill="#6b6660">最后重建</text>
+
+      <rect x="374" y="164" width="368" height="24" rx="3" fill="#eef3f8" stroke="#2e5a88" stroke-dasharray="5,4"/>
+      <text x="558" y="181" text-anchor="middle" font-size="12" fill="#2e5a88">身体练习须在耐受窗口内「小剂量、可退出」</text>
+    </g>
+  </svg>
+  <figcaption>图 6 ｜ 创伤介入的连续谱：急性期优先稳定化与身体调节；记忆处理与叙事整合须以耐受窗口为前提。</figcaption>
+  </figure>
+
+  <table>
+    <tr><th style="width:18%">维度</th><th>需要保留的审慎</th></tr>
+    <tr><td>证据强度</td><td>书中部分疗法（如神经反馈、某些身体疗法）的循证等级并不均衡；不宜把「案例有效」等同于「普遍有效」。选择方法时应优先参考系统评价与指南。</td></tr>
+    <tr><td>文化适配</td><td>书中以西方个体主义语境为主；中文语境中的躯体化表达（如「胸闷」「心慌」）与「忍」「熬」的文化脚本，要求对「身体记忆」作本土化转译，而非照搬术语。</td></tr>
+    <tr><td>触发风险</td><td>身体聚焦练习可能诱发闪回与惊恐；呼吸、静观并非对所有人都安全。必须先评估、小剂量、可退出。</td></tr>
+    <tr><td>次序误用</td><td>常见的误用是「跳过稳定化直接处理记忆」，或「用身体练习掩盖尚未处理的创伤」。次序错误比方法错误更危险。</td></tr>
+  </table>
+
+  <div class="note"><strong>一次用砸的记录：</strong>我曾请一位救援者「试着感受一下身体哪里有紧绷，然后慢慢深呼吸」。他沉默片刻后说：「我一闭眼就回到现场，呼吸越慢，爆炸声越清楚。」那一刻我才明白：对某些当事人，<em>身体本身就是触发源</em>。身体取向不是「更温柔」的代名词——没有评估与退出机制，它可以比谈话更猛烈。此后我不再先问「你身体哪里紧」，而先问「此刻这里，有什么让你觉得是安全的」。</div>
+
+  <p>换言之，<strong>本书的价值在于它纠正了「创伤只是记忆」的偏见，而不在于它提供了一套可以照搬的疗法清单</strong>。读完之后，如果只记住了「做瑜伽、练呼吸」，其实是读浅了；如果开始习惯性地问「他的身体现在安全吗」，才算真正读进去了。</p>
+</section>
+
+<section class="card" id="s7">
+  <h2>七、一页速查表</h2>
+  <table>
+    <tr><th>要点</th><th>核心动作</th><th>自问句</th><th>常见陷阱</th></tr>
+    <tr><td>杏仁核</td><td>识别警报过载</td><td>「什么刺激被误判为危险？」</td><td>把警觉当作「胆小」或「性格问题」</td></tr>
+    <tr><td>海马体</td><td>确认时间标记</td><td>「记忆有没有「已过去」的标签？」</td><td>把闪回当作「记性差」或「不配合」</td></tr>
+    <tr><td>前额叶</td><td>理解制动失效</td><td>「他知道安全，但身体相信吗？」</td><td>用讲道理代替调节</td></tr>
+    <tr><td>语言失效</td><td>不强迫叙述</td><td>「他现在找得到词吗？」</td><td>追问细节、要求「讲清楚」</td></tr>
+    <tr><td>身体记忆</td><td>先建立身体安全感</td><td>「此刻身体是否安全？」</td><td>无评估地直接做呼吸或静观</td></tr>
+    <tr><td>次序</td><td>稳定 → 处理 → 整合</td><td>「是否跳过了稳定化？」</td><td>在急性期深挖创伤记忆</td></tr>
+  </table>
+</section>
+
+<section class="card" id="s8">
+  <h2>八、金句与延伸</h2>
+  <details>
+    <summary>展开：值得一再回味的句子</summary>
+    <div class="details-body">
+      <p>1. 「身体从未忘记：创伤被铭刻在身体里，而不是仅仅留在记忆里。」</p>
+      <p>2. 「最深的创伤往往无法被讲述，因为语言中枢在极端应激下离线了。」</p>
+      <p>3. 「闪回不是回忆，而是身体认为事件正在重演。」</p>
+      <p>4. 「疗愈的起点不是处理创伤，而是确认此刻的安全。」</p>
+      <p>5. 「知道安全与感觉安全之间，隔着一整个神经系统。」</p>
+      <p>6. 「被中断的防御动作会留在肌肉与姿势里，等待被完成。」</p>
+      <p>7. 「任何身体练习，都必须允许当事人随时停下。」</p>
+    </div>
+  </details>
+  <details>
+    <summary>展开：延伸阅读与参考书目</summary>
+    <div class="details-body">
+      <ol class="refs">
+        <li>van der Kolk, B. A. <em>The Body Keeps the Score: Brain, Mind, and Body in the Healing of Trauma</em>. Viking, 2014.</li>
+        <li>巴塞尔·范德考克.《身体从未忘记：心理创伤疗愈中的大脑、心智和身体》. 北京：机械工业出版社.</li>
+        <li>Levine, P. A. <em>Waking the Tiger: Healing Trauma</em>. North Atlantic Books, 1997.（躯体体验疗法的经典基础）</li>
+        <li>Herman, J. L. <em>Trauma and Recovery</em>. Basic Books, 1992.（复杂创伤与康复三阶段模型）</li>
+      </ol>
+      <p style="font-size:13px;color:#6b6660">说明：以上书目均为公开出版的真实文献；本笔记中的机制阐释基于原著核心框架，案例改写为便于中文读者理解的示范，非原著逐字引文。</p>
+    </div>
+  </details>
+</section>
+
+<section class="card" id="s9">
+  <h2>九、创造层：把笔记变成作品</h2>
+  <p class="lead">前八节完成了理解与应用。创造层要回答的是：这些概念能生成什么原本不存在的东西？创造不是把笔记再抄一遍，而是产出可独立存在的观点、工具或文本——它标志着读者从「接收者」转为「生产者」。</p>
+
+  <figure>
+  <svg viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="创造层从笔记到作品的转化路径">
+    <defs>
+      <marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 z" fill="#8b2635"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="780" height="220" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">创造层：从笔记到作品的转化路径</text>
+
+      <rect x="30" y="66" width="180" height="94" rx="6" fill="#f6f4f0" stroke="#d8d2c8"/>
+      <text x="120" y="94" text-anchor="middle" font-size="14" fill="#2b2b2b">输入 · 笔记素材</text>
+      <text x="120" y="120" text-anchor="middle" font-size="12" fill="#6b6660">三重脑 / 身体记忆</text>
+      <text x="120" y="140" text-anchor="middle" font-size="12" fill="#6b6660">三路径 / 适用边界</text>
+
+      <rect x="300" y="66" width="180" height="94" rx="6" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="390" y="94" text-anchor="middle" font-size="14" fill="#8b2635">加工 · 重组对接</text>
+      <text x="390" y="120" text-anchor="middle" font-size="12" fill="#5d2b34">按问题重组</text>
+      <text x="390" y="140" text-anchor="middle" font-size="12" fill="#5d2b34">对接哀伤与本土情境</text>
+
+      <rect x="570" y="66" width="180" height="94" rx="6" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="660" y="94" text-anchor="middle" font-size="14" fill="#2e5a88">产出 · 三类作品</text>
+      <text x="660" y="120" text-anchor="middle" font-size="12" fill="#24415f">观点 / 工具</text>
+      <text x="660" y="140" text-anchor="middle" font-size="12" fill="#24415f">可分享文本</text>
+
+      <line x1="210" y1="113" x2="296" y2="113" stroke="#8b2635" stroke-width="1.8" marker-end="url(#ar3)"/>
+      <line x1="480" y1="113" x2="566" y2="113" stroke="#8b2635" stroke-width="1.8" marker-end="url(#ar3)"/>
+
+      <text x="390" y="192" text-anchor="middle" font-size="13" fill="#3f6b52">检验三问：脱离原书可读？说出原书未说？可被使用或反驳？</text>
+    </g>
+  </svg>
+  <figcaption>图 7 ｜ 创造层的转化路径：素材经重组与情境对接，产出观点、工具或文本，再通过三问检验。</figcaption>
+  </figure>
+
+  <h3>三个产出方向</h3>
+  <table>
+    <tr><th style="width:18%">产出形态</th><th style="width:32%">做法</th><th>与本书结合的具体例子</th></tr>
+    <tr><td>原创观点</td><td>把身体记忆视角与自己的专业领域对接，提出可论证的新命题</td><td>「躯体哀伤：丧失之痛以身体状态保存，哀伤的完成需要身体在没有对方的世界里重新学会调节」</td></tr>
+    <tr><td>可复用工具</td><td>把「先稳身体、再处理、后整合」压缩为可打印的自查卡</td><td>「创伤知情沟通自查卡」：此刻安全吗？身体信号是什么？是否跳过了稳定化？</td></tr>
+    <tr><td>可分享文本</td><td>用白话写一个完整场景，让概念在故事中落地</td><td>短文《那声关门》：用身体记忆视角解读救援人员的过度警觉——不是脆弱，是警报系统被重新校准</td></tr>
+  </table>
+
+  <h3>示范命题：把身体记忆接入哀伤工作</h3>
+  <p>以下是从本书出发、但原书并未直接写出的一个命题，作为「创造」的示范：</p>
+  <div class="quote">哀伤不仅是一段需要被叙述的丧失，也是一种写在身体里的状态。当依恋对象离去，身体失去的不是「一个人」，而是一整套共同调节的节律——被安抚时的呼吸、被陪伴时的肌肉放松、被看见时的安定感。因此，哀伤的完成不在于「讲清楚失去的过程」，而在于身体在没有对方的世界里，重新学会调节自己。这一命题把「身体从未忘记」从创伤扩展到哀伤：身体记住的不只是危险，也包括联结；而联结的丧失，同样需要身体层面的重新学习。</div>
+  <div class="note"><strong>创造检验三问：</strong>① 脱离原书，别人能读懂吗？② 它是否说出了原书没有直接说出的东西？③ 它能否被别人使用、检验或反驳？三问皆过，笔记才真正变成了作品。</div>
+
+  <details>
+    <summary>展开：四项创作练习（每项约 15 分钟）</summary>
+    <div class="details-body">
+      <ol>
+        <li>写一段 300 字观点，把「身体记忆」与你最熟悉的一个专业场景对接。</li>
+        <li>设计一张可打印的「创伤知情沟通自查卡」，限 5 行以内。</li>
+        <li>用白话写一个 800 字场景，让「安全感先于处理」的次序在故事中落地。</li>
+        <li>找一位同事复述你的观点；若复述不出，重写到能被复述为止。</li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<footer>
+  跟我一起读《身体从未忘记》· 读书笔记 · 2026-12-03<br>
+  白底 · 细边框 · 衬线体 ｜ 单文件 HTML，可离线阅读与打印
+</footer>
+
+</div>
+</body>
+</html>
