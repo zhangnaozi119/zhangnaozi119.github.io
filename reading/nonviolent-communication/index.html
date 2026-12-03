@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跟我一起读《非暴力沟通》</title>
+<style>
+  :root{
+    --ink:#2b2b2b; --muted:#6b6660; --line:#d8d2c8; --paper:#ffffff;
+    --bg:#faf9f6; --red:#8b2635; --red-soft:#f7eef0; --blue:#2e5a88; --blue-soft:#eef3f8;
+    --green:#3f6b52;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Songti SC","SimSun","Noto Serif SC","Source Han Serif SC",serif;
+    font-size:16px; line-height:1.9;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:40px 22px 80px}
+  header.cover{
+    background:var(--paper); border:1px solid var(--line); border-top:4px solid var(--red);
+    padding:38px 42px 30px; margin-bottom:26px;
+  }
+  .kicker{font-size:13px; letter-spacing:.18em; color:var(--red); margin:0 0 14px}
+  h1{font-size:34px; line-height:1.35; margin:0 0 10px; font-weight:600; color:var(--ink)}
+  .subtitle{font-size:17px; color:var(--muted); margin:0 0 22px}
+  .meta{border-top:1px dashed var(--line); padding-top:16px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:8px 26px}
+  nav.toc{
+    background:var(--paper); border:1px solid var(--line); padding:18px 24px; margin-bottom:26px;
+  }
+  nav.toc b{font-size:13px; color:var(--red); letter-spacing:.1em}
+  nav.toc ol{margin:10px 0 0; padding-left:20px; columns:2; column-gap:34px}
+  nav.toc li{margin:4px 0; break-inside:avoid}
+  nav.toc a{color:var(--blue); text-decoration:none}
+  nav.toc a:hover{text-decoration:underline}
+  section.card{
+    background:var(--paper); border:1px solid var(--line); padding:28px 34px; margin-bottom:20px;
+  }
+  h2{
+    font-size:22px; margin:0 0 18px; padding-left:14px; border-left:4px solid var(--red);
+    font-weight:600; line-height:1.4;
+  }
+  h3{font-size:17px; margin:26px 0 10px; color:var(--red); font-weight:600}
+  p{margin:0 0 14px}
+  .lead{font-size:17px; color:#3a3530}
+  strong{font-weight:600}
+  .term{color:var(--red); font-weight:600}
+  .quote{
+    background:var(--red-soft); border-left:3px solid var(--red); padding:14px 20px; margin:18px 0;
+    color:#5d2b34; font-size:15px;
+  }
+  .note{
+    background:var(--blue-soft); border-left:3px solid var(--blue); padding:14px 20px; margin:18px 0;
+    color:#24415f; font-size:15px;
+  }
+  figure{margin:24px 0; text-align:center}
+  figure svg{max-width:100%; height:auto; border:1px solid var(--line); background:#fff}
+  figcaption{font-size:13px; color:var(--muted); margin-top:8px}
+  table{width:100%; border-collapse:collapse; margin:18px 0; font-size:14.5px}
+  th,td{border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top}
+  th{background:var(--red-soft); color:var(--red); font-weight:600; white-space:nowrap}
+  tr:nth-child(even) td{background:#fdfcfb}
+  details{margin:14px 0; border:1px solid var(--line)}
+  summary{cursor:pointer; padding:12px 16px; background:#f6f4f0; font-weight:600; color:var(--blue)}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  .details-body{padding:16px 20px}
+  .details-body p:last-child{margin-bottom:0}
+  ol.refs{padding-left:22px}
+  ol.refs li{margin-bottom:10px; font-size:14px}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:30px; padding-top:20px; border-top:1px solid var(--line)}
+  .tag{display:inline-block; font-size:12px; color:var(--red); border:1px solid var(--red); padding:1px 8px; border-radius:2px; margin-right:8px}
+  @media (max-width:640px){
+    header.cover,section.card{padding:22px 20px}
+    h1{font-size:27px}
+    nav.toc ol{columns:1}
+    table{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<nav style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid #d8d2c8"><div style="max-width:900px;margin:auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><a href="../index.html" style="font-family:Songti SC,SimSun,serif;font-weight:600;color:#8b2635;text-decoration:none;font-size:15px">读书笔记 · Reading notes</a><div style="display:flex;gap:13px;flex-wrap:wrap;font-size:13px;color:#6b6660"><a href="../../index.html" style="text-decoration:none">首页</a><a href="../index.html" style="text-decoration:none;color:#8b2635">读书笔记</a><a href="../../books/index.html" style="text-decoration:none">书库</a><a href="../../knowledge/index.html" style="text-decoration:none">知识库</a><a href="../../software/index.html" style="text-decoration:none">软件</a><a href="../../hardware/index.html" style="text-decoration:none">硬件</a><a href="../../business/index.html" style="text-decoration:none">思路</a></div></div></nav>
+<div class="wrap">
+
+<header class="cover">
+  <p class="kicker">读书笔记 · 陪伴式精读</p>
+  <h1>跟我一起读《非暴力沟通》</h1>
+  <p class="subtitle">从「观察—感受—需要—请求」出发，重新学习人与人之间的连接</p>
+  <div class="meta">
+    <span>📖 书目：马歇尔·卢森堡《非暴力沟通》（阮昆华 译，华夏出版社）</span>
+    <span>🗓 笔记日期：2026-12-03</span>
+    <span>✍️ 阅读视角：心理学 / 创伤与哀伤 / 亲子与团队沟通</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <b>目录</b>
+  <ol>
+    <li><a href="#s1">一、卷首：这不是一本话术书</a></li>
+    <li><a href="#s2">二、全书全景与核心命题</a></li>
+    <li><a href="#s3">三、骨架：非暴力沟通四要素</a></li>
+    <li><a href="#s4">四、主题精读：从评判到连接</a></li>
+    <li><a href="#s5">五、带进三个真实场景</a></li>
+    <li><a href="#s6">六、批判性阅读：边界与误用</a></li>
+    <li><a href="#s7">七、一页速查表</a></li>
+    <li><a href="#s8">八、金句与延伸</a></li>
+    <li><a href="#s9">九、创造层：把笔记变成作品</a></li>
+  </ol>
+</nav>
+
+<section class="card" id="s1">
+  <h2>一、卷首：这不是一本话术书</h2>
+  <p class="lead">《非暴力沟通》最常被误读的地方，是被当成一套「四句话公式」。卢森堡博士真正关心的，不是让我们把话说得更漂亮，而是完成一次内向的转向——从「别人做错了什么」转向「我真正看重的是什么」。</p>
+  <p>书中反复出现的一个判断是：我们的痛苦来自尚未满足的需要，而暴力沟通把责任推给对方。非暴力沟通（Nonviolent Communication，简称 NVC）所做的，是把责任收回到自己手里：我看见自己的观察、感受与需要，再以<strong>请求而非要求</strong>的方式，向对方发出连接的邀请。</p>
+  <p class="lead">我带着一个具体的问题读这本书：在哀伤陪伴与应急心理服务中，「陪伴」为何总是不自觉地滑向「修复」？面对一位沉默的救援人员，或一位久久走不出丧失的家属，我们急于让其「好起来」的冲动，究竟来自专业善意，还是来自对痛苦本身的回避？NVC 的语言能否阻止这种滑移——让我们停在对方身边，而不是把对方推回「正常」？这个问题构成了本笔记的阅读视角：我不把本书当作沟通技巧集，而把它当作一种重新理解「痛苦如何被言说」的语言。</p>
+  <div class="quote">「非暴力沟通的目的，是建立连接——与自己，也与他人。它被称为『非暴力』，是因为暴力的根源在于我们把痛苦归咎于他人，并用指责、嘲讽、威胁甚至惩罚来表达这种归咎。」</div>
+  <p>因此，读这本书的正确姿势不是背下四步，而是在每一次想指责的瞬间，停一下，问自己：我现在观察到的<strong>事实</strong>是什么？我有什么<strong>感受</strong>？这感受背后未被满足的<strong>需要</strong>是什么？我能否提出一个对方可以说「不」的<strong>请求</strong>？</p>
+</section>
+
+<section class="card" id="s2">
+  <h2>二、全书全景与核心命题</h2>
+  <p>马歇尔·卢森堡（Marshall B. Rosenberg，1934—2015），临床心理学博士，NVC 体系创始人。他的实践场域横跨学校、监狱、医院与跨国冲突调解——在以色列、巴勒斯坦、印度、波兰等地，他把这套语言用于化解敌意。本书英文原名 <em>Nonviolent Communication: A Language of Life</em>，中译本由阮昆华翻译、华夏出版社出版。</p>
+  <p>全书可以压缩为一条因果链：</p>
+  <div class="note"><strong>触发事件 → 我们的想法与评判 → 感受 → 需要是否被看见 → 表达方式（指责 / 连接）</strong><br>暴力沟通把「感受」直接归因于对方的行为；NVC 则指出：对方的行为只是<em>触发</em>，感受的真正来源是<em>我们自己的需要</em>。这一步，是全书最具颠覆性的地方。</div>
+  <p>书中归纳了四种「异化的沟通方式」，它们至今仍活跃在日常与网络语境中：</p>
+
+  <figure>
+  <svg viewBox="0 0 780 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="异化沟通与非暴力沟通对比图">
+    <defs>
+      <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 z" fill="#2e5a88"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="780" height="262" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">异化的沟通 vs 非暴力沟通：同一情境的两种走向</text>
+
+      <rect x="18" y="42" width="348" height="34" fill="#8b2635"/>
+      <text x="192" y="64" text-anchor="middle" font-size="14" fill="#ffffff">异化的沟通方式 · 判断与归咎</text>
+      <rect x="414" y="42" width="348" height="34" fill="#2e5a88"/>
+      <text x="588" y="64" text-anchor="middle" font-size="14" fill="#ffffff">非暴力沟通 · 观察与连接</text>
+
+      <rect x="18" y="84" width="348" height="38" fill="#f7eef0" stroke="#e8d5d9"/>
+      <text x="32" y="101" font-size="13" fill="#8b2635">道德评判</text>
+      <text x="32" y="116" font-size="11" fill="#6b6660">「你太自私了」</text>
+      <rect x="18" y="126" width="348" height="38" fill="#f7eef0" stroke="#e8d5d9"/>
+      <text x="32" y="143" font-size="13" fill="#8b2635">进行比较</text>
+      <text x="32" y="158" font-size="11" fill="#6b6660">「你看别人家的孩子」</text>
+      <rect x="18" y="168" width="348" height="38" fill="#f7eef0" stroke="#e8d5d9"/>
+      <text x="32" y="185" font-size="13" fill="#8b2635">回避责任</text>
+      <text x="32" y="200" font-size="11" fill="#6b6660">「我不得不这样做」</text>
+      <rect x="18" y="210" width="348" height="38" fill="#f7eef0" stroke="#e8d5d9"/>
+      <text x="32" y="227" font-size="13" fill="#8b2635">强人所难</text>
+      <text x="32" y="242" font-size="11" fill="#6b6660">「你不听话我就……」</text>
+
+      <rect x="414" y="84" width="348" height="38" fill="#eef3f8" stroke="#c9d8e8"/>
+      <text x="428" y="101" font-size="13" fill="#2e5a88">观察</text>
+      <text x="428" y="116" font-size="11" fill="#6b6660">只说可核对的事实</text>
+      <rect x="414" y="126" width="348" height="38" fill="#eef3f8" stroke="#c9d8e8"/>
+      <text x="428" y="143" font-size="13" fill="#2e5a88">感受</text>
+      <text x="428" y="158" font-size="11" fill="#6b6660">命名真实的情绪</text>
+      <rect x="414" y="168" width="348" height="38" fill="#eef3f8" stroke="#c9d8e8"/>
+      <text x="428" y="185" font-size="13" fill="#2e5a88">需要</text>
+      <text x="428" y="200" font-size="11" fill="#6b6660">找到自身未满足的需要</text>
+      <rect x="414" y="210" width="348" height="38" fill="#eef3f8" stroke="#c9d8e8"/>
+      <text x="428" y="227" font-size="13" fill="#2e5a88">请求</text>
+      <text x="428" y="242" font-size="11" fill="#6b6660">具体、正向、允许拒绝</text>
+
+      <line x1="372" y1="150" x2="408" y2="150" stroke="#2e5a88" stroke-width="1.8" marker-end="url(#ar2)"/>
+    </g>
+  </svg>
+  <figcaption>图 2 ｜ 四种异化方式遮蔽连接，四要素恢复完整表达——二者是同一情境的两种走向。</figcaption>
+  </figure>
+  <table>
+    <tr><th>异化方式</th><th>典型说法</th><th>为何遮蔽连接</th></tr>
+    <tr><td>道德评判</td><td>「你太自私了」</td><td>用自己的标准代替观察，把价值判断当作事实</td></tr>
+    <tr><td>进行比较</td><td>「你看别人家的孩子」</td><td>比较本身即是一种贬低，让人感到「不够好」</td></tr>
+    <tr><td>回避责任</td><td>「我不得不这样做」</td><td>用「不得不」抹去自己的选择与责任</td></tr>
+    <tr><td>强人所难</td><td>「你不听话我就……」</td><td>以惩罚为后盾的「要求」，本质是威胁</td></tr>
+  </table>
+</section>
+
+<section class="card" id="s3">
+  <h2>三、骨架：非暴力沟通四要素</h2>
+  <p>以下是全书最核心的结构。请把它看作一条<strong>朝向连接的路径</strong>，而不是四句必须逐字说出口的台词。</p>
+
+  <figure>
+  <svg viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="非暴力沟通四要素流程图">
+    <defs>
+      <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 z" fill="#8b2635"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="780" height="250" fill="#ffffff"/>
+    <text x="390" y="30" text-anchor="middle" font-family="SimSun,serif" font-size="15" fill="#6b6660">非暴力沟通的四个要素（NVC 四步路径）</text>
+
+    <g font-family="SimSun,serif">
+      <rect x="22" y="62" width="160" height="108" rx="6" fill="#f7eef0" stroke="#8b2635" stroke-width="1.5"/>
+      <text x="102" y="92" text-anchor="middle" font-size="20" fill="#8b2635" font-weight="bold">① 观察</text>
+      <text x="102" y="120" text-anchor="middle" font-size="12" fill="#5d2b34">只说事实，不贴标签</text>
+      <text x="102" y="142" text-anchor="middle" font-size="12" fill="#5d2b34">「这周你有三个晚上</text>
+      <text x="102" y="158" text-anchor="middle" font-size="12" fill="#5d2b34">九点后回家」</text>
+
+      <rect x="218" y="62" width="160" height="108" rx="6" fill="#f7eef0" stroke="#8b2635" stroke-width="1.5"/>
+      <text x="298" y="92" text-anchor="middle" font-size="20" fill="#8b2635" font-weight="bold">② 感受</text>
+      <text x="298" y="120" text-anchor="middle" font-size="12" fill="#5d2b34">说出情绪，而非评判</text>
+      <text x="298" y="142" text-anchor="middle" font-size="12" fill="#5d2b34">「我感到孤单」</text>
+      <text x="298" y="158" text-anchor="middle" font-size="12" fill="#5d2b34">而非「你不在乎我」</text>
+
+      <rect x="414" y="62" width="160" height="108" rx="6" fill="#eef3f8" stroke="#2e5a88" stroke-width="1.5"/>
+      <text x="494" y="92" text-anchor="middle" font-size="20" fill="#2e5a88" font-weight="bold">③ 需要</text>
+      <text x="494" y="120" text-anchor="middle" font-size="12" fill="#24415f">感受的根源在自身</text>
+      <text x="494" y="142" text-anchor="middle" font-size="12" fill="#24415f">「我需要被重视」</text>
+      <text x="494" y="158" text-anchor="middle" font-size="12" fill="#24415f">「我看重联结」</text>
+
+      <rect x="610" y="62" width="148" height="108" rx="6" fill="#eef3f8" stroke="#2e5a88" stroke-width="1.5"/>
+      <text x="684" y="92" text-anchor="middle" font-size="20" fill="#2e5a88" font-weight="bold">④ 请求</text>
+      <text x="684" y="120" text-anchor="middle" font-size="12" fill="#24415f">具体、正向、可拒绝</text>
+      <text x="684" y="142" text-anchor="middle" font-size="12" fill="#24415f">「你愿意今晚陪我</text>
+      <text x="684" y="158" text-anchor="middle" font-size="12" fill="#24415f">聊十分钟吗？」</text>
+
+      <line x1="183" y1="116" x2="214" y2="116" stroke="#8b2635" stroke-width="1.8" marker-end="url(#ar)"/>
+      <line x1="379" y1="116" x2="410" y2="116" stroke="#8b2635" stroke-width="1.8" marker-end="url(#ar)"/>
+      <line x1="575" y1="116" x2="606" y2="116" stroke="#2e5a88" stroke-width="1.8" marker-end="url(#ar)"/>
+
+      <path d="M684 175 C684 214 102 214 102 175" fill="none" stroke="#3f6b52" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#ar)"/>
+      <text x="393" y="218" text-anchor="middle" font-size="13" fill="#3f6b52">目的：与自己、与他人建立连接（允许对方说「不」）</text>
+    </g>
+  </svg>
+  <figcaption>图 1 ｜ NVC 四要素：表达与倾听共用同一骨架，箭头回到「连接」而非「说服」。</figcaption>
+  </figure>
+
+  <h3>① 观察：区分观察与评论</h3>
+  <p><span class="term">观察</span>是清楚地说出你所看到的事实，而不夹带判断。「这周你有三个晚上九点以后回家」是观察；「你总是不顾家」是评论。评论一旦出现，对方听到的就不是事实，而是指控，防御随即启动。书中的一个关键提醒是：带有「总是」「从不」「每次」的表述，几乎都是评论而非观察。</p>
+
+  <h3>② 感受：区分感受与想法</h3>
+  <p><span class="term">感受</span>是情绪或身体状态：受伤、害怕、喜悦、焦急、平静。而「我觉得你不爱我」「我觉得被忽视了」在语法上像感受，实质是对他人的判断。书中给出的检验方法很简单：把「我觉得」后面的内容换成「我认为」，如果句子依然成立，那它就是想法，不是感受。</p>
+
+  <figure>
+  <svg viewBox="0 0 780 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="感受与想法辨析流程图">
+    <defs>
+      <marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 z" fill="#8b2635"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="780" height="236" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">「感受」还是「想法」？——一个句子的拆解</text>
+
+      <rect x="288" y="44" width="204" height="38" rx="5" fill="#f6f4f0" stroke="#d8d2c8"/>
+      <text x="390" y="68" text-anchor="middle" font-size="14" fill="#2b2b2b">「我觉得你不爱我」</text>
+
+      <path d="M390 82 C390 100 190 96 190 112" fill="none" stroke="#8b2635" stroke-width="1.6" marker-end="url(#ar3)"/>
+      <path d="M390 82 C390 100 590 96 590 112" fill="none" stroke="#2e5a88" stroke-width="1.6" marker-end="url(#ar3)"/>
+
+      <rect x="40" y="114" width="300" height="52" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="56" y="135" font-size="13" fill="#5d2b34">检验：换成「我认为你不爱我」仍成立</text>
+      <text x="56" y="155" font-size="12" fill="#8b2635">→ 这是想法，不是感受</text>
+
+      <rect x="440" y="114" width="300" height="52" rx="5" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="456" y="135" font-size="13" fill="#24415f">翻译：「我感到孤单、失落」</text>
+      <text x="456" y="155" font-size="12" fill="#2e5a88">→ 这才是感受</text>
+
+      <line x1="190" y1="166" x2="190" y2="186" stroke="#8b2635" stroke-width="1.6" marker-end="url(#ar3)"/>
+      <line x1="590" y1="166" x2="590" y2="186" stroke="#2e5a88" stroke-width="1.6" marker-end="url(#ar3)"/>
+
+      <rect x="40" y="188" width="300" height="36" rx="5" fill="#f7eef0" stroke="#e8d5d9"/>
+      <text x="56" y="211" font-size="12" fill="#5d2b34">追问需要：我需要被重视、被联结</text>
+      <rect x="440" y="188" width="300" height="36" rx="5" fill="#eef3f8" stroke="#c9d8e8"/>
+      <text x="456" y="211" font-size="12" fill="#24415f">表达请求：你愿意告诉我最近怎么了吗？</text>
+    </g>
+  </svg>
+  <figcaption>图 3 ｜ 替换检验法：把「我觉得」换成「我认为」仍成立，就是想法；再向下追问需要，才能抵达感受。</figcaption>
+  </figure>
+
+  <h3>③ 需要：感受的根源</h3>
+  <p><span class="term">需要</span>是全书的枢纽。卢森堡指出：别人的言行可以<em>触发</em>我们的感受，但不是感受的<em>原因</em>；原因是我们对安全、归属、自主、被看见、意义等普遍需要的满足或受挫。「你让我生气」因此被改写为「我生气，因为我需要被尊重」。这一步把我们从指责的惯性中解放出来，也让我们有能力对自己负责。</p>
+  <p>这一「需要」视角，也是本笔记后续创作的起点：若把哀伤理解为一种未被满足的联结需要，陪伴的目标便不再是「消除痛苦」，而是「重建联结」——第九节的示范命题正是由此生长。</p>
+
+  <h3>④ 请求：请求与要求的分界</h3>
+  <p><span class="term">请求</span>需要具体、正向、可行，并且允许对方拒绝。「你愿意今晚陪我聊十分钟吗？」是请求；「你能不能多关心我？」是模糊的要求。区分两者的试金石是：当对方说「不」时，你是否仍能维持连接？如果答案是否定的，那它就不是请求，而是命令。</p>
+
+  <div class="note"><strong>别忘了倾听这一半。</strong>NVC 不只是「表达四步」，也是「倾听四步」：听到对方的观察、感受、需要与请求。书中「用全身心倾听」一章特别强调：倾听不是安慰、不是出主意、也不是机械复述，而是暂时放下自己的评判，陪对方待在他的感受里。表达与倾听，共用同一副骨架。</div>
+</section>
+
+<section class="card" id="s4">
+  <h2>四、主题精读：从评判到连接</h2>
+
+  <h3>1. 愤怒：它是信号，不是目的</h3>
+  <p>书中对愤怒的处理极具临床价值。卢森堡认为，愤怒是<strong>尚未满足的需要</strong>发出的信号；但愤怒本身无法表达需要，它只会制造距离。书中给出的转化路径是：停下来、深呼吸 → 觉察脑中那些评判性的想法（「他太过分了」）→ 追问自己真正需要什么（「我需要公平 / 休息 / 被听见」）→ 把需要说出来。</p>
+
+  <figure>
+  <svg viewBox="0 0 780 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="愤怒转化五步阶梯图">
+    <defs>
+      <marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 z" fill="#8b2635"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="780" height="268" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">愤怒的转化路径：从信号到需要</text>
+
+      <rect x="28" y="176" width="128" height="52" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="92" y="197" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">① 停下来</text>
+      <text x="92" y="215" text-anchor="middle" font-size="11" fill="#5d2b34">深呼吸，暂停反应</text>
+
+      <rect x="178" y="146" width="128" height="82" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="242" y="167" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">② 觉察想法</text>
+      <text x="242" y="185" text-anchor="middle" font-size="11" fill="#5d2b34">「他太过分了」</text>
+
+      <rect x="328" y="116" width="128" height="112" rx="5" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="392" y="137" text-anchor="middle" font-size="13" fill="#2e5a88" font-weight="bold">③ 追问需要</text>
+      <text x="392" y="155" text-anchor="middle" font-size="11" fill="#24415f">我需要什么？</text>
+
+      <rect x="478" y="86" width="128" height="142" rx="5" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="542" y="107" text-anchor="middle" font-size="13" fill="#2e5a88" font-weight="bold">④ 说出需要</text>
+      <text x="542" y="125" text-anchor="middle" font-size="11" fill="#24415f">公平 / 休息 / 被听见</text>
+
+      <rect x="628" y="56" width="128" height="172" rx="5" fill="#e6efe9" stroke="#3f6b52"/>
+      <text x="692" y="77" text-anchor="middle" font-size="13" fill="#3f6b52" font-weight="bold">⑤ 连接恢复</text>
+      <text x="692" y="95" text-anchor="middle" font-size="11" fill="#3f6b52">需要被看见</text>
+
+      <line x1="157" y1="180" x2="174" y2="155" stroke="#8b2635" stroke-width="1.6" marker-end="url(#ar4)"/>
+      <line x1="307" y1="150" x2="324" y2="125" stroke="#8b2635" stroke-width="1.6" marker-end="url(#ar4)"/>
+      <line x1="457" y1="120" x2="474" y2="95" stroke="#2e5a88" stroke-width="1.6" marker-end="url(#ar4)"/>
+      <line x1="607" y1="90" x2="624" y2="65" stroke="#2e5a88" stroke-width="1.6" marker-end="url(#ar4)"/>
+
+      <text x="390" y="255" text-anchor="middle" font-size="13" fill="#3f6b52">愤怒是信号，不是目的——它指向的需要，才是要说出口的话。</text>
+    </g>
+  </svg>
+  <figcaption>图 4 ｜ 愤怒转化的五级台阶：先暂停与觉察，再追问并说出需要，最终回到连接。</figcaption>
+  </figure>
+  <div class="quote">「愤怒不足以表达我们的需要。当我们用愤怒说话，对方听到的是指责，而不是我们心里真正看重的东西。」</div>
+
+  <h3>2. 爱惜自己：自我连接是隐秘核心</h3>
+  <p>如果对内心里那个「做错了事的我」充满评判，我们就很难对他人温柔。书中「爱惜自己」部分把 NVC 转向自身：当犯错或受挫时，同样用观察—感受—需要—请求来陪伴自己，而不是用羞耻和自我攻击。对创伤工作者而言，这一点尤为关键——<strong>无法自我连接的人，很难在助人现场维持稳定的在场</strong>。</p>
+
+  <h3>3. 感激与庆祝：NVC 不只是冲突工具</h3>
+  <p>书末把 NVC 用于表达感激：「你做了……（观察），我感到……（感受），因为我需要 / 看重……（需要）。」这一句式把赞美从空泛的「你真棒」升级为<strong>可见的连接</strong>——对方知道自己的哪个行为、满足了你的什么需要。它让 NVC 从「解决麻烦」回到「让爱融入生活」的初衷。</p>
+
+  <h3>4. 一条暗线：从「异化」到「完整」</h3>
+  <p>通读全书会发现，卢森堡真正反对的是一种<strong>异化的语言</strong>——它把人变成角色、把行为变成标签、把需要变成指责。NVC 的四个要素，本质上是在恢复语言的完整：让事实、情绪、需要与请求重新回到同一次对话中。这也是为什么本书适合反复读：每读一次，都会在某一要素上看见自己惯常的偏离。</p>
+</section>
+
+<section class="card" id="s5">
+  <h2>五、带进三个真实场景</h2>
+  <p>下面把四要素落到三类日常语境。请注意：<strong>改写不是为了让对方「照做」，而是为了让连接重新发生</strong>。</p>
+  <table>
+    <tr><th style="width:15%">场景</th><th style="width:25%">常见说法（评判式）</th><th style="width:43%">NVC 改写（观察—感受—需要—请求）</th><th style="width:17%">关键要点</th></tr>
+    <tr>
+      <td>亲子沟通<br>（与糖糖）</td>
+      <td>「你怎么又在玩手机！」</td>
+      <td>「我看到你今天已经连续玩了四十分钟手机（观察），我有点担心（感受），因为我希望你有足够的休息和专注时间（需要）。你愿意我们商量一个今天的使用时长吗？（请求）」</td>
+      <td>把「又」换成可核对的事实；请求留出协商空间</td>
+    </tr>
+    <tr>
+      <td>应急心理服务<br>（救援人员状态沟通）</td>
+      <td>「你看起来状态不太好。」</td>
+      <td>「我注意到这两天你话少了很多、吃饭也慢了（观察），我有点担心（感受），因为我很看重团队里每个人的安全感和被看见（需要）。你愿意跟我说说，现在最让你难受的是什么吗？（请求）」</td>
+      <td>观察须具体且不贴「状态不好」标签；急性期先稳定化，不强推四步</td>
+    </tr>
+    <tr>
+      <td>学术团队协作</td>
+      <td>「你这个方案逻辑不清。」</td>
+      <td>「这份初稿里有三处论证缺少数据来源（观察），我有点焦虑（感受），因为我需要交付物经得起审稿（需要）。你愿意下周前补齐这三处引用吗？（请求）」</td>
+      <td>把评价拆成可指认的问题；用「需要」替代「你不行」</td>
+    </tr>
+  </table>
+
+  <figure>
+  <svg viewBox="0 0 780 282" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三场景四要素应用矩阵">
+    <rect x="0" y="0" width="780" height="282" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">三个场景 × 四要素：应用侧重矩阵</text>
+
+      <rect x="18" y="42" width="132" height="32" fill="#6b6660"/>
+      <text x="84" y="63" text-anchor="middle" font-size="13" fill="#ffffff">场景</text>
+      <rect x="150" y="42" width="150" height="32" fill="#8b2635"/>
+      <text x="225" y="63" text-anchor="middle" font-size="13" fill="#ffffff">观察</text>
+      <rect x="300" y="42" width="150" height="32" fill="#8b2635"/>
+      <text x="375" y="63" text-anchor="middle" font-size="13" fill="#ffffff">感受</text>
+      <rect x="450" y="42" width="150" height="32" fill="#2e5a88"/>
+      <text x="525" y="63" text-anchor="middle" font-size="13" fill="#ffffff">需要</text>
+      <rect x="600" y="42" width="162" height="32" fill="#2e5a88"/>
+      <text x="681" y="63" text-anchor="middle" font-size="13" fill="#ffffff">请求</text>
+
+      <rect x="18" y="74" width="132" height="52" fill="#f6f4f0" stroke="#d8d2c8"/>
+      <text x="84" y="106" text-anchor="middle" font-size="12" fill="#2b2b2b">亲子（糖糖）</text>
+      <rect x="150" y="74" width="150" height="52" fill="#f7eef0" stroke="#e8d5d9"/>
+      <text x="225" y="96" text-anchor="middle" font-size="12" fill="#5d2b34">连续玩手机</text>
+      <text x="225" y="114" text-anchor="middle" font-size="11" fill="#6b6660">四十分钟</text>
+      <rect x="300" y="74" width="150" height="52" fill="#f7eef0" stroke="#e8d5d9"/>
+      <text x="375" y="106" text-anchor="middle" font-size="12" fill="#5d2b34">担心</text>
+      <rect x="450" y="74" width="150" height="52" fill="#eef3f8" stroke="#c9d8e8"/>
+      <text x="525" y="96" text-anchor="middle" font-size="12" fill="#24415f">休息与专注</text>
+      <text x="525" y="114" text-anchor="middle" font-size="11" fill="#6b6660">时间</text>
+      <rect x="600" y="74" width="162" height="52" fill="#eef3f8" stroke="#c9d8e8"/>
+      <text x="681" y="106" text-anchor="middle" font-size="12" fill="#24415f">商量使用时长</text>
+
+      <rect x="18" y="126" width="132" height="52" fill="#f6f4f0" stroke="#d8d2c8"/>
+      <text x="84" y="158" text-anchor="middle" font-size="12" fill="#2b2b2b">应急心理服务</text>
+      <rect x="150" y="126" width="150" height="52" fill="#f2e7e9" stroke="#e8d5d9"/>
+      <text x="225" y="148" text-anchor="middle" font-size="12" fill="#5d2b34">话少、吃饭慢</text>
+      <text x="225" y="166" text-anchor="middle" font-size="11" fill="#6b6660">不贴标签</text>
+      <rect x="300" y="126" width="150" height="52" fill="#f7eef0" stroke="#e8d5d9"/>
+      <text x="375" y="158" text-anchor="middle" font-size="12" fill="#5d2b34">担心</text>
+      <rect x="450" y="126" width="150" height="52" fill="#e6eef6" stroke="#c9d8e8"/>
+      <text x="525" y="148" text-anchor="middle" font-size="12" fill="#24415f">安全感、</text>
+      <text x="525" y="166" text-anchor="middle" font-size="12" fill="#24415f">被看见</text>
+      <rect x="600" y="126" width="162" height="52" fill="#eef3f8" stroke="#c9d8e8"/>
+      <text x="681" y="158" text-anchor="middle" font-size="12" fill="#24415f">说说最难受的</text>
+
+      <rect x="18" y="178" width="132" height="52" fill="#f6f4f0" stroke="#d8d2c8"/>
+      <text x="84" y="210" text-anchor="middle" font-size="12" fill="#2b2b2b">学术团队协作</text>
+      <rect x="150" y="178" width="150" height="52" fill="#f2e7e9" stroke="#e8d5d9"/>
+      <text x="225" y="198" text-anchor="middle" font-size="12" fill="#5d2b34">三处论证</text>
+      <text x="225" y="216" text-anchor="middle" font-size="11" fill="#6b6660">缺少数据来源</text>
+      <rect x="300" y="178" width="150" height="52" fill="#f7eef0" stroke="#e8d5d9"/>
+      <text x="375" y="210" text-anchor="middle" font-size="12" fill="#5d2b34">焦虑</text>
+      <rect x="450" y="178" width="150" height="52" fill="#eef3f8" stroke="#c9d8e8"/>
+      <text x="525" y="210" text-anchor="middle" font-size="12" fill="#24415f">经得起审稿</text>
+      <rect x="600" y="178" width="162" height="52" fill="#eef3f8" stroke="#c9d8e8"/>
+      <text x="681" y="210" text-anchor="middle" font-size="12" fill="#24415f">下周补齐引用</text>
+
+      <text x="390" y="264" text-anchor="middle" font-size="12" fill="#3f6b52">同一副骨架，因场景不同而调整措辞——四步是骨架，不是台词。</text>
+    </g>
+  </svg>
+  <figcaption>图 5 ｜ 三类场景下四要素的具体落点；红系为「表达自己」，蓝系为「连接对方」。</figcaption>
+  </figure>
+
+  <div class="note"><strong>创伤场景的特别提醒：</strong>在急性应激、解离或情绪调节能力暂时受损时，要求当事人完成「感受—需要」的言语化，可能超出其耐受窗口（window of tolerance）。此时优先顺序应为：安全与稳定化 → 心理急救 → 待调节能力恢复后再引入沟通练习。NVC 是连接工具，不是危机干预的替代品。</div>
+</section>
+
+<section class="card" id="s6">
+  <h2>六、批判性阅读：边界与误用</h2>
+  <p>一本被广泛应用的好书，也需要被审慎地使用。以下四点，是读完之后应当保留的清醒。</p>
+
+  <figure>
+  <svg viewBox="0 0 780 208" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="创伤场景适用边界连续谱">
+    <rect x="0" y="0" width="780" height="208" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">创伤场景中的适用边界：NVC 在干预连续谱上的位置</text>
+
+      <rect x="40" y="44" width="360" height="24" rx="3" fill="#f7eef0" stroke="#8b2635" stroke-dasharray="5,4"/>
+      <text x="220" y="61" text-anchor="middle" font-size="12" fill="#8b2635">急性期 · 耐受窗口受限：不宜强推四步</text>
+
+      <rect x="40" y="94" width="180" height="38" fill="#8b2635"/>
+      <text x="130" y="118" text-anchor="middle" font-size="13" fill="#ffffff">安全与稳定化</text>
+      <rect x="220" y="94" width="180" height="38" fill="#c98d96"/>
+      <text x="310" y="118" text-anchor="middle" font-size="13" fill="#ffffff">心理急救</text>
+      <rect x="400" y="94" width="180" height="38" fill="#2e5a88"/>
+      <text x="490" y="118" text-anchor="middle" font-size="13" fill="#ffffff">NVC 沟通练习</text>
+      <rect x="580" y="94" width="160" height="38" fill="#3f6b52"/>
+      <text x="660" y="118" text-anchor="middle" font-size="13" fill="#ffffff">长期连接与成长</text>
+
+      <line x1="40" y1="140" x2="740" y2="140" stroke="#d8d2c8" stroke-width="1"/>
+      <text x="130" y="156" text-anchor="middle" font-size="11" fill="#6b6660">先保障安全</text>
+      <text x="490" y="156" text-anchor="middle" font-size="11" fill="#6b6660">逐步引入表达与倾听</text>
+
+      <rect x="400" y="164" width="340" height="24" rx="3" fill="#eef3f8" stroke="#2e5a88" stroke-dasharray="5,4"/>
+      <text x="570" y="181" text-anchor="middle" font-size="12" fill="#2e5a88">调节能力恢复后 · 再引入沟通练习</text>
+
+    </g>
+  </svg>
+  <figcaption>图 6 ｜ NVC 位于连续谱的后半段：急性期优先稳定化，调节能力恢复后再引入沟通练习。</figcaption>
+  </figure>
+  <table>
+    <tr><th style="width:22%">维度</th><th>需要保留的审慎</th></tr>
+    <tr><td>实证基础</td><td>NVC 的效果证据主要来自案例报告、培训评估与小样本研究，严格随机对照试验相对有限。它可以作为一种有用的沟通框架，但不宜被宣称为「普适有效」的干预技术。</td></tr>
+    <tr><td>文化适配</td><td>中文语境中，直接说出「我需要……」可能被误读为索取或示弱；「面子」与间接沟通规则要求措辞的本土化转换。四步是骨架，不是逐字台词——把它译成本地人听得懂的话，才是真正的运用。</td></tr>
+    <tr><td>权力不对等</td><td>在上下级、医患、警民等权力差距明显的场景中，弱势一方的「直接表达需要」可能带来现实风险。NVC 假设了一个愿意相互连接的对话空间，而这一前提并非总成立。</td></tr>
+    <tr><td>形式化风险</td><td>把四步当公式套用，会制造一种「正确说话」的新暴力——语言正确而连接缺席。卢森堡本人反对把 NVC 变成机械话术；判断标准始终是：对方是否感到被听见。</td></tr>
+  </table>
+  <div class="note"><strong>一次用砸的记录：</strong>我曾尝试用四步回应一位消防员的沉默——「我注意到你这两天话少了（观察），我有点担心（感受），因为我很看重团队里每个人的安全感（需要）。你愿意跟我说说吗？（请求）」——结果他更沉默了。事后才明白：在权力不对等且职业要求「坚强」的语境中，「说出你的需要」本身就是一种过高的要求；沉默不是「没事」，而是需要尚未获得语言。四步在这里不是错了，而是<em>来得太早</em>——它必须等耐受窗口恢复、关系安全之后再进场。这次失败，比任何成功案例都更清楚地标出了本书的边界。</div>
+  <p>换言之，<strong>NVC 的价值在于它改变了我们看待冲突的方式，而不在于它提供了一套标准答案</strong>。读完之后，如果只记住了四个步骤，其实是读浅了；如果开始习惯性地问「我真正需要什么」，才算真正读进去了。</p>
+</section>
+
+<section class="card" id="s7">
+  <h2>七、一页速查表</h2>
+  <table>
+    <tr><th>要素</th><th>核心动作</th><th>自问句</th><th>常见陷阱</th></tr>
+    <tr><td>观察</td><td>只说可核对的事实</td><td>「我看到的、听到的，具体是什么？」</td><td>「总是 / 从不 / 每次」——伪装成事实的评论</td></tr>
+    <tr><td>感受</td><td>命名情绪或身体状态</td><td>「我现在真实的感受是什么？」</td><td>把对他人的判断说成「我觉得……」</td></tr>
+    <tr><td>需要</td><td>找到感受背后的需要</td><td>「因为我看重 / 需要什么，才有这个感受？」</td><td>「是他让我这样」——把原因交给对方</td></tr>
+    <tr><td>请求</td><td>具体、正向、可拒绝</td><td>「我邀请对方做什么？他能说『不』吗？」</td><td>模糊的要求；以惩罚为后盾的命令</td></tr>
+    <tr><td>倾听</td><td>听见对方的四要素</td><td>「他观察到什么、感受到什么、需要什么？」</td><td>急于安慰、建议、复述或辩护</td></tr>
+  </table>
+</section>
+
+<section class="card" id="s8">
+  <h2>八、金句与延伸</h2>
+  <details>
+    <summary>展开：值得一再回味的句子</summary>
+    <div class="details-body">
+      <p>1. 「我们的痛苦来自尚未满足的需要，而暴力沟通把责任推给对方。」</p>
+      <p>2. 「别人的言行是感受的触发，不是感受的原因。」</p>
+      <p>3. 「愤怒是一种信号，它告诉我们有需要尚未被看见；但愤怒本身无法表达需要。」</p>
+      <p>4. 「请求与要求的分界，在于对方说『不』时，你是否仍能维持连接。」</p>
+      <p>5. 「倾听不是安慰，不是建议，而是陪对方待在他的感受里。」</p>
+      <p>6. 「如果我们对自己充满评判，就很难对他人温柔。」</p>
+      <p>7. 「非暴力沟通的目的不是让对方按我们的意愿行事，而是建立连接。」</p>
+    </div>
+  </details>
+  <details>
+    <summary>展开：延伸阅读与参考书目</summary>
+    <div class="details-body">
+      <ol class="refs">
+        <li>Rosenberg, M. B. <em>Nonviolent Communication: A Language of Life</em> (2nd ed.). PuddleDancer Press, 2003.</li>
+        <li>Rosenberg, M. B. <em>Speak Peace in a World of Conflict</em>. PuddleDancer Press, 2005.</li>
+        <li>马歇尔·卢森堡.《非暴力沟通》. 阮昆华, 译. 北京：华夏出版社.</li>
+        <li>马歇尔·卢森堡.《非暴力沟通实践篇》. 北京：华夏出版社.（作为本书的场景化补充阅读）</li>
+      </ol>
+      <p style="font-size:13px;color:#6b6660">说明：以上书目均为公开出版的真实文献；本笔记中的概念阐释基于原著核心框架，案例改写为便于中文读者理解的示范，非原著逐字引文。</p>
+    </div>
+  </details>
+  <div class="quote" style="margin-top:22px">最后一句：读《非暴力沟通》，最好的方式不是把它收进书架，而是在下一次想要指责的瞬间，先停三秒——那三秒，就是这本书真正开始的地方。</div>
+</section>
+
+<section class="card" id="s9">
+  <h2>九、创造层：把笔记变成作品</h2>
+  <p class="lead">前八节完成了理解与应用。创造层要回答的是：这些概念能生成什么原本不存在的东西？创造不是把笔记再抄一遍，而是产出可独立存在的观点、工具或文本——它标志着读者从「接收者」转为「生产者」。</p>
+
+  <figure>
+  <svg viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="创造层从笔记到作品的转化路径">
+    <defs>
+      <marker id="ar8" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 z" fill="#8b2635"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="780" height="220" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">创造层：从笔记到作品的转化路径</text>
+
+      <rect x="30" y="66" width="180" height="94" rx="6" fill="#f6f4f0" stroke="#d8d2c8"/>
+      <text x="120" y="94" text-anchor="middle" font-size="14" fill="#2b2b2b">输入 · 笔记素材</text>
+      <text x="120" y="120" text-anchor="middle" font-size="12" fill="#6b6660">四要素 / 场景改写</text>
+      <text x="120" y="140" text-anchor="middle" font-size="12" fill="#6b6660">边界 / 卡片</text>
+
+      <rect x="300" y="66" width="180" height="94" rx="6" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="390" y="94" text-anchor="middle" font-size="14" fill="#8b2635">加工 · 重组对接</text>
+      <text x="390" y="120" text-anchor="middle" font-size="12" fill="#5d2b34">按问题重组</text>
+      <text x="390" y="140" text-anchor="middle" font-size="12" fill="#5d2b34">对接本土情境</text>
+
+      <rect x="570" y="66" width="180" height="94" rx="6" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="660" y="94" text-anchor="middle" font-size="14" fill="#2e5a88">产出 · 三类作品</text>
+      <text x="660" y="120" text-anchor="middle" font-size="12" fill="#24415f">观点 / 工具</text>
+      <text x="660" y="140" text-anchor="middle" font-size="12" fill="#24415f">可分享文本</text>
+
+      <line x1="210" y1="113" x2="296" y2="113" stroke="#8b2635" stroke-width="1.8" marker-end="url(#ar8)"/>
+      <line x1="480" y1="113" x2="566" y2="113" stroke="#8b2635" stroke-width="1.8" marker-end="url(#ar8)"/>
+
+      <text x="390" y="192" text-anchor="middle" font-size="13" fill="#3f6b52">检验三问：脱离原书可读？说出原书未说？可被使用或反驳？</text>
+    </g>
+  </svg>
+  <figcaption>图 8 ｜ 创造层的转化路径：素材经重组与情境对接，产出观点、工具或文本，再通过三问检验。</figcaption>
+  </figure>
+
+  <h3>三个产出方向</h3>
+  <table>
+    <tr><th style="width:18%">产出形态</th><th style="width:32%">做法</th><th>与本书结合的具体例子</th></tr>
+    <tr><td>原创观点</td><td>把 NVC 与自己的专业领域对接，提出可论证的新命题</td><td>「哀伤是未被满足的联结需要的外显」——用需要的语言重新描述哀伤，避免把哀伤病理化</td></tr>
+    <tr><td>可复用工具</td><td>把四要素压缩为一张可打印、可传授的自检卡</td><td>「沟通自检卡」：观察—感受—需要—请求，外加一句倾听提醒；可用于消防指战员培训材料</td></tr>
+    <tr><td>可分享文本</td><td>用白话写一个完整场景，让概念在故事中落地</td><td>短文《当消防员说「我没事」》：用 NVC 视角解读一线救援人员的沉默——沉默不是「没事」，而是需要尚未获得语言</td></tr>
+  </table>
+
+  <h3>示范命题：把 NVC 接入哀伤工作</h3>
+  <p>以下是从本书出发、但原书并未直接写出的一个命题，作为「创造」的示范：</p>
+  <div class="quote">哀伤不是需要被修复的症状，而是联结需要在丧失后持续寻找表达的语言。NVC 把感受的根源定位于需要，这为哀伤陪伴提供了一个去病理化的框架：陪伴者不必急于让对方「好起来」，而是帮助其把痛苦表述为「我想念他，因为我需要联结」。当哀伤被表述为需要而非症状，干预目标便从「消除痛苦」转向「重建联结」——这与创伤干预中「稳定化优先」的原则并不冲突，而是先后有别：先稳住生理与情绪的耐受窗口，再帮助需要重新获得语言。</div>
+  <div class="note"><strong>创造检验三问：</strong>① 脱离原书，别人能读懂吗？② 它是否说出了原书没有直接说出的东西？③ 它能否被别人使用、检验或反驳？三问皆过，笔记才真正变成了作品。</div>
+
+  <details>
+    <summary>展开：四项创作练习（每项约 15 分钟）</summary>
+    <div class="details-body">
+      <ol>
+        <li>写一段 300 字观点，把 NVC 与你最熟悉的一个专业场景对接。</li>
+        <li>设计一张可打印的「沟通自检卡」，限 5 行以内。</li>
+        <li>用白话写一个 800 字场景，让四要素在故事中自然落地。</li>
+        <li>找一位同事复述你的观点；若复述不出，重写到能被复述为止。</li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<footer>
+  跟我一起读《非暴力沟通》 · 读书笔记 · 2026-12-03<br>
+  白底 · 细边框 · 衬线体 ｜ 单文件 HTML，可离线阅读与打印
+</footer>
+
+</div>
+</body>
+</html>

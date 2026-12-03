@@ -12,17 +12,18 @@
 window.PAGE_DICT = {
   zh:{
     page_title:'长脑子 · 个人站点',
-    hero_eyebrow:'个人站点 · 六大模块',
+    hero_eyebrow:'个人站点 · 七大模块',
     hero_h1:'把想法做成东西<br>把日子过成<em>作品</em>',
     hero_p:'这里是伐檀的工作台与陈列室：陪孩子长大的脑力网站、可以慢慢读完的书、写过的软件、焊过的硬件，还有那些正在酝酿的商业念头。',
     hero_read:'进入站点', hero_about:'了解我',
-    s_modules:'六个模块', s_modules_h:'一页一世界', s_modules_p:'每个模块都能独立进入。想玩就玩，想读就读，想看代码就看代码。',
+    s_modules:'七个模块', s_modules_h:'一页一世界', s_modules_p:'每个模块都能独立进入。想玩就玩，想读就读，想看代码就看代码。',
     m1_t:'网站 · 长脑子快乐网站', m1_d:'原来的「快快长脑子」：游戏、学习、笑话、动手玩四个栏目，给 12 岁小朋友的克莱因蓝脑力乐园。',
     m2_t:'书库', m2_d:'Kindle 式的私人书架。《心理学是一种生活方式》已上架——28 章正文、31 张图表，打开就能读。',
     nav_knowledge:'知识库', kn_t:'知识库', kn_d:'结构化的中文综述与知识条目：图表、对比表与可核查的参考文献，打开就能读。',
     m3_t:'软件', m3_d:'从问卷平台到智能体运维：前端、后端、自动化脚本与每日任务，写能真正跑起来的东西。',
     m4_t:'硬件', m4_d:'M5Stack StopWatch 改造的无线空中鼠标：陀螺仪与加速度双模、拇指触控板、BLE HID。',
     m5_t:'思路', m5_d:'心理服务、儿童产品、内容出海与工具化——把专业判断变成可以落地的项目。',
+    m6_t:'读书笔记', m6_d:'把书读薄，把思考写下来：陪伴式精读、概念图与场景落地，读完之后留下的东西。',
     more:'进入模块 →',
     s_now:'最近在做', s_now_h:'正在推进', s_now_p:'几条并行的线，都还在生长。',
     n1_t:'《心理学是一种生活方式》', n1_d:'全书定稿上线，28 章 + 31 张图表 + 30 天实验，中英双语站点同步。',
@@ -33,17 +34,18 @@ window.PAGE_DICT = {
   },
   en:{
     page_title:'Chang Naozi · Personal Site',
-    hero_eyebrow:'Personal site · Six modules',
+    hero_eyebrow:'Personal site · Seven modules',
     hero_h1:'Turn ideas into things<br>And days into <em>work</em>',
     hero_p:'This is Fatan’s workbench and showroom: a brain-training site for kids, books you can finish in a browser, software that ships, hardware that got soldered, and business ideas still brewing.',
     hero_read:'Enter the site', hero_about:'About me',
-    s_modules:'Six modules', s_modules_h:'A world in each page', s_modules_p:'Every module stands on its own. Play, read, or dig into the code.',
+    s_modules:'Seven modules', s_modules_h:'A world in each page', s_modules_p:'Every module stands on its own. Play, read, or dig into the code.',
     m1_t:'Website · Brain Booster', m1_d:'The original “快快长脑子”: games, learning, jokes, and hands-on puzzles — a Klein-blue playground for 12-year-olds.',
     m2_t:'Library', m2_d:'A Kindle-style private bookshelf. Psychology Is a Way of Life is live — 28 chapters, 31 figures, ready to read.',
     nav_knowledge:'Knowledge', kn_t:'Knowledge Base', kn_d:'Structured Chinese reviews and knowledge entries — figures, comparison tables, and verifiable references.',
     m3_t:'Software', m3_d:'From survey platforms to multi-agent ops: front end, back end, automation, and scripts that actually run.',
     m4_t:'Hardware', m4_d:'An M5Stack StopWatch turned into a wireless air mouse: gyro + accelerometer modes, thumb touchpad, BLE HID.',
     m5_t:'Ideas', m5_d:'Psychological services, children’s products, content going global, and tools — turning judgment into projects.',
+    m6_t:'Reading notes', m6_d:'Read books thin, write thoughts down: close readings, concept maps, and real-life applications.',
     more:'Enter module →',
     s_now:'Now', s_now_h:'In progress', s_now_p:'A few parallel threads, all still growing.',
     n1_t:'Psychology Is a Way of Life', n1_d:'Final draft online: 28 chapters, 31 figures, a 30-day experiment, and a bilingual site.',
@@ -63,6 +65,7 @@ window.PAGE_DICT = {
     <a href="index.html" class="active" data-i18n="nav_home">首页</a>
     <a href="brain/index.html" data-i18n="nav_website">网站</a>
     <a href="books/index.html" data-i18n="nav_books">书库</a>
+    <a href="reading/index.html" data-i18n="nav_reading">读书笔记</a>
     <a href="knowledge/index.html" data-i18n="nav_knowledge">知识库</a>
     <a href="software/index.html" data-i18n="nav_software">软件</a>
     <a href="hardware/index.html" data-i18n="nav_hardware">硬件</a>
@@ -84,7 +87,7 @@ window.PAGE_DICT = {
     <a class="btn btn-ghost" href="#modules" data-i18n="hero_about">了解我</a>
   </div>
   <div class="hero-stats">
-    <div><b>6</b><span data-i18n="s_modules">六个模块</span></div>
+    <div><b>7</b><span data-i18n="s_modules">七个模块</span></div>
     <div><b>28</b><span>Chapters</span></div>
     <div><b>31</b><span>Figures</span></div>
     <div><b>2</b><span>Languages</span></div>
@@ -148,8 +151,16 @@ window.PAGE_DICT = {
       <div class="mini"><span>Services</span><span>Products</span><span>Content</span></div>
       <div class="go" data-i18n="more">进入模块 →</div>
     </a>
-    <a class="mod" href="https://github.com/zhangnaozi119" target="_blank" rel="noopener">
+    <a class="mod" href="reading/index.html">
       <span class="num">07</span>
+      <div class="mod-icon" style="background:rgba(139,38,53,.10);color:#8B2635">📝</div>
+      <h3 data-i18n="m6_t">读书笔记</h3>
+      <p data-i18n="m6_d">把书读薄，把思考写下来：陪伴式精读、概念图与场景落地，读完之后留下的东西。</p>
+      <div class="mini"><span>Close reading</span><span>Concept maps</span><span>Applications</span></div>
+      <div class="go" data-i18n="more">进入模块 →</div>
+    </a>
+    <a class="mod" href="https://github.com/zhangnaozi119" target="_blank" rel="noopener">
+      <span class="num">08</span>
       <div class="mod-icon" style="background:rgba(58,69,112,.10);color:#3A4570">🐙</div>
       <h3 data-i18n="nav_github">GitHub</h3>
       <p data-i18n="footer_slogan">把想法做成东西，把日子过成作品。</p>
@@ -188,6 +199,7 @@ window.PAGE_DICT = {
     <div><h4 data-i18n="footer_modules">站点模块</h4><ul>
       <li><a href="brain/index.html" data-i18n="nav_website">网站</a></li>
       <li><a href="books/index.html" data-i18n="nav_books">书库</a></li>
+      <li><a href="reading/index.html" data-i18n="nav_reading">读书笔记</a></li>
       <li><a href="knowledge/index.html" data-i18n="nav_knowledge">知识库</a></li>
       <li><a href="software/index.html" data-i18n="nav_software">软件</a></li>
       <li><a href="hardware/index.html" data-i18n="nav_hardware">硬件</a></li>
