@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跟我一起读《自杀论》——以「自杀率」为钥匙</title>
+<style>
+  :root{
+    --ink:#2b2b2b; --muted:#6b6660; --line:#d8d2c8; --paper:#ffffff;
+    --bg:#faf9f6; --red:#8b2635; --red-soft:#f7eef0; --blue:#2e5a88; --blue-soft:#eef3f8;
+    --green:#3f6b52;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Songti SC","SimSun","Noto Serif SC","Source Han Serif SC",serif;
+    font-size:16px; line-height:1.9;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:40px 22px 80px}
+  header.cover{
+    background:var(--paper); border:1px solid var(--line); border-top:4px solid var(--red);
+    padding:38px 42px 30px; margin-bottom:26px;
+  }
+  .kicker{font-size:13px; letter-spacing:.18em; color:var(--red); margin:0 0 14px}
+  h1{font-size:34px; line-height:1.35; margin:0 0 10px; font-weight:600; color:var(--ink)}
+  .subtitle{font-size:17px; color:var(--muted); margin:0 0 22px}
+  .meta{border-top:1px dashed var(--line); padding-top:16px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:8px 26px}
+  nav.toc{
+    background:var(--paper); border:1px solid var(--line); padding:18px 24px; margin-bottom:26px;
+  }
+  nav.toc b{font-size:13px; color:var(--red); letter-spacing:.1em}
+  nav.toc ul{margin:10px 0 0; padding-left:0; list-style:none; columns:2; column-gap:34px}
+  nav.toc li{margin:4px 0; break-inside:avoid}
+  nav.toc a{color:var(--blue); text-decoration:none}
+  nav.toc a:hover{text-decoration:underline}
+  section.card{
+    background:var(--paper); border:1px solid var(--line); padding:28px 34px; margin-bottom:20px;
+  }
+  h2{
+    font-size:22px; margin:0 0 18px; padding-left:14px; border-left:4px solid var(--red);
+    font-weight:600; line-height:1.4;
+  }
+  h3{font-size:17px; margin:26px 0 10px; color:var(--red); font-weight:600}
+  p{margin:0 0 14px}
+  .lead{font-size:17px; color:#3a3530}
+  strong{font-weight:600}
+  .term{color:var(--red); font-weight:600}
+  .quote{
+    background:var(--red-soft); border-left:3px solid var(--red); padding:14px 20px; margin:18px 0;
+    color:#5d2b34; font-size:15px;
+  }
+  .note{
+    background:var(--blue-soft); border-left:3px solid var(--blue); padding:14px 20px; margin:18px 0;
+    color:#24415f; font-size:15px;
+  }
+  figure{margin:24px 0; text-align:center}
+  figure svg{max-width:100%; height:auto; border:1px solid var(--line); background:#fff}
+  figcaption{font-size:13px; color:var(--muted); margin-top:8px}
+  table{width:100%; border-collapse:collapse; margin:18px 0; font-size:14.5px}
+  th,td{border:1px solid var(--line); padding:10px 12px; text-align:left; vertical-align:top}
+  th{background:var(--red-soft); color:var(--red); font-weight:600; white-space:nowrap}
+  tr:nth-child(even) td{background:#fdfcfb}
+  details{margin:14px 0; border:1px solid var(--line)}
+  summary{cursor:pointer; padding:12px 16px; background:#f6f4f0; font-weight:600; color:var(--blue)}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  .details-body{padding:16px 20px}
+  .details-body p:last-child{margin-bottom:0}
+  ol.refs{padding-left:22px}
+  ol.refs li{margin-bottom:10px; font-size:14px}
+  footer{text-align:center; color:var(--muted); font-size:13px; margin-top:30px; padding-top:20px; border-top:1px solid var(--line)}
+  .tag{display:inline-block; font-size:12px; color:var(--red); border:1px solid var(--red); padding:1px 8px; border-radius:2px; margin-right:8px}
+  @media (max-width:640px){
+    header.cover,section.card{padding:22px 20px}
+    h1{font-size:27px}
+    nav.toc ul{columns:1}
+    table{font-size:13px}
+  }
+</style>
+</head>
+<body>
+<nav style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid #d8d2c8"><div style="max-width:900px;margin:auto;padding:11px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><a href="../index.html" style="font-family:Songti SC,SimSun,serif;font-weight:600;color:#8b2635;text-decoration:none;font-size:15px">读书笔记 · Reading notes</a><div style="display:flex;gap:13px;flex-wrap:wrap;font-size:13px;color:#6b6660"><a href="../../index.html" style="text-decoration:none">首页</a><a href="../index.html" style="text-decoration:none;color:#8b2635">读书笔记</a><a href="../../books/index.html" style="text-decoration:none">书库</a><a href="../../knowledge/index.html" style="text-decoration:none">知识库</a><a href="../../software/index.html" style="text-decoration:none">软件</a><a href="../../hardware/index.html" style="text-decoration:none">硬件</a><a href="../../business/index.html" style="text-decoration:none">思路</a></div></div></nav>
+<div class="wrap">
+
+<header class="cover">
+  <p class="kicker">读书笔记 · 陪伴式精读</p>
+  <h1>跟我一起读《自杀论》</h1>
+  <p class="subtitle">以「自杀率」为钥匙——涂尔干如何把最私人的行为，还原为最坚实的社会事实</p>
+  <div class="meta">
+    <span>📖 书目：埃米尔·涂尔干《自杀论：社会学研究》（Le Suicide, 1897）</span>
+    <span>🗓 笔记日期：2026-12-07</span>
+    <span>✍️ 阅读视角：社会学方法论 / 创伤与哀伤 / 应急心理服务与灾后重建</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <b>目录</b>
+  <ul>
+    <li><a href="#s1">一、卷首：我为什么读这本书</a></li>
+    <li><a href="#s2">二、全书全景与核心命题</a></li>
+    <li><a href="#s3">三、骨架：整合 × 规制，四种自杀类型</a></li>
+    <li><a href="#s4">四、主题精读：用统计说话</a></li>
+    <li><a href="#s5">五、带进三个真实场景</a></li>
+    <li><a href="#s6">六、批判性阅读：边界与误用</a></li>
+    <li><a href="#s7">七、一页速查表</a></li>
+    <li><a href="#s8">八、金句与延伸</a></li>
+    <li><a href="#s9">九、创造层：把笔记变成作品</a></li>
+  </ul>
+</nav>
+
+<section class="card" id="s1">
+  <h2>一、卷首：我为什么读这本书</h2>
+  <p class="lead">《自杀论》最常被误读的地方，是被当成一份「关于自杀的病理清单」。事实上，全书真正的主语不是「自杀」，而是<strong>自杀率</strong>——一个看似只属于个人、实则牢牢属于社会的数字。日常所说的「涂尔干的《自杀率》」，恰恰点中了这本书的钥匙：他研究的对象，从来不是某一个具体的人，而是不同群体之间稳定差异的比率。</p>
+  <p><strong>我带着一个具体的问题读这本书：</strong>在应急心理服务与哀伤陪伴的现场，当一位消防指战员或灾后幸存者结束自己的生命，我们的第一反应几乎总是「他到底怎么了」——追问他的抑郁、创伤、家庭变故、那个具体的夜晚。涂尔干在 1897 年逼我们换一个问题：<strong>他身处其中的社会关系，出了什么事？</strong>如果答案只停在个体病理，我们就能解释一个人，却永远解释不了为什么同一个职业群体、同一场灾难之后，自杀率会成倍上升。</p>
+  <div class="quote">「自杀率是一种社会事实。它外在于个体，却真实地支配着个体。」——据涂尔干核心命题意译，非原著逐字引文。</div>
+  <p>这是一次研究对象的跃迁：<span class="term">自杀</span>是个体行为，属于心理学与临床的领地；<span class="term">自杀率</span>是群体属性，属于社会学的领地。涂尔干的革命性在于，他证明了后者不能被还原为前者的简单相加——正如「水的沸点」不能还原为任何一个水分子的性质。一个人的死是私人的；一群人的死是有结构的。</p>
+  <p class="lead">因此，读这本书的正确姿势不是寻找「自杀预防话术」，而是接受一次视角的翻转：先别急着问「他为什么」，先问「他所属的那个群体，自杀率为什么这样高」。这不是对个体痛苦的冷漠，恰恰相反——只有看清结构，才能让个体的痛苦被真正看见。本书不是干预手册，而是一份关于「社会如何进入个体」的论证。这一区分，会在第六节<strong>一次用砸的记录</strong>里付出代价后重新变得清晰。</p>
+</section>
+
+<section class="card" id="s2">
+  <h2>二、全书全景与核心命题</h2>
+  <p>埃米尔·涂尔干（Émile Durkheim，1858—1917），法国社会学奠基人之一，与马克思、韦伯并称古典社会学三大家。1897 年，他出版《自杀论：社会学研究》（<em>Le Suicide: étude de sociologie</em>）。此时距《社会分工论》（1893）与《社会学方法的准则》（1895）不过数年，法国正处于第三共和国的剧烈转型期：工业化、城市化、宗教权威衰退、传统共同体松动。涂尔干的学术计划十分明确——证明社会学是一门实证科学，拥有独一无二的研究对象：<span class="term">社会事实</span>。</p>
+  <p>《自杀论》正是这一方法论的示范作业。全书的核心命题可以压缩为一句话：</p>
+  <div class="note"><strong>自杀率是社会事实，只能用社会事实来解释。</strong>社会事实具有三重特征：<em>外在性</em>（独立于个体而存在）、<em>强制性</em>（对个体施加约束）、<em>普遍性</em>（在群体中稳定分布）。自杀率完全符合：它不随某一个人的意志转移，却在宗教、婚姻、经济、职业等群体间呈现出可重复的差异。</div>
+  <p>为了确立这一命题，涂尔干逐一清理了三种竞争解释：</p>
+  <table>
+    <tr><th style="width:20%">竞争解释</th><th style="width:34%">代表主张</th><th>涂尔干的排除理由</th></tr>
+    <tr><td>心理因素</td><td>自杀源于个人精神状态、气质或心理疾病</td><td>心理状态的分布无法解释群体率的稳定差异：若自杀纯属个人病理，各群体的比率应当随机波动，而非呈现系统性梯度</td></tr>
+    <tr><td>自然与气候因素</td><td>季节、气温、纬度决定自杀倾向</td><td>气候只能解释微弱的季节波动，无法解释同一地区内新教徒与天主教徒、已婚者与未婚者的显著落差</td></tr>
+    <tr><td>模仿论</td><td>塔尔德（G. Tarde）：自杀像流行病一样被模仿传播</td><td>模仿可以解释自杀的<em>形式</em>如何传播，却解释不了不同群体的<em>率</em>为何存在稳定差距；是社会潮流先在，模仿才随之发生</td></tr>
+  </table>
+  <p>他的策略是典型的「共变法」：比较不同群体的自杀率，看它随哪一个社会变量系统变化，从而把社会因素从个人因素中剥离出来。这正是本书今天仍值得读的原因——它示范了如何把一个看似纯粹私人的事件，转化为可检验的公共命题。</p>
+
+  <figure>
+  <svg viewBox="0 0 780 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="自杀率作为社会事实的解释层级跃迁图">
+    <rect x="0" y="0" width="780" height="250" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">解释层级的三次跃迁：从个人悲剧到社会事实</text>
+      <rect x="60" y="46" width="660" height="50" rx="5" fill="#f7eef0" stroke="#8b2635" stroke-width="1.4"/>
+      <text x="390" y="68" text-anchor="middle" font-size="14" fill="#8b2635" font-weight="bold">第一层 · 个体行为：他为什么自杀？</text>
+      <text x="390" y="86" text-anchor="middle" font-size="12" fill="#5d2b34">心理学与临床的领地：动机、创伤、具体情境——解释「一个人」</text>
+
+      <rect x="60" y="120" width="660" height="50" rx="5" fill="#eef3f8" stroke="#2e5a88" stroke-width="1.4"/>
+      <text x="390" y="142" text-anchor="middle" font-size="14" fill="#2e5a88" font-weight="bold">第二层 · 群体统计：哪个群体的自杀率更高？</text>
+      <text x="390" y="160" text-anchor="middle" font-size="12" fill="#24415f">社会学的入口：宗教、婚姻、经济、职业的比率差异——解释「一群人」</text>
+
+      <rect x="60" y="194" width="660" height="42" rx="5" fill="#e6efe9" stroke="#3f6b52" stroke-width="1.4"/>
+      <text x="390" y="214" text-anchor="middle" font-size="14" fill="#3f6b52" font-weight="bold">第三层 · 社会事实：什么样的社会关系在起作用？</text>
+      <text x="390" y="230" text-anchor="middle" font-size="11" fill="#3f6b52">用社会事实解释社会事实——答案不在个人心里，而在群体结构中</text>
+
+      <line x1="390" y1="96" x2="390" y2="118" stroke="#8b2635" stroke-width="1.6"/>
+      <line x1="390" y1="170" x2="390" y2="192" stroke="#2e5a88" stroke-width="1.6"/>
+    </g>
+  </svg>
+  <figcaption>图 1 ｜ 解释层级的三次跃迁：rates 不是 cases 的累加，第三层才是社会学真正的问题域。</figcaption>
+  </figure>
+</section>
+
+<section class="card" id="s3">
+  <h2>三、骨架：整合 × 规制，四种自杀类型</h2>
+  <p>全书最核心的结构，是一对相互独立的维度：<span class="term">社会整合</span>（social integration）与<span class="term">社会规制</span>（social regulation）。前者衡量个体与群体的联结强度——我是否属于某个「我们」；后者衡量规范对欲望与行为的约束程度——我知道该要什么、不该要什么、到哪里为止。二者各自偏离适度区间，便产生四种自杀类型。</p>
+
+  <figure>
+  <svg viewBox="0 0 780 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="社会整合与社会规制两维度四类型十字轴图">
+    <rect x="0" y="0" width="780" height="320" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">两维度 · 四类型：涂尔干自杀类型学坐标图</text>
+
+      <line x1="100" y1="168" x2="680" y2="168" stroke="#6b6660" stroke-width="1.5"/>
+      <line x1="390" y1="58" x2="390" y2="278" stroke="#6b6660" stroke-width="1.5"/>
+      <text x="686" y="172" font-size="12" fill="#6b6660">整合高</text>
+      <text x="26" y="172" font-size="12" fill="#6b6660">整合低</text>
+      <text x="400" y="56" font-size="12" fill="#6b6660">规制高</text>
+      <text x="400" y="292" font-size="12" fill="#6b6660">规制低</text>
+
+      <rect x="330" y="146" width="120" height="44" rx="20" fill="#f6f4f0" stroke="#d8d2c8"/>
+      <text x="390" y="166" text-anchor="middle" font-size="12" fill="#2b2b2b">适度平衡</text>
+      <text x="390" y="182" text-anchor="middle" font-size="10" fill="#6b6660">健康的联结与规范</text>
+
+      <rect x="20" y="136" width="170" height="64" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="105" y="158" text-anchor="middle" font-size="14" fill="#8b2635" font-weight="bold">利己型自杀</text>
+      <text x="105" y="176" text-anchor="middle" font-size="11" fill="#5d2b34">整合过低 · 个体脱离集体</text>
+      <text x="105" y="191" text-anchor="middle" font-size="10" fill="#6b6660">新教徒 / 未婚者 / 无子女者</text>
+
+      <rect x="590" y="136" width="170" height="64" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="675" y="158" text-anchor="middle" font-size="14" fill="#8b2635" font-weight="bold">利他型自杀</text>
+      <text x="675" y="176" text-anchor="middle" font-size="11" fill="#5d2b34">整合过高 · 个体服从集体</text>
+      <text x="675" y="191" text-anchor="middle" font-size="10" fill="#6b6660">军人 / 传统殉葬习俗</text>
+
+      <rect x="305" y="58" width="170" height="58" rx="5" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="390" y="79" text-anchor="middle" font-size="14" fill="#2e5a88" font-weight="bold">宿命型自杀</text>
+      <text x="390" y="97" text-anchor="middle" font-size="11" fill="#24415f">规制过高 · 希望被彻底窒息</text>
+      <text x="390" y="110" text-anchor="middle" font-size="10" fill="#6b6660">奴隶 / 囚犯</text>
+
+      <rect x="305" y="232" width="170" height="58" rx="5" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="390" y="253" text-anchor="middle" font-size="14" fill="#2e5a88" font-weight="bold">失范型自杀</text>
+      <text x="390" y="271" text-anchor="middle" font-size="11" fill="#24415f">规制过低 · 欲望失去约束</text>
+      <text x="390" y="284" text-anchor="middle" font-size="10" fill="#6b6660">经济剧变 / 高离婚率</text>
+
+      <text x="390" y="314" text-anchor="middle" font-size="11" fill="#3f6b52">横轴＝联结强度，纵轴＝规范约束；四端各是一种「过度」或「不足」</text>
+    </g>
+  </svg>
+  <figcaption>图 2 ｜ 自杀类型学坐标：四种类型不是四个标签，而是两个维度的四种失衡形态。</figcaption>
+  </figure>
+
+  <table>
+    <tr><th style="width:15%">类型</th><th style="width:17%">失衡面向</th><th style="width:29%">机制</th><th style="width:23%">典型群体（涂尔干的证据）</th><th style="width:16%">一句话记忆</th></tr>
+    <tr><td>利己型</td><td>社会整合过低</td><td>个体与集体纽带松弛，个人判断脱离集体规范，生命失去超越个人的依附对象</td><td>新教徒高于天主教徒；未婚者高于已婚者；无子女者高于有子女者</td><td>「我属于谁？」没有答案</td></tr>
+    <tr><td>利他型</td><td>社会整合过高</td><td>个体被集体完全吸收，自我价值湮没于群体义务，自愿为集体牺牲</td><td>军队中的自杀；日本切腹；原始部落的殉葬习俗</td><td>「我只是集体的一部分」</td></tr>
+    <tr><td>失范型</td><td>社会规制过低</td><td>社会急剧变迁使旧规范失效、新规范未立，欲望失去边界，人不知该停止于何处</td><td>经济危机或突然繁荣时期；离婚率高的地区</td><td>「没有规则告诉我够了」</td></tr>
+    <tr><td>宿命型</td><td>社会规制过高</td><td>规范过于严苛且无可逃脱，未来被彻底封闭，生命只剩服从</td><td>奴隶、囚犯（涂尔干着墨最少，主要基于间接推理）</td><td>「我没有任何可能」</td></tr>
+  </table>
+
+  <p>这幅二维骨架值得反复凝视：<strong>它不是「原因清单」，而是「失衡图谱」</strong>。涂尔干真正要说的，不是某个人「太个人主义」或「太不顺从」，而是任何社会关系走向极端，都会把人推向某种不可承受的处境。适度的整合与规制，反而是一种保护。</p>
+  <p class="lead">请记住这个二维骨架。它看似只是全书中段的一张分类表，实则是全书最可迁移的理论遗产——我在第九节提出的灾后社会心理服务命题，正是由此生长：当一场灾难同时切断「联结」与「规范」，干预就必须同时修复这两条轴。</p>
+</section>
+
+<section class="card" id="s4">
+  <h2>四、主题精读：用统计说话</h2>
+  <p>《自杀论》的写法在今天看来依然独特：它几乎没有惊心动魄的个案，却有上百张统计表。涂尔干的论证方式是<strong>排除法 + 共变法</strong>——先排除心理、气候、模仿等竞争解释，再观察自杀率随哪些社会变量系统变化。</p>
+
+  <figure>
+  <svg viewBox="0 0 780 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="排除非社会解释逐步逼近社会事实的流程图">
+    <defs>
+      <marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 z" fill="#8b2635"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="780" height="270" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">涂尔干的排除法：三种竞争解释为何被逐一搁置</text>
+      <rect x="20" y="48" width="220" height="66" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="130" y="72" text-anchor="middle" font-size="14" fill="#8b2635" font-weight="bold">心理因素</text>
+      <text x="130" y="91" text-anchor="middle" font-size="11" fill="#5d2b34">无法解释群体率的</text>
+      <text x="130" y="106" text-anchor="middle" font-size="11" fill="#5d2b34">稳定梯度</text>
+
+      <rect x="280" y="48" width="220" height="66" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="390" y="72" text-anchor="middle" font-size="14" fill="#8b2635" font-weight="bold">气候与自然</text>
+      <text x="390" y="91" text-anchor="middle" font-size="11" fill="#5d2b34">只能解释季节波动，</text>
+      <text x="390" y="106" text-anchor="middle" font-size="11" fill="#5d2b34">解释不了群体落差</text>
+
+      <rect x="540" y="48" width="220" height="66" rx="5" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="650" y="72" text-anchor="middle" font-size="14" fill="#8b2635" font-weight="bold">模仿论</text>
+      <text x="650" y="91" text-anchor="middle" font-size="11" fill="#5d2b34">解释形式传播，</text>
+      <text x="650" y="106" text-anchor="middle" font-size="11" fill="#5d2b34">解释不了率的差异</text>
+
+      <line x1="130" y1="114" x2="390" y2="166" stroke="#8b2635" stroke-width="1.4" marker-end="url(#ar4)"/>
+      <line x1="390" y1="114" x2="390" y2="166" stroke="#8b2635" stroke-width="1.4" marker-end="url(#ar4)"/>
+      <line x1="650" y1="114" x2="390" y2="166" stroke="#8b2635" stroke-width="1.4" marker-end="url(#ar4)"/>
+
+      <rect x="190" y="170" width="400" height="62" rx="5" fill="#e6efe9" stroke="#3f6b52" stroke-width="1.5"/>
+      <text x="390" y="194" text-anchor="middle" font-size="15" fill="#3f6b52" font-weight="bold">剩余的解释项：社会整合 × 社会规制</text>
+      <text x="390" y="215" text-anchor="middle" font-size="12" fill="#3f6b52">宗教、婚姻、经济、职业——所有差异都落回这两条轴</text>
+
+      <text x="390" y="254" text-anchor="middle" font-size="12" fill="#6b6660">排除不是否定个人痛苦，而是拒绝把群体差异还原为个人病理</text>
+    </g>
+  </svg>
+  <figcaption>图 3 ｜ 排除法流程：三条竞争解释被搁置后，社会整合与规制成为唯一能解释系统差异的变量。</figcaption>
+  </figure>
+
+  <h3>五组经典证据</h3>
+  <p>涂尔干依次考察了五组群体差异。每一组都是一次「自然实验」：社会若能解释率的差异，差异就必须可预测、可重复。</p>
+  <table>
+    <tr><th style="width:17%">证据领域</th><th style="width:30%">观察到的差异</th><th style="width:32%">涂尔干的解释</th><th style="width:21%">指向的维度</th></tr>
+    <tr><td>宗教</td><td>新教 &gt; 天主教 &gt; 犹太教</td><td>新教鼓励个人自由解经，集体仪式与权威较弱，整合度低；天主教仪式密集、权威集中；犹太教虽受外部排斥，却拥有极强的内部共同体与规范约束</td><td>社会整合（主）+ 规制</td></tr>
+    <tr><td>婚姻与家庭</td><td>已婚低于未婚；有子女低于无子女；鳏寡高于在婚</td><td>婚姻的保护来自「联结」而非性生活——它把个体纳入稳定的责任网络；子女进一步强化家庭整合</td><td>社会整合</td></tr>
+    <tr><td>经济周期</td><td>危机与突然繁荣都推高自杀率</td><td>打破「贫穷导致自杀」的常识：真正致命的是规范失灵——旧秩序被打破，新的欲望边界尚未建立</td><td>社会规制（失范）</td></tr>
+    <tr><td>军队</td><td>军官高于士兵；志愿长期服役高于短期征兵</td><td>纪律提供规制，集体提供整合；但军官的孤立身份与过高自我要求削弱了保护，长期服役者脱离 civilians 支持网络</td><td>整合 + 规制</td></tr>
+    <tr><td>城乡与教育</td><td>城市高于农村；受教育程度高者风险更高</td><td>城市与知识带来「自由思考」，也稀释了传统共同体的约束——现代人获得自主的同时，失去了现成的意义框架</td><td>社会整合</td></tr>
+  </table>
+
+  <figure>
+  <svg viewBox="0 0 780 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五组统计证据汇聚到两条理论轴的证据拼图">
+    <rect x="0" y="0" width="780" height="280" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">证据拼图：五组群体差异如何汇聚为两条理论轴</text>
+      <rect x="14" y="52" width="144" height="78" rx="4" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="86" y="76" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">宗教</text>
+      <text x="86" y="95" text-anchor="middle" font-size="10" fill="#5d2b34">新教 &gt; 天主教</text>
+      <text x="86" y="112" text-anchor="middle" font-size="10" fill="#5d2b34">&gt; 犹太教</text>
+
+      <rect x="170" y="52" width="144" height="78" rx="4" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="242" y="76" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">婚姻家庭</text>
+      <text x="242" y="95" text-anchor="middle" font-size="10" fill="#5d2b34">已婚 &lt; 未婚</text>
+      <text x="242" y="112" text-anchor="middle" font-size="10" fill="#5d2b34">有子女 &lt; 无子女</text>
+
+      <rect x="326" y="52" width="144" height="78" rx="4" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="398" y="76" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">经济周期</text>
+      <text x="398" y="95" text-anchor="middle" font-size="10" fill="#5d2b34">危机与繁荣</text>
+      <text x="398" y="112" text-anchor="middle" font-size="10" fill="#5d2b34">双双推高</text>
+
+      <rect x="482" y="52" width="144" height="78" rx="4" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="554" y="76" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">军队</text>
+      <text x="554" y="95" text-anchor="middle" font-size="10" fill="#5d2b34">军官 &gt; 士兵</text>
+      <text x="554" y="112" text-anchor="middle" font-size="10" fill="#5d2b34">长期 &gt; 短期</text>
+
+      <rect x="638" y="52" width="128" height="78" rx="4" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="702" y="76" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">城乡教育</text>
+      <text x="702" y="95" text-anchor="middle" font-size="10" fill="#5d2b34">城市 &gt; 农村</text>
+      <text x="702" y="112" text-anchor="middle" font-size="10" fill="#5d2b34">高学历 &gt; 低</text>
+
+      <line x1="86" y1="130" x2="330" y2="196" stroke="#8b2635" stroke-width="1.2"/>
+      <line x1="242" y1="130" x2="350" y2="196" stroke="#8b2635" stroke-width="1.2"/>
+      <line x1="554" y1="130" x2="430" y2="196" stroke="#2e5a88" stroke-width="1.2"/>
+      <line x1="702" y1="130" x2="450" y2="196" stroke="#2e5a88" stroke-width="1.2"/>
+      <line x1="398" y1="130" x2="430" y2="196" stroke="#2e5a88" stroke-width="1.2"/>
+
+      <rect x="180" y="200" width="300" height="50" rx="5" fill="#eef3f8" stroke="#2e5a88" stroke-width="1.4"/>
+      <text x="330" y="222" text-anchor="middle" font-size="14" fill="#2e5a88" font-weight="bold">社会整合：我与「我们」的距离</text>
+      <text x="330" y="240" text-anchor="middle" font-size="11" fill="#24415f">宗教 / 婚姻 / 城乡 / 军队</text>
+
+      <rect x="500" y="200" width="266" height="50" rx="5" fill="#eef3f8" stroke="#2e5a88" stroke-width="1.4"/>
+      <text x="633" y="222" text-anchor="middle" font-size="14" fill="#2e5a88" font-weight="bold">社会规制：欲望的边界</text>
+      <text x="633" y="240" text-anchor="middle" font-size="11" fill="#24415f">经济周期 / 宗教 / 纪律</text>
+
+      <text x="390" y="272" text-anchor="middle" font-size="11" fill="#3f6b52">证据不是零散的例证，而是同一机制在不同社会切面上的重复显影</text>
+    </g>
+  </svg>
+  <figcaption>图 4 ｜ 证据拼图：五组差异最终汇聚于「整合」与「规制」两轴，构成全书的理论骨架。</figcaption>
+  </figure>
+
+  <div class="note"><strong>方法论的暗线：</strong>涂尔干反复提醒，统计规律描述的是群体，不是命运。他在讨论「 alcoholism 与自杀」时指出，相关不等于因果——两者可能同为失范状态的结果。这份克制，恰恰是今天许多「大数据归因」文章所缺失的。</div>
+</section>
+
+<section class="card" id="s5">
+  <h2>五、带进三个真实场景</h2>
+  <p class="lead">涂尔干不是自助书作家，因此这里的「改写」不是换一种说话方式，而是<strong>换一套解释框架</strong>：从「他为什么」转向「他的社会联结出了什么事」。以下三个场景，均按这一原则处理。</p>
+  <table>
+    <tr><th style="width:16%">场景</th><th style="width:27%">常见说法（个体化解释）</th><th style="width:40%">涂尔干式改写（社会关系解释）</th><th style="width:17%">关键要点</th></tr>
+    <tr>
+      <td>灾后社会心理服务</td>
+      <td>「灾民自杀风险高，是因为心理创伤没处理好。」</td>
+      <td>「灾后风险升高，不只因为个体创伤，更因为原有生活秩序、角色与意义规范被摧毁，群体进入失范状态。稳定化不只是情绪安抚，还包括日常结构与规范重建。」</td>
+      <td>把「心理创伤」补全为「创伤 + 规范断裂」</td>
+    </tr>
+    <tr>
+      <td>消防与应急救援队伍</td>
+      <td>「消防员自杀是个人心理问题，做一次心理疏导就行。」</td>
+      <td>「职业群体提供高整合（战友情、使命感）与高规制（纪律），这是保护；但退役、编制变动、任务空窗期会让整合突然断裂。干预应覆盖身份转换期，而非只在出事之后。」</td>
+      <td>风险藏在「整合的断点」，不在「个人脆弱」</td>
+    </tr>
+    <tr>
+      <td>家庭与亲子</td>
+      <td>「孩子出问题，是孩子自己太脆弱。」</td>
+      <td>「家庭是初级整合单位。亲子冲突、长期离家本质上是联结纽带松动。修复关系网络，比单纯讲道理更接近涂尔干意义上的保护因子。」</td>
+      <td>把「品格问题」重述为「联结问题」</td>
+    </tr>
+  </table>
+
+  <figure>
+  <svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三个场景在整合轴与规制轴上的应用矩阵">
+    <rect x="0" y="0" width="780" height="300" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">三个场景 × 两条轴：干预落点矩阵</text>
+      <rect x="18" y="42" width="140" height="32" fill="#6b6660"/>
+      <text x="88" y="63" text-anchor="middle" font-size="13" fill="#ffffff">场景</text>
+      <rect x="158" y="42" width="180" height="32" fill="#8b2635"/>
+      <text x="248" y="63" text-anchor="middle" font-size="13" fill="#ffffff">整合轴（联结）</text>
+      <rect x="338" y="42" width="180" height="32" fill="#2e5a88"/>
+      <text x="428" y="63" text-anchor="middle" font-size="13" fill="#ffffff">规制轴（规范）</text>
+      <rect x="518" y="42" width="244" height="32" fill="#3f6b52"/>
+      <text x="640" y="63" text-anchor="middle" font-size="13" fill="#ffffff">干预落点</text>
+
+      <rect x="18" y="74" width="140" height="66" fill="#f6f4f0" stroke="#d8d2c8"/>
+      <text x="88" y="110" text-anchor="middle" font-size="12" fill="#2b2b2b">灾后服务</text>
+      <rect x="158" y="74" width="180" height="66" fill="#f7eef0" stroke="#e8d5d9"/>
+      <text x="248" y="98" text-anchor="middle" font-size="11" fill="#5d2b34">社区解体、疏散离散</text>
+      <text x="248" y="118" text-anchor="middle" font-size="11" fill="#5d2b34">整合骤降</text>
+      <rect x="338" y="74" width="180" height="66" fill="#eef3f8" stroke="#c9d8e8"/>
+      <text x="428" y="98" text-anchor="middle" font-size="11" fill="#24415f">意义与角色失效</text>
+      <text x="428" y="118" text-anchor="middle" font-size="11" fill="#24415f">规制失灵</text>
+      <rect x="518" y="74" width="244" height="66" fill="#e6efe9" stroke="#cfe0d5"/>
+      <text x="640" y="110" text-anchor="middle" font-size="11" fill="#3f6b52">重建联结 + 恢复日常结构</text>
+
+      <rect x="18" y="140" width="140" height="66" fill="#f6f4f0" stroke="#d8d2c8"/>
+      <text x="88" y="176" text-anchor="middle" font-size="12" fill="#2b2b2b">消防队伍</text>
+      <rect x="158" y="140" width="180" height="66" fill="#f7eef0" stroke="#e8d5d9"/>
+      <text x="248" y="164" text-anchor="middle" font-size="11" fill="#5d2b34">战友与使命高整合</text>
+      <text x="248" y="184" text-anchor="middle" font-size="11" fill="#5d2b34">转换期断裂</text>
+      <rect x="338" y="140" width="180" height="66" fill="#eef3f8" stroke="#c9d8e8"/>
+      <text x="428" y="164" text-anchor="middle" font-size="11" fill="#24415f">纪律高规制</text>
+      <text x="428" y="184" text-anchor="middle" font-size="11" fill="#24415f">退役后约束消失</text>
+      <rect x="518" y="140" width="244" height="66" fill="#e6efe9" stroke="#cfe0d5"/>
+      <text x="640" y="176" text-anchor="middle" font-size="11" fill="#3f6b52">覆盖身份转换期的连续支持</text>
+
+      <rect x="18" y="206" width="140" height="66" fill="#f6f4f0" stroke="#d8d2c8"/>
+      <text x="88" y="242" text-anchor="middle" font-size="12" fill="#2b2b2b">家庭亲子</text>
+      <rect x="158" y="206" width="180" height="66" fill="#f7eef0" stroke="#e8d5d9"/>
+      <text x="248" y="230" text-anchor="middle" font-size="11" fill="#5d2b34">初级整合单位</text>
+      <text x="248" y="250" text-anchor="middle" font-size="11" fill="#5d2b34">冲突即纽带松动</text>
+      <rect x="338" y="206" width="180" height="66" fill="#eef3f8" stroke="#c9d8e8"/>
+      <text x="428" y="230" text-anchor="middle" font-size="11" fill="#24415f">家规与角色</text>
+      <text x="428" y="250" text-anchor="middle" font-size="11" fill="#24415f">过严或过松皆失衡</text>
+      <rect x="518" y="206" width="244" height="66" fill="#e6efe9" stroke="#cfe0d5"/>
+      <text x="640" y="242" text-anchor="middle" font-size="11" fill="#3f6b52">修复关系网络，而非说教</text>
+
+      <text x="390" y="292" text-anchor="middle" font-size="11" fill="#3f6b52">两轴同时失衡，才是风险最高的处境——单轴干预往往不够</text>
+    </g>
+  </svg>
+  <figcaption>图 5 ｜ 三个场景在两条轴上的落点：红系为联结缺失，蓝系为规范失衡，绿系为干预方向。</figcaption>
+  </figure>
+  <div class="note"><strong>重要边界：</strong>涂尔干研究的是「率」，不是「人」。群体层面的解释可以帮助资源配置与制度设计，但不能替代对个体的临床评估。把「这个群体整合不足」直接贴在某一个具体的人身上，就是下一节要讨论的误用。</div>
+</section>
+
+<section class="card" id="s6">
+  <h2>六、批判性阅读：边界与误用</h2>
+  <p>一本奠基之作，同样需要被审慎地使用。涂尔干的框架极有力，但它的边界同样清晰——尤其是在从「群体率」走向「个体判断」的那一刻。</p>
+
+  <figure>
+  <svg viewBox="0 0 780 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="个体解释与社会解释的适用边界连续谱">
+    <rect x="0" y="0" width="780" height="240" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">适用边界连续谱：个体临床解释与社会结构解释</text>
+      <rect x="40" y="62" width="200" height="64" rx="4" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="140" y="88" text-anchor="middle" font-size="13" fill="#8b2635" font-weight="bold">个体临床解释</text>
+      <text x="140" y="108" text-anchor="middle" font-size="11" fill="#5d2b34">诊断、创伤史、即时风险</text>
+      <rect x="280" y="62" width="220" height="64" rx="4" fill="#e6efe9" stroke="#3f6b52"/>
+      <text x="390" y="88" text-anchor="middle" font-size="13" fill="#3f6b52" font-weight="bold">两栏并行（推荐）</text>
+      <text x="390" y="108" text-anchor="middle" font-size="11" fill="#3f6b52">群体风险因子 + 个体评估</text>
+      <rect x="540" y="62" width="200" height="64" rx="4" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="640" y="88" text-anchor="middle" font-size="13" fill="#2e5a88" font-weight="bold">社会结构解释</text>
+      <text x="640" y="108" text-anchor="middle" font-size="11" fill="#24415f">整合、规制、群体率</text>
+      <line x1="40" y1="146" x2="740" y2="146" stroke="#d8d2c8" stroke-width="2"/>
+      <line x1="140" y1="141" x2="140" y2="151" stroke="#8b2635" stroke-width="2"/>
+      <line x1="390" y1="141" x2="390" y2="151" stroke="#3f6b52" stroke-width="2"/>
+      <line x1="640" y1="141" x2="640" y2="151" stroke="#2e5a88" stroke-width="2"/>
+      <text x="140" y="168" text-anchor="middle" font-size="11" fill="#6b6660">不可被群体率替代</text>
+      <text x="390" y="168" text-anchor="middle" font-size="11" fill="#6b6660">最稳妥的位置</text>
+      <text x="640" y="168" text-anchor="middle" font-size="11" fill="#6b6660">不可直接套用到个人</text>
+      <text x="390" y="204" text-anchor="middle" font-size="12" fill="#3f6b52">涂尔干解释的是 rate；临床面对的是 case——二者并行，不可互相僭越</text>
+    </g>
+  </svg>
+  <figcaption>图 6 ｜ 适用边界连续谱：最稳妥的位置是「两栏并行」，让结构解释与临床评估各守其位。</figcaption>
+  </figure>
+
+  <table>
+    <tr><th style="width:20%">维度</th><th>需要保留的审慎</th></tr>
+    <tr><td>数据质量</td><td>19 世纪的自杀统计存在漏报、误报与登记标准差异；宗教、地区、城乡之间的数据可比性并不完美。涂尔干的结论方向稳健，但具体数值不宜当作精确刻度。</td></tr>
+    <tr><td>生态谬误</td><td>群体相关不等于个体因果。新教徒群体自杀率较高，不代表某一位新教徒自杀是因为他的宗教。用群体率推断个体动机，是本书最容易被误用的地方。</td></tr>
+    <tr><td>因果方向</td><td>宗教参与少与自杀率高相关，但因果方向可能相反：不是「信仰薄弱导致自杀」，而是「社会解体同时削弱了信仰与联结」。涂尔干已意识到这一点，但并非所有后继者都同样克制。</td></tr>
+    <tr><td>决定论倾向</td><td>涂尔干强调社会力量的强制性，个体能动性、气质与临床因素被放到次要位置。他本人承认个人气质是「次要因素」，但全书的重心明显偏向结构。</td></tr>
+    <tr><td>性别与文化视角</td><td>当时的女性自杀率统计偏低，处理方式相对草率；中国古代「自杀」的含义与西方个体主义语境不同，家族主义与「面子」机制会使利他型、宿命型呈现不同形态，移植框架时须做本土化转换。</td></tr>
+    <tr><td>政治误用</td><td>「社会整合」不能变成压制个体的管理口号。涂尔干本人强调，现代社会恰恰需要一种<em>合法的个人主义</em>——个体尊严受集体保护，而不是被集体吞没。把「整合」当作要求服从的话术，是对本书最大的歪曲。</td></tr>
+  </table>
+
+  <div class="note"><strong>一次用砸的记录：</strong>我曾把一位消防员的悲剧写进一份汇报，结论是「职业群体社会整合不足」。一位资深督导只问了一句：「你手上有一个群体的统计率，还是一个人的故事？」我拿群体率去解释一个具体的人——这正是涂尔干本人警告过的跨越：他研究的是 rate，不是 individual case。那次之后，我在每一份评估里都分开写两栏：<em>群体风险因子</em>与<em>个体临床评估</em>，并明确标注哪一栏来自统计、哪一栏来自会谈。这次失败，比任何成功案例都更清楚地标出了本书方法的边界。</div>
+  <p>换言之，<strong>《自杀论》的价值在于它改变了我们提问的方式，而不在于它提供了一套贴标签的工具</strong>。读完之后，如果只记住了「利己、利他、失范、宿命」四个词，其实是读浅了；如果开始习惯性地问「这个群体正在失去什么联结、什么规范」，才算真正读进去了。</p>
+</section>
+
+<section class="card" id="s7">
+  <h2>七、一页速查表</h2>
+  <table>
+    <tr><th style="width:14%">类型</th><th style="width:14%">整合</th><th style="width:14%">规制</th><th style="width:27%">机制一句话</th><th style="width:31%">干预启示</th></tr>
+    <tr><td>利己型</td><td>过低</td><td>正常</td><td>个体失去可依附的「我们」</td><td>重建归属感与关系网络，而非单纯疏导情绪</td></tr>
+    <tr><td>利他型</td><td>过高</td><td>正常</td><td>个体被集体义务完全吸收</td><td>为身份转换期提供缓冲，允许个体从集体角色中退出</td></tr>
+    <tr><td>失范型</td><td>正常</td><td>过低</td><td>欲望失去边界，不知何处该止</td><td>恢复可预期的规则、节奏与意义框架</td></tr>
+    <tr><td>宿命型</td><td>正常</td><td>过高</td><td>未来被彻底封闭，无从选择</td><td>打开可行选项，恢复最低限度的自主感</td></tr>
+  </table>
+  <table>
+    <tr><th style="width:22%">核心概念</th><th>速查释义</th></tr>
+    <tr><td>社会事实</td><td>外在于个体、具有强制性、在群体中普遍存在的行动与思维方式；自杀率即典型</td></tr>
+    <tr><td>社会整合</td><td>个体与群体的联结强度；过低生利己型，过高生利他型</td></tr>
+    <tr><td>社会规制</td><td>规范对欲望与行为的约束；过低生失范型，过高生宿命型</td></tr>
+    <tr><td>失范（anomie）</td><td>旧规范失效、新规范未立的真空状态；灾后与经济剧变期的核心风险机制</td></tr>
+    <tr><td>共变法</td><td>比较群体率随社会变量的变化，以识别因果线索的方法</td></tr>
+    <tr><td>生态谬误</td><td>把群体层面的相关误当作个体层面的因果——本书最常见的误用方式</td></tr>
+  </table>
+</section>
+
+<section class="card" id="s8">
+  <h2>八、金句与延伸</h2>
+  <details>
+    <summary>展开：值得一再回味的句子（均为据原著思想的意译，非逐字引文）</summary>
+    <div class="details-body">
+      <p>1. 「自杀率是一种社会事实。它外在于个体，却真实地支配着个体。」</p>
+      <p>2. 「社会事实只能用社会事实来解释——这是社会学方法的第一准则。」</p>
+      <p>3. 「利己型自杀源于社会整合的松弛，利他型自杀源于社会整合的过度。」</p>
+      <p>4. 「失范时，人不再知道该欲望什么，也不知道欲望到什么程度才合适。」</p>
+      <p>5. 「经济危机与突然繁荣同样危险，因为两者都打乱了规范。」</p>
+      <p>6. 「模仿可以解释自杀的形式如何传播，却解释不了不同群体的率为何不同。」</p>
+      <p>7. 「统计规律不会因个案的例外而失效——这正是社会事实的存在方式。」</p>
+      <p>8. 「现代社会需要一种合法的个人主义：个体尊严受集体保护，而不是被集体吞没。」</p>
+    </div>
+  </details>
+  <details>
+    <summary>展开：延伸阅读与参考书目</summary>
+    <div class="details-body">
+      <ol class="refs">
+        <li>Durkheim, É. <em>Le Suicide: étude de sociologie</em>. Paris: Félix Alcan, 1897.（英译本：Durkheim, É. <em>Suicide: A Study in Sociology</em>, trans. J. A. Spaulding &amp; G. Simpson, Free Press, 1951.）</li>
+        <li>涂尔干.《自杀论》. 冯韵文, 译. 北京：商务印书馆，1996.（汉译世界学术名著丛书）</li>
+        <li>Durkheim, É. <em>Les règles de la méthode sociologique</em>. Paris: Félix Alcan, 1895.（中译：《社会学方法的准则》，狄玉明译，商务印书馆，1995）</li>
+        <li>Durkheim, É. <em>La division du travail social</em>. Paris: Félix Alcan, 1893.（中译：《社会分工论》，渠东译，生活·读书·新知三联书店，2000）</li>
+        <li>Tarde, G. <em>La loi de l'imitation</em>. Paris: Alcan, 1890.（涂尔干模仿论论争的对手文本）</li>
+        <li>Phillips, M. R., et al. Suicide rates in China, 1995–1999. <em>The Lancet</em>, 2002, 359(9309): 835–840.（当代中国的自杀率实证研究与本土化讨论）</li>
+      </ol>
+      <p style="font-size:13px;color:#6b6660">说明：以上书目均为公开出版的真实文献；本笔记中的引文为据原著思想所作的意译概括，非逐字原文；场景改写为便于中文读者理解的示范，非原著案例。</p>
+    </div>
+  </details>
+  <div class="quote" style="margin-top:22px">最后一句：读《自杀论》，最好的方式不是背下四种类型，而是在下一次想问「他为什么」的时候，先多问一句「他所属的群体，正在失去什么」——那一问，就是这本书真正开始的地方。</div>
+</section>
+
+<section class="card" id="s9">
+  <h2>九、创造层：把笔记变成作品</h2>
+  <p class="lead">前八节完成了理解、应用与批判。创造层要回答的是：这些概念能生成什么原本不存在的东西？第三节那副「整合 × 规制」的二维骨架，正是本节命题的起点；一个可检验的灾后社会心理服务命题，正是由此生长。</p>
+
+  <figure>
+  <svg viewBox="0 0 780 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="创造层从笔记到作品的转化路径">
+    <defs>
+      <marker id="ar9" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L8,3 z" fill="#8b2635"/>
+      </marker>
+    </defs>
+    <rect x="0" y="0" width="780" height="220" fill="#ffffff"/>
+    <g font-family="SimSun,serif">
+      <text x="390" y="26" text-anchor="middle" font-size="15" fill="#6b6660">创造层：从笔记素材到可独立存在的作品</text>
+      <rect x="30" y="64" width="180" height="96" rx="6" fill="#f6f4f0" stroke="#d8d2c8"/>
+      <text x="120" y="92" text-anchor="middle" font-size="14" fill="#2b2b2b">输入 · 笔记素材</text>
+      <text x="120" y="118" text-anchor="middle" font-size="12" fill="#6b6660">两维骨架 / 四类型</text>
+      <text x="120" y="138" text-anchor="middle" font-size="12" fill="#6b6660">边界 / 场景改写</text>
+
+      <rect x="300" y="64" width="180" height="96" rx="6" fill="#f7eef0" stroke="#8b2635"/>
+      <text x="390" y="92" text-anchor="middle" font-size="14" fill="#8b2635">加工 · 重组对接</text>
+      <text x="390" y="118" text-anchor="middle" font-size="12" fill="#5d2b34">按现实问题重组</text>
+      <text x="390" y="138" text-anchor="middle" font-size="12" fill="#5d2b34">对接本土情境</text>
+
+      <rect x="570" y="64" width="180" height="96" rx="6" fill="#eef3f8" stroke="#2e5a88"/>
+      <text x="660" y="92" text-anchor="middle" font-size="14" fill="#2e5a88">产出 · 三类作品</text>
+      <text x="660" y="118" text-anchor="middle" font-size="12" fill="#24415f">观点 / 工具</text>
+      <text x="660" y="138" text-anchor="middle" font-size="12" fill="#24415f">可分享文本</text>
+
+      <line x1="210" y1="112" x2="296" y2="112" stroke="#8b2635" stroke-width="1.8" marker-end="url(#ar9)"/>
+      <line x1="480" y1="112" x2="566" y2="112" stroke="#8b2635" stroke-width="1.8" marker-end="url(#ar9)"/>
+      <text x="390" y="192" text-anchor="middle" font-size="12" fill="#3f6b52">检验三问：脱离原书可读？说出原书未说？可被使用或反驳？</text>
+    </g>
+  </svg>
+  <figcaption>图 7 ｜ 创造层路径：素材经重组与本土情境对接，产出观点、工具与文本，再以三问检验。</figcaption>
+  </figure>
+
+  <h3>三个产出方向</h3>
+  <table>
+    <tr><th style="width:18%">产出形态</th><th style="width:32%">做法</th><th>与本书结合的具体例子</th></tr>
+    <tr><td>原创观点</td><td>把两维骨架与自己的专业领域对接，提出可论证的新命题</td><td>「灾后风险 = 整合断裂 × 规制失效；干预 = 重建联结 + 恢复规范」——把涂尔干的类型学从分类工具升级为干预框架</td></tr>
+    <tr><td>可复用工具</td><td>把两条轴压缩为一张可打印的双轴筛查表</td><td>「社区联结—规范双轴评估表」：整合轴测归属感与角色网络，规制轴测日常结构与意义框架；用于灾后社区快速筛查</td></tr>
+    <tr><td>可分享文本</td><td>用白话写一个完整场景，让概念在故事中落地</td><td>短文《当消防员说「我没事」》：从利他型与整合断点的视角，解读一线救援人员的沉默——沉默不是「没事」，而是角色尚未找到新的安放</td></tr>
+  </table>
+
+  <h3>示范命题：把涂尔干接入灾后社会心理服务</h3>
+  <p>以下是从本书出发、但原书并未直接写出的一个命题，作为「创造」的示范：</p>
+  <div class="quote">灾后自杀风险产生于「双轴失序」：重大灾害同时切断社会整合（丧失、疏散、社区解体）与社会规制（意义系统、角色规范、日常节奏失效），使群体进入「联结缺失 + 规范真空」的复合状态。因此，灾后干预不能只做个体心理急救，必须同步修复两条轴——重建联结，对应社会整合；恢复可预期的规则与角色，对应社会规制。这一命题与「不确定性恐惧」的研究相互印证：失范本质上是<strong>规范的不确定性</strong>，而确定性的恢复本身即具有保护作用——即便是「确定的坏消息」，也比悬而未决更能让人重新站立。</div>
+  <div class="note"><strong>创造检验三问：</strong>① 脱离原书，别人能读懂吗？② 它是否说出了原书没有直接说出的东西？③ 它能否被别人使用、检验或反驳？三问皆过，笔记才真正变成了作品。</div>
+
+  <details>
+    <summary>展开：四项创作练习（每项约 15 分钟）</summary>
+    <div class="details-body">
+      <ol>
+        <li>写一段 300 字观点，把「整合—规制」双轴与你最熟悉的一个专业场景对接。</li>
+        <li>设计一张可打印的「双轴评估表」，限 10 题以内，整合轴与规制轴各占一半。</li>
+        <li>用白话写一个 800 字场景，让四种类型中的一种在故事中自然显现。</li>
+        <li>找一位同事复述你的命题；若复述不出，重写到能被复述为止。</li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<footer>
+  跟我一起读《自杀论》 · 读书笔记 · 2026-12-07<br>
+  白底 · 细边框 · 衬线体 ｜ 单文件 HTML，可离线阅读与打印
+</footer>
+
+</div>
+</body>
+</html>
