@@ -1,5 +1,5 @@
 /* 完整档阅读器 Service Worker — win-win-learning */
-var CACHE = 'rd-win-win-learning-v1';
+var CACHE = 'rd-win-win-learning-v2';
 var ASSETS = ['./index.html', './manifest.json', './sw.js'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); })
