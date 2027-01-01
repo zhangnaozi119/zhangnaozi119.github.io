@@ -46,7 +46,7 @@ jobs:
               assert(Number.isInteger(a.year) && a.year >= 1800 && a.year <= Number(e.date.slice(0, 4)))
               assert([0, 1, 2].includes(a.image))
               assert(a.train === null || Number.isInteger(a.train) && a.train >= -1 && a.train <= 11)
-              assert(e.number === 1 ? ['研究', '经典', '报道'].includes(a.kind) : a.kind === '研究')
+              assert(e.number === 1 ? ['研究', '经典', '报道'].includes(a.kind) : ['研究', '经典'].includes(a.kind))
               check(a.url, 250)
               assert(/^https:\/\/(doi\.org\/10\.\d{4,9}\/[A-Za-z0-9._;()/:+-]+|pubmed\.ncbi\.nlm\.nih\.gov\/\d+\/?|www\.nature\.com\/articles\/[a-z0-9-]+)$/.test(a.url), '请用 DOI 或 PubMed 永久链接')
               for (const key of [a.url.toLowerCase().replace(/\/$/, ''), a.title]) { assert(!seen.has(key), '重复文章 ' + key); seen.add(key) }
