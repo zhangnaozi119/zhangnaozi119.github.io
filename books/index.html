@@ -3,114 +3,6 @@
 <html lang="zh-CN">
 
 <head>
-<!-- zn-site-gate-v1 -->
-<style id="zn-gate-style">
-html.zn-gate-locked body > *{visibility:hidden!important}
-html.zn-gate-locked #zn-gate{visibility:visible!important}
-#zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
-#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
-#zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
-#zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
-#zn-gate .zn-row{display:flex;gap:10px}
-#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
-#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
-#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
-#zn-gate button:hover{background:#6f1e2a}
-#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
-#zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
-</style>
-<script id="zn-gate-script">
-(function(){
-  var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
-    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-  ];
-  function rotr(x,y){return (x>>>y)|(x<<(32-y));}
-  function sha256s(s){
-    var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
-    var bytes=[],i,c,n=s.length;
-    for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
-    bytes.push(128);
-    while(bytes.length%64!==56)bytes.push(0);
-    bytes.push(0,0,0,0,0,0,0,n*8);
-    for(var p=0;p<bytes.length;p+=64){
-      var w=[];
-      for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
-      for(i=16;i<64;i++){
-        var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
-        var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
-        w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
-      }
-      var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
-      for(i=0;i<64;i++){
-        var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
-        var ch=(E&F)^(~E&G);
-        var t1=(H+S1+ch+K[i]+w[i])>>>0;
-        var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
-        var maj=(A&B)^(A&C)^(B&C);
-        var t2=(S0+maj)>>>0;
-        H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
-      }
-      h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
-      h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
-    }
-    var out='';
-    for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
-    return out;
-  }
-  function store(){
-    try{return window.localStorage;}catch(e){}
-    try{return window.sessionStorage;}catch(e){}
-    return null;
-  }
-  var st=store();
-  var forced=/[?&]lock=1(?:&|$)/.test(location.search);
-  if(!forced && st && st.getItem(KEY)===PASS)return;
-  var root=document.documentElement;
-  root.classList.add('zn-gate-locked');
-  function unlock(){
-    if(st){try{st.setItem(KEY,PASS);}catch(e){}}
-    root.classList.remove('zn-gate-locked');
-    var g=document.getElementById('zn-gate');
-    if(g)g.parentNode.removeChild(g);
-  }
-  function mount(){
-    if(document.getElementById('zn-gate'))return;
-    var g=document.createElement('div');
-    g.id='zn-gate';
-    g.innerHTML='<div class="zn-card">'+
-      '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
-      '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
-      '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
-      '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
-      '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
-      '<button type="submit">\u8fdb\u5165</button></form>'+
-      '<div class="zn-msg" id="zn-gate-msg"></div>'+
-      '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
-      '</div>';
-    (document.body||document.documentElement).appendChild(g);
-    var form=document.getElementById('zn-gate-form');
-    var inp=document.getElementById('zn-gate-input');
-    var msg=document.getElementById('zn-gate-msg');
-    form.addEventListener('submit',function(ev){
-      ev.preventDefault();
-      if(sha256s(inp.value)===PASS){unlock();}
-      else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
-    });
-    try{inp.focus();}catch(e){}
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
-  else mount();
-})();
-</script>
-
 
 <meta charset="UTF-8">
 
@@ -149,7 +41,7 @@ window.PAGE_DICT = {
 
     lib_eyebrow:'私人书库', lib_h:'我的书架', lib_p:'像 Kindle 一样：封面、书架、翻开来读。所有书都能在浏览器里直接读完。',
 
-    lib_count:'24 本已上架', lib_sort:'最近添加',
+    lib_count:'23 本已上架', lib_sort:'最近添加',
 
     b1_title:'心理学是一种生活方式', b1_author:'伐檀 大模型 著', b1_meta:'28 章 · 31 张图表 · 10.5 万字',
 
@@ -212,9 +104,6 @@ window.PAGE_DICT = {
     b12_desc:'从 18 世纪的"动物磁气"走到现代神经科学：整合 PET/fMRI 脑成像、脑电生理、自主神经与 87 条 PubMed 逐条核验的文献，系统梳理催眠的神经机制、临床效果、与安慰剂的辨析及日常生活应用。',
 
     b12_cover:'催眠<br>的效果<br>与机制', b12_sub:'从神经环路到临床证据',
-    b24_title:'神经递质集合', b24_author:'伐檀 大模型 著', b24_meta:'序章+十八章 · 14图6表 · 0.93万字',
-    b24_desc:'不是快乐按钮，而是速度不同、管辖范围不同的化学消息。以「一座大脑城市的信使系统」贯通谷氨酸、GABA、单胺、乙酰胆碱、神经肽与非经典信使：从突触五关、共传递与兴奋毒性，到奖赏预测误差、睡眠压力、肠脑轴与因果证据阶梯，311 条文献全部经 PubMed 实测核验。',
-    b24_cover:'神经<br>递质', b24_sub:'一座大脑城市的信使系统',
     b23_title:'心疼', b23_author:'伐檀 大模型 著', b23_meta:'序章+十八章 · 14图6表 · 0.86万字',
     b23_desc:'疼痛是真的，只是警报被调得太灵敏。以「三道闸门」解释加班、熬夜与饮酒后持续胸痛：先守红旗与规范评估，再修睡眠节律与酒精暴露，最后处理心脏焦虑与不确定性回路，268 条文献全部经 PubMed 实测核验。',
     b23_cover:'心<br>疼', b23_sub:'心脏莫名疼痛的原理',
@@ -350,11 +239,6 @@ window.PAGE_DICT = {
     fn12_3:'临床证据覆盖疼痛、IBS、PTSD、抑郁、围术期、分娩等 13 个领域，含 3 篇 Cochrane 综述与具体效应量。',
     fn12_4:'专节辨析催眠、安慰剂与心理暗示的同与异；另设日常应用一节：自我催眠、睡眠、运动表现与数字化催眠 App。',
     fn12_5:'87 条参考文献全部经 PubMed 逐条核验，含 PMID 与 DOI；顶刊占比约 26%（Lancet ×6、JAMA ×2、Neuron ×2 等）。',
-    fn24_1:'序章 + 十八章 + 结语 + 两个附录：场景、机制、边界、处方、自测与金句的标准章法。',
-    fn24_2:'核心命题：递质的作用由受体亚型、脑区与时标定义，而非由分子名定义；「多巴胺决定快乐」「血清素不够就抑郁」都省略了最关键的后半句。',
-    fn24_3:'14 张白底学术配图与 6 张对照表，覆盖家族总览、突触五关、共传递、谷氨酸受体、兴奋毒性、抑制性平衡、单胺通路、多巴胺、5-羟色胺、乙酰胆碱、神经肽、非经典信使、临床靶点地图与因果证据阶梯。',
-    fn24_4:'311 条经 PubMed E-utilities 实测核验的参考文献，305 条含 DOI，与配套学术综述共用同一核验文献库。',
-    fn24_5:'附录含读懂递质新闻、睡眠与唤醒基础自查、何时寻求医疗评估三张清单与证据版图；适合希望理解神经化学而不满足于口号式科普的读者。',
     fn23_1:'序章 + 十八章 + 结语 + 两个附录：场景、机制、边界、处方、自测与金句的标准章法。',
     fn23_2:'核心命题：心因性心脏疼的痛是真的，但「心因性」必须以规范排除急症与非阻塞性冠脉病变为前提；静息心电图正常从来不是免责证书。',
     fn23_3:'14 张白底学术配图与 6 张对照表，覆盖三道闸门、证据阶梯、诊断史、痛觉增益、触发叠加、心脏焦虑回路、鉴别版图、红旗分诊与两周修复决策树。',
@@ -431,7 +315,7 @@ window.PAGE_DICT = {
 
     lib_eyebrow:'Private library', lib_h:'My bookshelf', lib_p:'Just like a Kindle: covers, a shelf, and a book to open. Everything reads in the browser.',
 
-    lib_count:'24 titles', lib_sort:'Recently added',
+    lib_count:'23 titles', lib_sort:'Recently added',
 
     b1_title:'Psychology Is a Way of Life', b1_author:'By Fatan & LLM', b1_meta:'28 chapters · 31 figures · 105k characters',
 
@@ -494,9 +378,6 @@ window.PAGE_DICT = {
     b12_desc:'From 18th-century animal magnetism to modern neuroscience: PET/fMRI imaging, EEG, autonomic evidence and 87 PubMed-verified references on how hypnosis works, where it helps, and how it differs from placebo.',
 
     b12_cover:'Hypnosis<br>Effects &<br>Mechanisms', b12_sub:'From neural circuits to clinical evidence',
-    b24_title:'The Neurotransmitter Collection', b24_author:'By Fatan & LLM', b24_meta:'Prologue + 18 chapters · 14 figures · 9.3k chars',
-    b24_desc:'Not mood buttons, but chemical messages of different speeds and reach. Through the metaphor of a brain city and its messenger systems, this book connects glutamate, GABA, monoamines, acetylcholine, neuropeptides and non-classical messengers: from the five synaptic gates and cotransmission to reward prediction error, sleep pressure, the gut-brain axis and the evidence ladder for causality, grounded in 311 PubMed-verified references.',
-    b24_cover:'Neuro<br>transmitters', b24_sub:'Messengers of a Brain City',
     b23_title:'When the Heart Aches', b23_author:'By Fatan & LLM', b23_meta:'Prologue + 18 chapters · 14 figures · 8.6k chars',
     b23_desc:'The pain is real; only the alarm is set too sensitively. Through three gates, this book explains chest pain after overtime, sleep loss and drinking: first red-flag triage and proper evaluation, then sleep and alcohol repair, and finally cardiac anxiety and the uncertainty loop, grounded in 268 PubMed-verified references.',
     b23_cover:'When the<br>Heart Aches', b23_sub:'Why the Heart Hurts Without a Cause',
@@ -632,11 +513,6 @@ window.PAGE_DICT = {
     fn12_3:'Clinical evidence spans 13 areas including pain, IBS, PTSD, depression, perioperative care and childbirth, with 3 Cochrane reviews and specific effect sizes.',
     fn12_4:'A dedicated section contrasts hypnosis, placebo and suggestion; a further section covers daily-life uses: self-hypnosis, sleep, sport performance and hypnosis apps.',
     fn12_5:'All 87 references were individually verified on PubMed with PMID and DOI; roughly 26% are top-tier journals (Lancet ×6, JAMA ×2, Neuron ×2).',
-    fn24_1:'Prologue + 18 chapters + epilogue + 2 appendices, built on scene, mechanism, boundary, prescription, self-check and key line.',
-    fn24_2:'Core thesis: a transmitter is defined by receptor subtype, circuit and timescale, not by its molecular name; slogans such as dopamine equals happiness omit the essential second half.',
-    fn24_3:'14 academic figures and 6 comparison tables covering the family map, five synaptic gates, cotransmission, glutamate receptors, excitotoxicity, inhibitory balance, monoamine pathways, dopamine, serotonin, acetylcholine, neuropeptides, non-classical messengers, clinical target map and the evidence ladder.',
-    fn24_4:'311 references verified through PubMed E-utilities, 305 with DOIs, sharing the verified reference base with the companion review.',
-    fn24_5:'Appendices include three checklists on reading neurotransmitter news, sleep and arousal, and when to seek medical evaluation, plus the evidence map for readers who want more than slogan science.',
     fn23_1:'Prologue + 18 chapters + epilogue + 2 appendices, built on scene, mechanism, boundary, prescription, self-check and key line.',
     fn23_2:'Core thesis: psychogenic cardiac pain is real, yet the label requires proper exclusion of emergencies and non-obstructive coronary disease; a normal resting ECG is never a blanket clearance.',
     fn23_3:'14 academic figures and 6 comparison tables covering the three gates, evidence ladder, diagnostic history, pain gain, trigger stacking, cardiac anxiety loop, differential map, red-flag triage and a two-week decision tree.',
@@ -721,7 +597,7 @@ window.PAGE_DICT = {
 
   <a class="logo" href="../index.html"><span class="logo-mark">脑</span><span>长脑子<small data-i18n="site_sub">ZHANGNAOZI · PERSONAL SITE</small></span></a>
 
-  <div class="nav-links"><a href="../index.html" data-i18n="nav_home">首页</a><a href="../knowledge/index.html" class="active" data-i18n="nav_knowledge">知识库</a><a href="../works/index.html" data-i18n="nav_works">作品架</a><a href="../lab/index.html" data-i18n="nav_lab">实验室</a><a href="../insights/index.html" data-i18n="nav_insights">思考</a><a href="../about/index.html" data-i18n="nav_about">关于</a><a class="nav-kids" href="../brain/index.html"><span data-i18n="nav_kids">儿童乐园</span> ↗</a></div>
+  <div class="nav-links"><a href="../index.html" data-i18n="nav_home">首页</a><a href="../knowledge/index.html" class="active" data-i18n="nav_knowledge">知识库</a><a href="../works/index.html" data-i18n="nav_works">作品</a><a href="../lab/index.html" data-i18n="nav_lab">实验室</a><a href="../insights/index.html" data-i18n="nav_insights">思考</a><a href="../about/index.html" data-i18n="nav_about">关于</a><a class="nav-kids" href="../brain/index.html"><span data-i18n="nav_kids">儿童乐园</span> ↗</a></div>
 
   <div class="nav-tools"><a class="tool ic" href="../search/index.html" title="搜索 / Search" aria-label="搜索">⌕</a><a class="tool gh" href="https://github.com/zhangnaozi119" target="_blank" rel="noopener" title="GitHub">GitHub</a>
 
@@ -754,7 +630,7 @@ window.PAGE_DICT = {
 
   <div class="lib-bar">
 
-    <div><h2 data-i18n="lib_count">24 本已上架</h2><span class="muted" style="font-size:12px" data-i18n="lib_sort">最近添加</span></div>
+    <div><h2 data-i18n="lib_count">23 本已上架</h2><span class="muted" style="font-size:12px" data-i18n="lib_sort">最近添加</span></div>
 
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
 
@@ -785,13 +661,6 @@ window.PAGE_DICT = {
   <div class="shelf-line"></div>
 
   <div id="book-grid" class="book-grid">
-    <a class="book-card" href="neurotransmitters/index.html">
-      <div class="cover cover-art"><img src="neurotransmitters/cover.png" alt="神经递质集合 封面" loading="lazy"></div>
-      <h3 data-i18n="b24_title">神经递质集合</h3>
-      <div class="by" data-i18n="b24_author">伐檀 大模型 著</div>
-      <div class="meta-line" data-i18n="b24_meta">序章+十八章 · 14图6表 · 0.93万字</div>
-    </a>
-
     <a class="book-card" href="heart-pain/index.html">
       <div class="cover cover-art"><img src="heart-pain/cover.png" alt="心疼 封面" loading="lazy"></div>
       <h3 data-i18n="b23_title">心疼</h3>
@@ -1000,16 +869,6 @@ window.PAGE_DICT = {
       <div class="meta-line" data-i18n="b13_meta">序章+十一章 · 12图 · 1.4万字</div>
     </a>
   <div id="book-list" class="book-list" style="display:none">
-    <a class="book-row" href="neurotransmitters/index.html">
-      <div class="mini-cover mini-cover-art"><img src="neurotransmitters/cover.png" alt="" loading="lazy"></div>
-      <div style="flex:1;min-width:0">
-        <h3 data-i18n="b24_title">神经递质集合</h3>
-        <div class="muted" style="font-size:12px" data-i18n="b24_author">伐檀 大模型 著</div>
-        <div class="muted" style="font-size:11.5px" data-i18n="b24_meta">序章+十八章 · 14图6表 · 0.93万字</div>
-      </div>
-      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
-    </a>
-
     <a class="book-row" href="heart-pain/index.html">
       <div class="mini-cover mini-cover-art"><img src="heart-pain/cover.png" alt="" loading="lazy"></div>
       <div style="flex:1;min-width:0">
@@ -1596,18 +1455,6 @@ window.PAGE_DICT = {
   </div>
 </div></section>
 <section class="section"><div class="wrap narrow">
-  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b24_title">神经递质集合</h2><p data-i18n="b24_desc">不是快乐按钮，而是速度不同、管辖范围不同的化学消息。以「一座大脑城市的信使系统」贯通谷氨酸、GABA、单胺、乙酰胆碱、神经肽与非经典信使：从突触五关、共传递与兴奋毒性，到奖赏预测误差、睡眠压力、肠脑轴与因果证据阶梯，311 条文献全部经 PubMed 实测核验。</p></div>
-  <div class="card">
-    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
-    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn24_1">序章 + 十八章 + 结语 + 两个附录：场景、机制、边界、处方、自测与金句的标准章法。</p></div>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn24_2">核心命题：递质的作用由受体亚型、脑区与时标定义，而非由分子名定义；「多巴胺决定快乐」「血清素不够就抑郁」都省略了最关键的后半句。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn24_3">14 张白底学术配图与 6 张对照表，覆盖家族总览、突触五关、共传递、谷氨酸受体、兴奋毒性、抑制性平衡、单胺通路、多巴胺、5-羟色胺、乙酰胆碱、神经肽、非经典信使、临床靶点地图与因果证据阶梯。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn24_4">311 条经 PubMed E-utilities 实测核验的参考文献，305 条含 DOI，与配套学术综述共用同一核验文献库。</p>
-    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn24_5">附录含读懂递质新闻、睡眠与唤醒基础自查、何时寻求医疗评估三张清单与证据版图；适合希望理解神经化学而不满足于口号式科普的读者。</p>
-    <div style="margin-top:24px"><a class="btn btn-primary" href="neurotransmitters/index.html" data-i18n="read">开始阅读 →</a></div>
-  </div>
-</div></section>
-<section class="section"><div class="wrap narrow">
   <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b23_title">心疼</h2><p data-i18n="b23_desc">疼痛是真的，只是警报被调得太灵敏。以「三道闸门」解释加班、熬夜与饮酒后持续胸痛：先守红旗与规范评估，再修睡眠节律与酒精暴露，最后处理心脏焦虑与不确定性回路，268 条文献全部经 PubMed 实测核验。</p></div>
   <div class="card">
     <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
@@ -1725,7 +1572,7 @@ window.PAGE_DICT = {
 
       <li><a href="../brain/index.html" data-i18n="nav_kids">儿童乐园</a></li>
 
-      <li><a href="../works/index.html" data-i18n="nav_works">作品架</a></li><li><a href="../lab/index.html" data-i18n="nav_lab">实验室</a></li>
+      <li><a href="../works/index.html" data-i18n="nav_works">作品</a></li><li><a href="../lab/index.html" data-i18n="nav_lab">实验室</a></li>
 
       <li><a href="../insights/index.html" data-i18n="nav_insights">思考</a></li>
       <li><a href="../about/index.html" data-i18n="nav_about">关于</a></li></ul></div>
