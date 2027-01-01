@@ -1,0 +1,108 @@
+name: Brain Lab check & weekly candidates
+on:
+  push:
+    branches: [main]
+    paths: ['works/brain-lab/issues/*.json']
+  pull_request:
+    branches: [main]
+    paths: ['works/brain-lab/issues/*.json']
+  schedule:
+    - cron: '30 16 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: works/brain-lab
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate issues and rebuild dist/issues.js
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from 'node:fs'
+          import assert from 'node:assert/strict'
+          const seen = new Set(), issues = []
+          const check = (s, max = 800) => assert(typeof s === 'string' && s.trim() && s.length <= max && !/[<>\x00-\x1f]/.test(s), '仅允许非空纯文本，检查长度和特殊字符')
+          for (const name of fs.readdirSync('issues').filter(x => x.endsWith('.json')).sort()) {
+            console.log('校验', name)
+            const e = JSON.parse(fs.readFileSync('issues/' + name, 'utf8'))
+            assert.equal(e.number, issues.length + 1)
+            assert.equal(name, String(e.number).padStart(3, '0') + '.json')
+            assert(/^\d{4}-\d\d-\d\d$/.test(e.date) && new Date(e.date).toISOString().slice(0, 10) === e.date && e.date > (issues.at(-1)?.date || ''))
+            check(e.theme, 35); check(e.intro)
+            assert(Array.isArray(e.articles) && e.articles.length >= 3 && e.articles.length <= 6)
+            for (const a of e.articles) {
+              check(a.title, 28); check(a.topic, 12); check(a.summary, 55); check(a.journal, 80)
+              for (const key of ['question', 'method', 'result', 'limit']) check(a[key])
+              assert(Number.isInteger(a.year) && a.year >= 1800 && a.year <= Number(e.date.slice(0, 4)))
+              assert([0, 1, 2].includes(a.image))
+              assert(a.train === null || Number.isInteger(a.train) && a.train >= -1 && a.train <= 11)
+              assert(e.number === 1 ? ['研究', '经典', '报道'].includes(a.kind) : a.kind === '研究')
+              check(a.url, 250)
+              assert(/^https:\/\/(doi\.org\/10\.\d{4,9}\/[A-Za-z0-9._;()/:+-]+|pubmed\.ncbi\.nlm\.nih\.gov\/\d+\/?|www\.nature\.com\/articles\/[a-z0-9-]+)$/.test(a.url), '请用 DOI 或 PubMed 永久链接')
+              for (const key of [a.url.toLowerCase().replace(/\/$/, ''), a.title]) { assert(!seen.has(key), '重复文章 ' + key); seen.add(key) }
+            }
+            issues.push(e)
+          }
+          assert(issues.length)
+          fs.writeFileSync('dist/issues.js', 'const editions=' + JSON.stringify(issues) + ';\\n')
+          console.log('validated editions', issues.length)
+          EOF
+      - name: Collect weekly PubMed candidates
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from 'node:fs'
+          const source = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
+          async function get(action, params) {
+            const url = source + action + '.fcgi?' + new URLSearchParams({ db: 'pubmed', retmode: 'json', tool: 'brainlab_weekly', ...params })
+            for (let i = 0; i < 3; i++) {
+              try {
+                const res = await fetch(url, { signal: AbortSignal.timeout(20000) })
+                if (!res.ok) throw Error('PubMed HTTP ' + res.status)
+                const obj = await res.json()
+                if (obj.error || obj.esearchresult?.errorlist) throw Error(JSON.stringify(obj.error || obj.esearchresult.errorlist))
+                return obj
+              } catch (err) { if (i === 2) throw err; await new Promise(r => setTimeout(r, 2000 * (i + 1))) }
+            }
+          }
+          const term = '("working memory"[tiab] OR "cognitive control"[tiab] OR attention[tiab] OR "cognitive training"[tiab] OR "episodic memory"[tiab]) AND ("Nat Neurosci"[jour] OR "Nat Hum Behav"[jour] OR "Nature"[jour] OR "Science"[jour] OR "Neuron"[jour] OR "Psychol Sci"[jour] OR "Nat Commun"[jour] OR "J Neurosci"[jour]) NOT ("retracted publication"[pt] OR "retraction of publication"[pt])'
+          const { esearchresult: r } = await get('esearch', { term, datetype: 'edat', reldate: 14, retmax: 100 })
+          if (!Array.isArray(r.idlist)) throw Error('PubMed search failed')
+          let articles = []
+          if (r.idlist.length) {
+            await new Promise(r => setTimeout(r, 500))
+            const { result } = await get('esummary', { id: r.idlist.join(',') })
+            articles = r.idlist.map(id => {
+              const x = result[id]
+              if (!x?.title) throw Error('无题名 ' + id)
+              return { id, title: x.title, journal: x.fulljournalname, published: x.pubdate, doi: x.articleids?.find(z => z.idtype === 'doi')?.value, url: 'https://pubmed.ncbi.nlm.nih.gov/' + id + '/' }
+            })
+          }
+          fs.writeFileSync('candidates.json', JSON.stringify({ collectedAt: new Date().toISOString(), term, found: r.count, articles }, null, 2))
+          console.log('候选论文', articles.length)
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-candidates
+          path: works/brain-lab/candidates.json
+          retention-days: 21
+          if-no-files-found: error
+      - name: Commit rebuilt issues.js
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- dist/issues.js; then
+            git add dist/issues.js
+            git commit -m "Rebuild Brain Lab issues.js"
+            git push
+          fi
