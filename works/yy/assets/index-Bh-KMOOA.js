@@ -373,7 +373,8 @@ const ASR_STATE = {
   rec: null,
   waiter: null,
   busy: false,
-  status: ''
+  status: '',
+  lastBlob: null     // B 阶段端侧转写捕获录音 Blob
 };
 window.__znAsr = ASR_STATE;
 try {
@@ -452,6 +453,16 @@ function znWaitLocalAsr(blob) {
     return '';
   });
 }
+/* 端侧模式：FormData 组装时拿到录音 Blob，进入 shim 评分前完成本地转写 */
+async function znEnsureLocalTranscript(form) {
+  if (ASR_STATE.mode !== 'local') return;
+  if (form && typeof form.get === 'function' && form.get('transcript')) return;
+  const blob = ASR_STATE.lastBlob;
+  ASR_STATE.lastBlob = null;
+  if (!blob) return;
+  const txt = await znWaitLocalAsr(blob);
+  if (txt && form && typeof form.set === 'function') form.set('transcript', txt);
+}
 MediaRecorder.prototype.start = function () {
   const ret = _znOrigRecStart.apply(this, arguments);
   znStartBrowserAsr();
@@ -464,6 +475,7 @@ MediaRecorder.prototype.stop = function () {
 };
 FormData.prototype.append = function (k, v, rest) {
   if (k === 'audio') {
+    if (v && typeof v.size === 'number' && typeof v.arrayBuffer === 'function') ASR_STATE.lastBlob = v;
     let txt = String(ASR_STATE.text || '').replace(/\s+/g, '');
     if (ASR_STATE.mode === 'local' && typeof window.__znLastLocalText === 'string') {
       txt = window.__znLastLocalText;
@@ -582,6 +594,7 @@ function znScoreFromMetrics(kind, m) {
 /* ---------- 覆盖 shim：主测评使用真实转写 ---------- */
 async function Jp(form) {
   await gt();
+  await znEnsureLocalTranscript(form);
   const mode = String(form.get('mode') || 'read');
   const durationSec = Number(form.get('durationSec') || 0);
   let a = {};
@@ -670,6 +683,7 @@ async function Jp(form) {
 /* ---------- 覆盖 shim：认知评估 / 训练使用真实转写计分 ---------- */
 async function rh(form) {
   await gt();
+  await znEnsureLocalTranscript(form);
   const kind = String(form.get("kind") || "unknown");
   const itemId = form.get("itemId") ? String(form.get("itemId")) : null;
   const durationSec = Number(form.get("durationSec") || 0);
@@ -733,6 +747,7 @@ async function lh(payload) {
 }
 async function ih(form) {
   await gt();
+  await znEnsureLocalTranscript(form);
   const kind = String(form.get("kind") || "unknown");
   const durationSec = Number(form.get("durationSec") || 0);
   const transcript = String(form.get("transcript") || "");
@@ -785,6 +800,192 @@ function znMountAsrSwitch() {
     sync();
     const foot = document.querySelector('.disclaimer');
     if (foot) foot.innerHTML = '<strong>重要说明：</strong>本工具不是医疗器械，不能诊断抑郁症，也不能替代专业评估。结果仅供自我观察参考， 请结合 PHQ-9 自评与线下专业就诊综合判断。' + znAsrClause();
+  });
+  sync();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', znMountAsrSwitch);
+else znMountAsrSwitch();
+
+/* zn-yy-asr-b-v1 — 端侧 Whisper WASM 离线转写（B 方案）
+ * Transformers.js + 量化中文 Whisper（onnx-community/whisper-*，q8 / WASM）
+ * 通过 window.__znLocalTranscribe(blob) 接入 A 方案预留钩子；音频不上传任何服务器。
+ */
+const ZN_WHISPER_CDN = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2';
+const ZN_WHISPER_HOSTS = ['https://hf-mirror.com/', 'https://huggingface.co/'];
+const ZN_WHISPER_MODELS = {
+  base: { id: 'onnx-community/whisper-base', label: '基础（约 90 MB，推荐）', dtype: 'q8' },
+  small: { id: 'onnx-community/whisper-small', label: '增强（约 270 MB，更准）', dtype: 'q8' }
+};
+var ZN_WHISPER = {
+  pipeline: null,
+  modelKey: null,
+  host: null,
+  loading: null
+};
+window.__znWhisper = ZN_WHISPER;
+try {
+  const savedModel = localStorage.getItem('mindvoice_whisper_model');
+  if (ZN_WHISPER_MODELS[savedModel]) ZN_WHISPER.modelKey = savedModel;
+} catch (e) {}
+if (!ZN_WHISPER.modelKey) ZN_WHISPER.modelKey = 'base';
+
+function znWhisperSetStatus(msg) {
+  ASR_STATE.status = msg;
+  const tip = document.getElementById('zn-asr-tip');
+  if (tip) tip.textContent = msg;
+}
+
+/* ---------- 音频解码：任意浏览器可解码音频 → 16kHz 单声道 Float32Array ---------- */
+async function znWhisperAudioTo16k(blob) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) throw new Error('当前浏览器不支持 Web Audio 解码');
+  const ctx = new AC();
+  let decoded;
+  try {
+    const ab = typeof blob.arrayBuffer === 'function'
+      ? await blob.arrayBuffer()
+      : await new Response(blob).arrayBuffer();
+    decoded = await ctx.decodeAudioData(ab.slice(0));
+  } finally {
+    try { await ctx.close(); } catch (e) {}
+  }
+  const src = decoded.getChannelData(0);
+  const inRate = decoded.sampleRate || 16000;
+  const outRate = 16000;
+  if (inRate === outRate) return new Float32Array(src);
+  const ratio = inRate / outRate;
+  const outLen = Math.max(1, Math.floor(src.length / ratio));
+  const out = new Float32Array(outLen);
+  for (let i = 0; i < outLen; i++) {
+    const pos = i * ratio;
+    const a = Math.floor(pos), b = Math.min(src.length - 1, a + 1), f = pos - a;
+    out[i] = src[a] * (1 - f) + (src[b] || 0) * f;
+  }
+  return out;
+}
+
+/* ---------- 动态加载 Transformers.js 与量化 Whisper 模型 ---------- */
+async function znWhisperLoadPipeline(progress) {
+  if (ZN_WHISPER.pipeline && ZN_WHISPER.modelKey) return ZN_WHISPER.pipeline;
+  if (ZN_WHISPER.loading) return ZN_WHISPER.loading;
+  ZN_WHISPER.loading = (async function () {
+    const loader = window.__znWhisperImport || function (u) { return import(u); };
+    const tf = await loader(ZN_WHISPER_CDN);
+    if (!tf || typeof tf.pipeline !== 'function') throw new Error('Transformers.js 模块加载失败');
+    tf.env.allowLocalModels = false;
+    tf.env.useBrowserCache = true;
+    const cfg = ZN_WHISPER_MODELS[ZN_WHISPER.modelKey] || ZN_WHISPER_MODELS.base;
+    let lastErr = null;
+    for (const host of ZN_WHISPER_HOSTS) {
+      try {
+        tf.env.remoteHost = host;
+        const pipe = await tf.pipeline('automatic-speech-recognition', cfg.id, {
+          dtype: cfg.dtype,
+          device: 'wasm',
+          progress_callback: progress || undefined
+        });
+        ZN_WHISPER.pipeline = pipe;
+        ZN_WHISPER.host = host;
+        return pipe;
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    throw lastErr || new Error('端侧 Whisper 模型加载失败');
+  })();
+  try {
+    return await ZN_WHISPER.loading;
+  } finally {
+    ZN_WHISPER.loading = null;
+  }
+}
+
+/* ---------- A 方案预留钩子：Blob → 本地中文转写文本 ---------- */
+window.__znLocalTranscribe = async function (blob) {
+  if (!blob || (blob.size || 0) < 1024) throw new Error('录音数据为空');
+  const cfg = ZN_WHISPER_MODELS[ZN_WHISPER.modelKey] || ZN_WHISPER_MODELS.base;
+  znWhisperSetStatus('正在解码录音…');
+  const audio = await znWhisperAudioTo16k(blob);
+  if (audio.length < 1600) throw new Error('录音太短，无法识别');
+  znWhisperSetStatus('正在加载端侧 Whisper 模型（' + cfg.label + '，首次需下载并缓存）…');
+  let lastPct = -1;
+  const pipe = await znWhisperLoadPipeline(function (p) {
+    if (!p || p.status !== 'progress' || typeof p.progress !== 'number') return;
+    const pct = Math.floor(p.progress);
+    if (pct >= lastPct + 10 || pct === 100) {
+      lastPct = pct;
+      znWhisperSetStatus('端侧模型下载中 ' + pct + '%（' + (p.file || '').split('/').pop() + '）');
+    }
+  });
+  znWhisperSetStatus('端侧 Whisper 正在本地识别中文…');
+  const out = await pipe(audio, { language: 'chinese', task: 'transcribe' });
+  const text = String((out && (out.text || out[0] && out[0].text)) || '').trim();
+  znWhisperSetStatus('端侧离线转写完成（模型已缓存，音频未上传）');
+  return text;
+};
+
+/* ---------- 免责声明与引擎切换（覆盖 A 方案版本） ---------- */
+function znAsrClause() {
+  if (ASR_STATE.mode === 'acoustic') {
+    return '本页为纯前端声学版：录音与测评只在当前浏览器本地处理，音频不上传任何服务器；记录仅保存在本设备，可按需清空。';
+  }
+  if (ASR_STATE.mode === 'local' || ASR_STATE.engine === 'local-whisper') {
+    return '本页为纯前端端侧离线版：录音、Whisper 语音识别与测评均在当前浏览器本地完成，音频不上传任何服务器；端侧模型首次使用需从公开模型源下载并缓存在本机，之后可离线复用；记录仅保存在本设备，可按需清空。';
+  }
+  return '本页为纯前端版：录音与声学计算只在当前浏览器本地完成，音频不上传本站服务器；启用浏览器语音识别时，转写由浏览器厂商服务处理；记录仅保存在本设备，可按需清空。';
+}
+function znRefreshDisclaimer() {
+  const foot = document.querySelector('.disclaimer');
+  if (foot) foot.innerHTML = '<strong>重要说明：</strong>本工具不是医疗器械，不能诊断抑郁症，也不能替代专业评估。结果仅供自我观察参考， 请结合 PHQ-9 自评与线下专业就诊综合判断。' + znAsrClause();
+}
+function znMountAsrSwitch() {
+  if (!ZN_WHISPER) return;  // A 脚本末尾提前触发时跳过，待 B 初始化后再挂载
+  const old = document.getElementById('zn-asr-switch');
+  if (old && old.parentNode) old.parentNode.removeChild(old);
+  const box = document.createElement('div');
+  box.id = 'zn-asr-switch';
+  box.style.cssText = 'max-width:960px;margin:12px auto 0;padding:10px 16px;border:1px solid rgba(148,163,184,.28);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;color:#94a3b8;background:rgba(15,23,42,.35)';
+  box.innerHTML = '<span style="font-weight:600;color:#cbd5e1">转写引擎</span>' +
+    '<label style="cursor:pointer"><input type="radio" name="zn-asr" value="browser"> 浏览器语音识别（在线转写）</label>' +
+    '<label style="cursor:pointer"><input type="radio" name="zn-asr" value="local"> 端侧离线模型（Whisper WASM）</label>' +
+    '<label style="cursor:pointer"><input type="radio" name="zn-asr" value="acoustic"> 仅本地声学（不识别文字）</label>' +
+    '<select id="zn-whisper-model" aria-label="端侧模型精度" style="display:none;background:#0f172a;color:#cbd5e1;border:1px solid rgba(148,163,184,.28);border-radius:6px;padding:3px 6px;font-size:12px">' +
+      '<option value="base">模型：基础（约 90 MB）</option>' +
+      '<option value="small">模型：增强（约 270 MB）</option>' +
+    '</select>' +
+    '<span id="zn-asr-tip" style="margin-left:auto;opacity:.85"></span>';
+  const host = document.querySelector('.app-header') || document.body.firstChild;
+  if (host && host.parentNode) host.parentNode.insertBefore(box, host.nextSibling);
+  else document.body.appendChild(box);
+
+  const select = document.getElementById('zn-whisper-model');
+  if (select) select.value = ZN_WHISPER.modelKey;
+  function sync() {
+    box.querySelectorAll('input[name="zn-asr"]').forEach(function (r) { r.checked = (r.value === ASR_STATE.mode); });
+    if (select) select.style.display = (ASR_STATE.mode === 'local') ? '' : 'none';
+    const tip = document.getElementById('zn-asr-tip');
+    if (tip) tip.textContent = ASR_STATE.status || (ASR_STATE.mode === 'browser'
+      ? '录音时同步识别文字；Chrome / Edge 支持最佳，转写由浏览器厂商处理'
+      : ASR_STATE.mode === 'local'
+        ? '录音与 Whisper 识别全在本机完成，音频不上传；首次需下载并缓存模型'
+        : '不启用文字识别，音频完全不离开本机');
+    znRefreshDisclaimer();
+  }
+  box.addEventListener('change', function (e) {
+    if (!e.target) return;
+    if (e.target.id === 'zn-whisper-model') {
+      ZN_WHISPER.modelKey = e.target.value;
+      ZN_WHISPER.pipeline = null;
+      try { localStorage.setItem('mindvoice_whisper_model', ZN_WHISPER.modelKey); } catch (err) {}
+      ASR_STATE.status = '已切换端侧模型，下次录音时按需下载并缓存';
+      sync();
+      return;
+    }
+    if (e.target.name !== 'zn-asr') return;
+    ASR_STATE.mode = e.target.value;
+    try { localStorage.setItem('mindvoice_asr_mode', ASR_STATE.mode); } catch (err) {}
+    ASR_STATE.status = '';
+    sync();
   });
   sync();
 }
