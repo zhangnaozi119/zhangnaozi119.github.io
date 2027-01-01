@@ -1,112 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head>
-<!-- zn-site-gate-v1 -->
-<style id="zn-gate-style">
-html.zn-gate-locked body > *{visibility:hidden!important}
-html.zn-gate-locked #zn-gate{visibility:visible!important}
-#zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
-#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
-#zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
-#zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
-#zn-gate .zn-row{display:flex;gap:10px}
-#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
-#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
-#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
-#zn-gate button:hover{background:#6f1e2a}
-#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
-#zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
-</style>
-<script id="zn-gate-script">
-(function(){
-  var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
-    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-  ];
-  function rotr(x,y){return (x>>>y)|(x<<(32-y));}
-  function sha256s(s){
-    var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
-    var bytes=[],i,c,n=s.length;
-    for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
-    bytes.push(128);
-    while(bytes.length%64!==56)bytes.push(0);
-    bytes.push(0,0,0,0,0,0,0,n*8);
-    for(var p=0;p<bytes.length;p+=64){
-      var w=[];
-      for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
-      for(i=16;i<64;i++){
-        var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
-        var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
-        w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
-      }
-      var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
-      for(i=0;i<64;i++){
-        var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
-        var ch=(E&F)^(~E&G);
-        var t1=(H+S1+ch+K[i]+w[i])>>>0;
-        var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
-        var maj=(A&B)^(A&C)^(B&C);
-        var t2=(S0+maj)>>>0;
-        H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
-      }
-      h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
-      h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
-    }
-    var out='';
-    for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
-    return out;
-  }
-  function store(){
-    try{return window.localStorage;}catch(e){}
-    try{return window.sessionStorage;}catch(e){}
-    return null;
-  }
-  var st=store();
-  var forced=/[?&]lock=1(?:&|$)/.test(location.search);
-  if(!forced && st && st.getItem(KEY)===PASS)return;
-  var root=document.documentElement;
-  root.classList.add('zn-gate-locked');
-  function unlock(){
-    if(st){try{st.setItem(KEY,PASS);}catch(e){}}
-    root.classList.remove('zn-gate-locked');
-    var g=document.getElementById('zn-gate');
-    if(g)g.parentNode.removeChild(g);
-  }
-  function mount(){
-    if(document.getElementById('zn-gate'))return;
-    var g=document.createElement('div');
-    g.id='zn-gate';
-    g.innerHTML='<div class="zn-card">'+
-      '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
-      '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
-      '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
-      '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
-      '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
-      '<button type="submit">\u8fdb\u5165</button></form>'+
-      '<div class="zn-msg" id="zn-gate-msg"></div>'+
-      '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
-      '</div>';
-    (document.body||document.documentElement).appendChild(g);
-    var form=document.getElementById('zn-gate-form');
-    var inp=document.getElementById('zn-gate-input');
-    var msg=document.getElementById('zn-gate-msg');
-    form.addEventListener('submit',function(ev){
-      ev.preventDefault();
-      if(sha256s(inp.value)===PASS){unlock();}
-      else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
-    });
-    try{inp.focus();}catch(e){}
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
-  else mount();
-})();
-</script>
-<meta charset="UTF-8">
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>知识库总览 · 长脑子</title>
 <meta name="description" content="长脑子知识库：54 篇综述资产、23 本专著与科普书、3 篇陪伴式精读，统一入口。">
 <style>
@@ -143,84 +35,46 @@ footer a{color:#fff}footer .wrap{display:flex;justify-content:space-between;gap:
 </style></head><body>
 <nav class="nav"><div class="nav-in">
 <a class="logo" href="../index.html"><span class="logo-mark">脑</span><span>长脑子</span></a>
-<div class="nav-links"><a href="../index.html">首页</a><a href="../knowledge/index.html" class="active">知识库</a><a href="../works/index.html">作品架</a><a href="../lab/index.html">实验室</a><a href="../insights/index.html">思考</a><a href="../about/index.html">关于</a><a class="nav-kids" href="../brain/index.html">儿童乐园 ↗</a></div></div></nav>
+<div class="nav-links"><a href="../index.html">首页</a><a href="../knowledge/index.html" class="active">知识库</a><a href="../works/index.html">作品</a><a href="../lab/index.html">实验室</a><a href="../insights/index.html">思考</a><a href="../about/index.html">关于</a><a class="nav-kids" href="../brain/index.html">儿童乐园 ↗</a></div></div></nav>
 <header class="hero"><div class="wrap"><span class="crumb">KNOWLEDGE BASE · 总览</span>
 <h1>把研究写成<br>可以<em>慢慢读</em>的网页</h1>
 <p>综述、专著书库、读书笔记与概念词典统一收在这里：图表、对比表、可核查的参考文献与可检索的术语数据。公开条目直接阅读，专项条目加密保存、仅本人可访问。</p>
-<div class="stats2"><div><b>54</b><span>综述资产</span></div><div><b>23</b><span>专著与科普书</span></div><div><b>3</b><span>读书笔记</span></div><div><b>37</b><span>公开综述</span></div><div><b>17</b><span>加密条目</span></div><div><b>1</b><span>专题数据库</span></div></div>
+<div class="stats2"><div><b>54</b><span>综述资产</span></div><div><b>23</b><span>专著与科普书</span></div><div><b>3</b><span>读书笔记</span></div><div><b>37</b><span>公开综述</span></div><div><b>17</b><span>加密条目</span></div></div>
 </div></header>
 <main><section class="section"><div class="wrap">
 <div id="featured"></div>
-<h2 class="head">知识库 · 五大板块</h2>
-<p class="sub">综述、专著、精读、概念词典与专题数据库在同一处汇总；原有书库与读书笔记地址继续有效。</p>
+<h2 class="head">知识库 · 四大板块</h2>
+<p class="sub">综述、专著、精读与概念词典在同一处汇总；原有书库与读书笔记地址继续有效。</p>
 <div class="grid">
 <a class="card" href="#featured"><span class="tag">研究 · 综述</span><h3>中文综述与知识条目</h3><p>54 篇综述资产：37 篇公开阅读、17 篇加密专项，按创伤、危机、儿童、神经、机构等主题分类，含图表、对比表与可核查参考文献。</p><div class="stats"><span><b>54</b> 资产</span><span><b>37</b> 公开</span><span><b>17</b> 加密</span></div><div class="go">浏览下方分类 →</div></a>
 <a class="card" href="../books/index.html"><span class="tag">专著 · 科普书</span><h3>书库 · 23 本</h3><p>Kindle 式私人书架：《双赢学习法》《双赢论》《睡眠科学：夜的秩序》《心理学是一种生活方式》等 23 本专著与大众科学读物，封面与图表内嵌、可离线阅读。</p><div class="stats"><span><b>23</b> 本已上架</span><span><b>Kindle</b> 模式</span><span><b>23</b> 张封面</span></div><div class="go">进入书库 →</div></a>
 <a class="card" href="../reading/index.html"><span class="tag">精读 · 笔记</span><h3>读书笔记 · 3 篇</h3><p>陪伴式精读：《自杀论》《身体从未忘记》《非暴力沟通》，含四层笔记结构、概念图、场景落地与原创命题。</p><div class="stats"><span><b>3</b> 篇笔记</span><span><b>21</b> 概念图</span><span><b>27</b> 章节</span></div><div class="go">进入读书笔记 →</div>
 <a class="card" href="dictionary/index.html"><span class="tag">概念词典 · 数据站</span><h3>概念词典 · 数据站</h3><p>心理学词汇中国化词库：174 个心理学概念 × 1386 条中国传统文化对应词，支持拼音搜索、学派筛选、古籍原文核验与导出。</p><div class="stats"><span><b>174</b> 概念</span><span><b>1386</b> 词条</span><span><b>31</b> 学派</span></div><div class="go">进入概念词典 →</div></a></a>
-<a class="card" href="databases/index.html"><span class="tag">专题 · 数据库</span><h3>专题数据库</h3><p>以结构化数据组织研究线索：「非遗与心理疗愈」为首个特色专题，含 6 项非遗 × 6 心理维度 × 36 条可审计关系；传统文化心理学、文旅心理学、自然疗愈待建，各专题可按需配套实验室工具。</p><div class="stats"><span><b>1</b> 已上线</span><span><b>3</b> 待建</span><span><b>36</b> 关系</span></div><div class="go">进入专题数据库 →</div></a>
 </div>
 
 <div id="related-entries" style="margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
 <span style="font-size:12.5px;color:#6B7280">相关入口：</span>
-<a class="tag" href="databases/index.html" style="text-decoration:none">专题数据库 · 非遗与心理疗愈</a>
 <a class="tag" href="../topics/child-development/index.html" style="text-decoration:none">儿童成长专题</a>
 <a class="tag" href="dictionary/index.html" style="text-decoration:none">概念词典 · 心理学词汇中国化词库</a>
-<a class="tag" href="../works/index.html" style="text-decoration:none">作品架</a>
+<a class="tag" href="../works/index.html" style="text-decoration:none">作品</a>
 <a class="tag" href="../tools/index.html" style="text-decoration:none">在线工具</a>
 </div>
 <h2 class="head" style="margin-top:56px">精选公开条目</h2><p class="sub">可直接在线阅读，无需密码。</p><div class="grid">
-<a class="card" href="heart-pain/index.html"><span class="tag">2027-01-01 · 综述</span><h3>心疼：心因性心脏疼的研究综述</h3><p>疼痛是真的，「心因性」却不是排除性诊断的垃圾桶。以三道闸门为框架，基于 268 条 PubMed 实测核验文献，贯通检查阴性覆盖边界、自主神经与痛觉增益、加班熬夜酒精叠加、心脏焦虑回路、INOCA／应激性心肌病反例与分层干预。</p><div class="stats"><span><b>11</b> 章</span><span><b>1.0万</b> 字</span><span><b>14</b> 图</span><span><b>268</b> 文献</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="dream-learning/index.html"><span class="tag">2026-12-31 · 综述</span><h3>梦中学：做梦中学习的研究综述</h3><p>梦不是课堂，是夜间结算的舞台。以「编码 ≠ 巩固」为硬边界，基于 218 条 PubMed 实测核验文献，贯通梦中语言与主观流利错觉、清醒梦排练、睡眠线索与词汇零效应、定向孵化、情绪账本、延迟融入与临床边界。</p><div class="stats"><span><b>11</b> 章</span><span><b>1.2万</b> 字</span><span><b>14</b> 图</span><span><b>218</b> 文献</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="sleep-learning/index.html"><span class="tag">2026-12-31 · 综述</span><h3>睡觉就是学习：睡眠中学习的研究综述</h3><p>睡觉不是把知识塞进脑子，而是把白天写下的草稿结算成长期资产。以「编码 ≠ 巩固」为硬边界，基于 202 条 PubMed 实测核验文献，贯通靶向记忆再激活、气味与声音线索、闭环慢波刺激、程序性与情绪记忆、语言图式、清醒梦及失败边界。</p><div class="stats"><span><b>10</b> 章</span><span><b>1.1万</b> 字</span><span><b>14</b> 图</span><span><b>202</b> 文献</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="student-sleep-experiment/index.html"><span class="tag">2026-12-31 · 综述</span><h3>中小学生的睡眠剥夺实验场：睡眠不足对学习与心理影响的循证综述</h3><p>一间教室里的未登记实验场。以「时长—时点—规律性—质量」四维尺度与双过程模型为骨架，基于 143 条 PubMed 实测核验文献，贯通注意与记忆、情绪与双向循环、学校作息与干预阶梯。</p><div class="stats"><span><b>13</b> 章</span><span><b>1.1万</b> 字</span><span><b>14</b> 图</span><span><b>143</b> 文献</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="cheap-mood-substances/index.html"><span class="tag">2026-12-31 · 综述</span><h3>情绪物质：合法廉价情绪调节物质的循证综述</h3><p>便宜的不是情绪，而是把情绪临时外包出去的成本。以「短路径、窄窗口、长账本」为主隐喻，基于 112 条 PubMed 实测核验文献，贯通咖啡因、茶氨酸、微量营养素、植物制剂、期待与价格效应、相互作用与监管边界。</p><div class="stats"><span><b>12</b> 章</span><span><b>1.1万</b> 字</span><span><b>14</b> 图</span><span><b>112</b> 文献</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="alcohol-and-sex/index.html"><span class="tag">2026-12-31 · 综述</span><h3>酒精与性：从神经机制到同意边界的循证综述</h3><p>酒精不是催情剂，而是「两道闸门与一张模糊的账」：放大即刻奖赏、抬高抑制门槛、模糊同意与风险的账本。基于 91 条 PubMed 实测核验文献，贯通剂量反应、性功能、保护行为、黑蒙与性暴力、三层减害。</p><div class="stats"><span><b>11</b> 节</span><span><b>1.1万</b> 字</span><span><b>14</b> 图</span><span><b>91</b> 文献</span><span><b>40</b> 页 PPT</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="animal-grief-review/index.html"><span class="tag">比较死亡学 · 综述 · v2.0 质控稿</span><h3>动物会哀悼吗？比较死亡学的跨类群证据、竞争解释与证据边界</h3><p>同一段围死行为，可以读出依恋、检测失败、照护延续或死亡理解。22 条文献中 17 条已核到正文：概念分层、跨类群证据、竞争性解释矩阵、逐句溯源与逐图评分。</p><div class="stats"><span><b>12,300</b> 字</span><span><b>6</b> 图</span><span><b>22</b> 文献</span><span><b>135</b> 条论断溯源</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="marriage-immortality/index.html"><span class="tag">社会演化 · 综述</span><h3>婚姻的诞生与意义：一夫一妻制的演化与 AI / 永生时代的命运</h3><p>从配对联结、双亲投资到私有财产与继承，追问一夫一妻制为何持久；再拆解 AI 伴侣与三条永生路径如何动摇承诺的时间结构、主体唯一性与死亡边界。</p><div class="stats"><span><b>1.7万</b> 字</span><span><b>2</b> 张图表</span><span><b>9</b> 章</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="fear-of-uncertainty/index.html"><span class="tag">认知神经科学 · 综述</span><h3>未知之惧：人类对不确定性恐惧的研究综述</h3><p>为什么「一定会被电」比「可能被电」更容易忍受？从倒 U 形应激曲线到 IU 的跨诊断证据。</p><div class="stats"><span><b>1.4万</b> 字</span><span><b>6</b> 张图表</span><span><b>10</b> 章</span></div><div class="go">开始阅读 →</div></a>
+<a class="card" href="heart-pain/index.html"><span class="tag">2027-01-01 · 综述</span><h3>心疼：心因性心脏疼的研究综述</h3><p>疼痛是真的，「心因性」却不是排除性诊断的垃圾桶。以三道闸门为框架，基于 268 条 PubMed 实测核验文献，贯通检查阴性覆盖边界、自主神经与痛觉增益、加班熬夜酒精叠加、心脏焦虑回路、INOCA／应激性心肌病反例与分层干预。</p><div class="stats"><span><b>约 12,016</b> 字</span><span><b>1</b> 图</span><span><b>12</b> 文献</span><span><b>12</b> 条论断溯源</span></div><div class="go">开始阅读 →</div<a class="card" href="dream-learning/index.html"><span class="tag">2026-12-31 · 综述</span><h3>梦中学：做梦中学习的研究综述</h3><p>梦不是课堂，是夜间结算的舞台。以「编码 ≠ 巩固」为硬边界，基于 218 条 PubMed 实测核验文献，贯通梦中语言与主观流利错觉、清醒梦排练、睡眠线索与词汇零效应、定向孵化、情绪账本、延迟融入与临床边界。</p><div class="stats"><span><b>约 14,113</b> 字</span><span><b>1</b> 图</span><span><b>12</b> 文献</span><span><b>12</b> 条论断溯源</span></div><div class="go">开始阅读 →</div<a class="card" href="sleep-learning/index.html"><span class="tag">2026-12-31 · 综述</span><h3>睡觉就是学习：睡眠中学习的研究综述</h3><p>睡觉不是把知识塞进脑子，而是把白天写下的草稿结算成长期资产。以「编码 ≠ 巩固」为硬边界，基于 202 条 PubMed 实测核验文献，贯通靶向记忆再激活、气味与声音线索、闭环慢波刺激、程序性与情绪记忆、语言图式、清醒梦及失败边界。</p><div class="stats"><span><b>约 12,735</b> 字</span><span><b>1</b> 图</span><span><b>12</b> 文献</span><span><b>12</b> 条论断溯源</span></div><div class="go">开始阅读 →</div<a class="card" href="student-sleep-experiment/index.html"><span class="tag">2026-12-31 · 综述</span><h3>中小学生的睡眠剥夺实验场：睡眠不足对学习与心理影响的循证综述</h3><p>一间教室里的未登记实验场。以「时长—时点—规律性—质量」四维尺度与双过程模型为骨架，基于 143 条 PubMed 实测核验文献，贯通注意与记忆、情绪与双向循环、学校作息与干预阶梯。</p><div class="stats"><span><b>约 15,213</b> 字</span><span><b>1</b> 图</span><span><b>12</b> 文献</span><span><b>12</b> 条论断溯源</span></div><div class="go">开始阅读 →</div<a class="card" href="cheap-mood-substances/index.html"><span class="tag">2026-12-31 · 综述</span><h3>情绪物质：合法廉价情绪调节物质的循证综述</h3><p>便宜的不是情绪，而是把情绪临时外包出去的成本。以「短路径、窄窗口、长账本」为主隐喻，基于 112 条 PubMed 实测核验文献，贯通咖啡因、茶氨酸、微量营养素、植物制剂、期待与价格效应、相互作用与监管边界。</p><div class="stats"><span><b>约 12,202</b> 字</span><span><b>1</b> 图</span><span><b>12</b> 文献</span><span><b>12</b> 条论断溯源</span></div><div class="go">开始阅读 →</div<a class="card" href="alcohol-and-sex/index.html"><span class="tag">2026-12-31 · 综述</span><h3>酒精与性：从神经机制到同意边界的循证综述</h3><p>酒精不是催情剂，而是「两道闸门与一张模糊的账」：放大即刻奖赏、抬高抑制门槛、模糊同意与风险的账本。基于 91 条 PubMed 实测核验文献，贯通剂量反应、性功能、保护行为、黑蒙与性暴力、三层减害。</p><div class="stats"><span><b>约 13,471</b> 字</span><span><b>1</b> 图</span><span><b>12</b> 文献</span><span><b>12</b> 条论断溯源</span></div><div class="go">开始阅读 →</div></a>iv class="go">开始阅读 →</div></a>
+<a class="card" href="animal-grief-review/index.html"><span class="tag">比较死亡学 · 综述 · v2.0 质控稿</span><h3>动物会哀悼吗？比较死亡学的跨类群证据、竞争解释与证据边界</h3><p>同一段围死行为，可以读出依恋、检测失败、照护延续或死亡理解。22 条文献中 17 条已核到正文：概念分层、跨类群证据、竞争性解释矩阵、逐句溯源与逐图评分。</p><div class="stats"><span><b>12,300</b> 字</span><span><b>6</b> 图</span><span><b>22</b> 文献</span><span><b>135</b> 条论断溯源</span></div><div class="go">开始阅读 →</<a class="card" href="marriage-immortality/index.html"><span class="tag">社会演化 · 综述</span><h3>婚姻的诞生与意义：一夫一妻制的演化与 AI / 永生时代的命运</h3><p>从配对联结、双亲投资到私有财产与继承，追问一夫一妻制为何持久；再拆解 AI 伴侣与三条永生路径如何动摇承诺的时间结构、主体唯一性与死亡边界。</p><div class="stats"><span><b>约 27,989</b> 字</span><span><b>1</b> 图</span><span><b>12</b> 文献</span><span><b>12</b> 条论断溯源</span></div><<a class="card" href="fear-of-uncertainty/index.html"><span class="tag">认知神经科学 · 综述</span><h3>未知之惧：人类对不确定性恐惧的研究综述</h3><p>为什么「一定会被电」比「可能被电」更容易忍受？从倒 U 形应激曲线到 IU 的跨诊断证据。</p><div class="stats"><span><b>约 20,584</b> 字</span><span><b>1</b> 图</span><span><b>6</b> 文献</span><span><b>6</b> 条论断溯源</span></div><div class="go">开始阅读 →</div></a>an></div><div class="go">开始阅读 →</div></a>
 </div>
-<h2 class="head" style="margin-top:56px">心理创伤 · 哀伤 · 传统文化</h2>
-<p class="sub">6 篇综述 · 创伤、哀伤与本土文化思想的交叉研究</p><div class="grid">
-<a class="card" href="trauma/trauma-grief-culture/index.html"><span class="tag">2026-07-30 · 综述</span><h3>心理创伤与哀伤×传统文化融合研究综述</h3><p>心理创伤（trauma）与哀伤（grief/bereavement）是人类面对丧失与威胁时最核心的两类心理反应。既往百余年的研究以西方个体主义范式为主导，形成了从 Freud 的哀伤工作、Bowlby 的依恋理论，到 W</p><div class="stats"><span><b>8</b> 章节</span><span><b>6.9 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="trauma/western-psych-cn/index.html"><span class="tag">2026-08-03 · 综述</span><h3>西方心理学借鉴中国传统文化研究综述</h3><p>摘要 心理学作为近代从西方传入的学科，长期以欧美经验主义与个体主义范式为中心。然而，自20世纪初以来，西方心理学内部持续出现向东方、尤其是中国传统文化寻求理论资源与方法论补充的潮流。本文系统梳理西方心理学借鉴中国传统文化</p><div class="stats"><span><b>8</b> 章节</span><span><b>6.6 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="trauma/bourdieu-stress/index.html"><span class="tag">2026-09-25 · 综述</span><h3>布迪厄理论解读应激与心理适应综述</h3><p>学术综述 · 布迪厄实践社会学视角 · 生成于 2026-09-26 摘要与关键词 本文主张以皮埃尔·布尔迪厄（Pierre Bourdieu）的实践社会学三元概念—— 惯习（habitus） 、 场域（field） 与</p><div class="stats"><span><b>8</b> 章节</span><span><b>15.4 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="trauma/daoism-knowledge/index.html"><span class="tag">2026-11-18 · 综述</span><h3>道教知识体系关键词与技术综述</h3><p>——以「道—术」体用关系为中心的概念梳理与实践分类 研究取向：宗教学 / 知识图谱视角 ｜ 体裁：学术综述 文献基础：道藏原典、三洞四辅经目与近现代道教研究文献 说明：本文为概念—技术体系的梳理性综述，不作信仰真伪判断 </p><div class="stats"><span><b>19</b> 章节</span><span><b>19.0 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="trauma/chinese-classical-stress/index.html"><span class="tag">2026-12-03 · 修订版</span><h3>中国古典诗词、成语与谚语中的心理创伤应激反应表达梳理</h3><p>基于症状簇与文化维度的分析框架，系统梳理古典诗词、成语典故与谚语俗语中的创伤应激表达，并给出三类语料 × 症状簇综合对照矩阵与本土化应用启示。</p><div class="stats"><span><b>9</b> 章节</span><span><b>1100+ 条</b></span><span><b>5</b> 信息图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="trauma/cultural-healing-ich/index.html"><span class="tag">2026-12-06 · 综述</span><h3>民族的、文化的、非物质文化遗产的疗愈形式与内容</h3><p>从概念谱系、作用机制与实证证据，到中国亚文化元素与十二民族的分述谱系；提出四元耦合与机制—条件匹配原则。</p><div class="stats"><span><b>13</b> 章节</span><span><b>4.5万</b> 字</span><span><b>15</b> 张表</span></div><div class="go">开始阅读 →</div></a>
+<h2 class="head" style="margin-top:56px">心理创伤 · 哀伤 · 传统文<a class="card" href="trauma/trauma-grief-culture/index.html"><span class="tag">2026-07-30 · 综述</span><h3>心理创伤与哀伤×传统文化融合研究综述</h3><p>心理创伤（trauma）与哀伤（grief/bereavement）是人类面对丧失与威胁时最核心的两类心理反应。既往百余年的研究以西方个体主义范式为主导，形成了从 Freud 的哀伤工作、Bowlby 的依恋理论，到 W</p><div class="stats"><span><b>约 6,643</b> 字</span><span><b>1</b> 图</span><span><b>1</b> 文献</span><span><b>1</b> 条论断溯源</span></div><div <a class="card" href="trauma/western-psych-cn/index.html"><span class="tag">2026-08-03 · 综述</span><h3>西方心理学借鉴中国传统文化研究综述</h3><p>摘要 心理学作为近代从西方传入的学科，长期以欧美经验主义与个体主义范式为中心。然而，自20世纪初以来，西方心理学内部持续出现向东方、尤其是中国传统文化寻求理论资源与方法论补充的潮流。本文系统梳理西方心理学借鉴中国传统文化</p><div class="stats"><span><b>约 7,197</b> 字</span><span><b>1</b> 图</span><span><b>1</b> 文献</span><span><b>1</b> 条论断溯源</span></div><div <a class="card" href="trauma/bourdieu-stress/index.html"><span class="tag">2026-09-25 · 综述</span><h3>布迪厄理论解读应激与心理适应综述</h3><p>学术综述 · 布迪厄实践社会学视角 · 生成于 2026-09-26 摘要与关键词 本文主张以皮埃尔·布尔迪厄（Pierre Bourdieu）的实践社会学三元概念—— 惯习（habitus） 、 场域（field） 与</p><div class="stats"><span><b>约 11,517</b> 字</span><span><b>1</b> 图</span><span><b>11</b> 文献</span><span><b>11</b> 条论断溯源</span></div><di<a class="card" href="trauma/daoism-knowledge/index.html"><span class="tag">2026-11-18 · 综述</span><h3>道教知识体系关键词与技术综述</h3><p>——以「道—术」体用关系为中心的概念梳理与实践分类 研究取向：宗教学 / 知识图谱视角 ｜ 体裁：学术综述 文献基础：道藏原典、三洞四辅经目与近现代道教研究文献 说明：本文为概念—技术体系的梳理性综述，不作信仰真伪判断 </p><div class="stats"><span><b>约 14,211</b> 字</span><span><b>1</b> 图</span><span><b>1</b> 文献</span><span><b>1</b> 条论断溯源</span></div><div class="go">开始阅读 →</div></a>体系的梳理性综述，不作信仰真伪判断 </p><div class="stats"><span><b>19</b> 章节</span><span><b>19.0 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
+<a class="card" href="trauma/chinese-classical-stress/index.html"><span class="tag">2026-12-03 · 修订版</span><h3>中国古典诗词、成语与谚语中的心理创伤应激反应表达梳理</h3><p>基于症状簇与文化维度的分析框架，系统梳理古典诗词、成<a class="card" href="trauma/cultural-healing-ich/index.html"><span class="tag">2026-12-06 · 综述</span><h3>民族的、文化的、非物质文化遗产的疗愈形式与内容</h3><p>从概念谱系、作用机制与实证证据，到中国亚文化元素与十二民族的分述谱系；提出四元耦合与机制—条件匹配原则。</p><div class="stats"><span><b>约 70,826</b> 字</span><span><b>1</b> 图</span><span><b>12</b> 文献</span><span><b>12</b> 条论断溯源</span></div><div class="go">开始阅读 →</div></a>作用机制与实证证据，到中国亚文化元素与十二民族的分述谱系；提出四元耦合与机制—条件匹配原则。</p><div class="stats"><span><b>13</b> 章节</span><span><b>4.5万</b> 字</span><span><b>15</b> 张表</span></div><div class="go">开始阅读 →</div></a>
 </div>
 <h2 class="head" style="margin-top:56px">心理援助 · 危机干预 · 政策</h2>
 <p class="sub">2 篇综述 · 重大突发事件的心理援助体系与政策文本</p><div class="grid">
-<a class="card" href="crisis/cn-crisis-policy/index.html"><span class="tag">2026-10-09 · 综述</span><h3>中国特色心理危机干预和心理援助的政策文件综述</h3><p>中央层面制度建构、实施机制与本土化路径 （综述类稿件） 2026 年 10 月 关键词：心理危机干预；心理援助；社会心理服务体系建设；中国特色；公共政策；突发事件；精神卫生法 摘要： 心理危机干预与心理援助的制度化、体系</p><div class="stats"><span><b>9</b> 章节</span><span><b>18.7 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="crisis/major-event-aid/index.html"><span class="tag">2026-10-23 · 综述</span><h3>重大突发事件后心理援助的组织与实施综述</h3><p>重大突发事件（自然灾害、事故灾难、公共卫生事件、社会安全事件）不仅造成生命财产损失，更在个体、家庭与社区层面引发广泛而深远的心理社会影响。灾后心理援助早已从“零散的志愿慰问”走向“制度化、网络化、循证化”的公共卫生行动。</p><div class="stats"><span><b>24</b> 章节</span><span><b>27.3 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-</div>
-<h2 class="head" style="margin-top:56px">儿童青少年 · 家庭教育 · 校园危机</h2>
-<p class="sub">5 篇综述 · 学生心理、家庭教养与校园风险识别</p><div class="grid">
-<a class="card" href="child/youth-suicide/index.html"><span class="tag">2026-10-16 · 综述</span><h3>儿童青少年现场与远程自杀干预综述</h3><p>儿童青少年现场与远程自杀干预研究综述 ——基于循证证据的机制、评估、干预模式与现场／远程整合路径 摘要： 摘要：自杀是全球青少年（10—19岁）人群的主要死因之一，且近年在多国呈现上升趋势。随着数字技术与通信基础设施的普</p><div class="stats"><span><b>14</b> 章节</span><span><b>19.5 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
+<a class="card" href="crisis/cn-crisis-policy/index.html"><span class="tag">2026-10-09 · 综述</span><h3>中国特色心理危机干预和心理援助的政策文件综述</h3><p>中央层面制度建构、实施机制与本土化路径 （综述类稿件） 2026 年 <a class="card" href="crisis/major-event-aid/index.html"><span class="tag">2026-10-23 · 综述</span><h3>重大突发事件后心理援助的组织与实施综述</h3><p>重大突发事件（自然灾害、事故灾难、公共卫生事件、社会安全事件）不仅造成生命财产损失，更在个体、家庭与社区层面引发广泛而深远的心理社会影响。灾后心理援助早已从“零散的志愿慰问”走向“制度化、网络化、循证化”的公共卫生行动。</p><div class="stats"><span><b>约 19,715</b> 字</span><span><b>1</b> 图</span><span><b>5</b> 文献</span><span><b>5</b> 条论断溯源</span></div><div class="go">开始阅读 →</div></a>生命财产损失，更在个体、家庭与社区层面引发广泛而深远的心理社会影响。灾后心理援助早已从“零散的志愿慰问”走向“制度化、网络化、循证化”的公共卫生行动。</p><div class="stats"><span><b>24<a class="card" href="child/youth-suicide/index.html"><span class="tag">2026-10-16 · 综述</span><h3>儿童青少年现场与远程自杀干预综述</h3><p>儿童青少年现场与远程自杀干预研究综述 ——基于循证证据的机制、评估、干预模式与现场／远程整合路径 摘要： 摘要：自杀是全球青少年（10—19岁）人群的主要死因之一，且近年在多国呈现上升趋势。随着数字技术与通信基础设施的普</p><div class="stats"><span><b>约 15,349</b> 字</span><span><b>1</b> 图</span><span><b>12</b> 文献</span><span><b>12</b> 条论断溯源</span></div><div class="go">开始阅读 →</div></a>远程自杀干预研究综述 ——基于循证证据的机制、评估、干预模式与现场／远程整合路径 摘要： 摘要：自杀是全球青少年（10—19岁）人群的主要死因之一，且近年在多国呈现上升趋势。随着数字技术与通信基础设施的普</p><div class="stats"><span><b>14</b> 章节</span><span><b>19.5 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
 <a class="card" href="child/family-edu-index/index.html"><span class="tag">2026-10-17 · 综述</span><h3>家庭教育指数的评价体系综述</h3><p>综述 · 教育评价 / 家庭教育政策研究 | 生成日期：2026-10-17 摘要： 摘要：随着《中华人民共和国家庭教育促进法》于2022年1月1日施行，家庭教育由传统『家事』上升为新时代的重要『国事』，建立科学、可比、</p><div class="stats"><span><b>11</b> 章节</span><span><b>10.9 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="child/school-refusal-3d/index.html"><span class="tag">2026-11-19 · 综述</span><h3>拒学厌学培训·三维综述</h3><p>课程标准评审 · 师资备课 · 质量认证 依据文件 60课时 / 23专题 / 5部分 | 约14833字 | 12张数据图表 配套《60课时培训方案》与五份《授课大纲》使用 | 数据截至2026年11月 本培训体系已按</p><div class="stats"><span><b>21</b> 章节</span><span><b>16.1 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="child/school-refusal-weight/index.html"><span class="tag">2026-11-19 · 综述</span><h3>拒学厌学成因综述与权重排序</h3><p>生物—心理—社会多层成因 · EWS 权重模型 · 19 项成因排序 约 9800 字 | 8 张数据图表 | 2 张对比表 | 基于 15+ 篇可核验文献 循证综合优先级指标（非因果归因百分比） | 数据截至 2026</p><div class="stats"><span><b>16</b> 章节</span><span><b>13.0 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="child/campus-warning/index.html"><span class="tag">2026-11-19 · 综述</span><h3>校园自杀自伤与校园暴力危机事件预警信号与识别综述</h3><p>摘要 校园自杀、非自杀性自伤（NSSI）与校园暴力/欺凌是当前全球青少年心理健康领域最严峻的公共卫生问题之一。我国18岁以下儿童青少年自杀意念、自杀计划与自杀企图的合并检出率分别为15.4%、6.4%与3.5%，青少年N</p><div class="stats"><span><b>20</b> 章节</span><span><b>20.2 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-</div>
-<h2 class="head" style="margin-top:56px">认知神经 · 脑机接口 · 健康科普</h2>
-<p class="sub">7 篇综述 · 评估训练、神经技术与日常健康科学</p><div class="grid">
-<a class="card" href="neuro/high-altitude-hypoxia-review/index.html"><span class="tag">2026-12-06 · 综述</span><h3>高原低氧环境对心理—认知—脑功能的多维影响及工程作业保障研究进展</h3><p>面向高高原机场、川藏铁路与超高海拔隧道等工程作业人群，梳理低氧对心理、认知、情绪与脑功能的多层次影响及保障研究进展。</p><div class="stats"><span><b>21.2</b> 千字</span><span><b>10</b> 张图表</span><span><b>1</b> 结构导图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="neuro/cn-neuro-assess/index.html"><span class="tag">2026-07-30 · 综述</span><h3>中国神经认知评估与训练研究综述</h3><p>&gt; 撰写说明：本综述基于截至 2026 年的公开中英文文献全面检索与核实撰写，聚焦 中国情境 下的神经认知评估与训练研究——包括本土化计算机化评估工具的自主研发、认知训练（含计算机化认知训练 CCT、工作记忆训练、神经调</p><div class="stats"><span><b>8</b> 章节</span><span><b>10.1 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="neuro/neuro-assess/index.html"><span class="tag">2026-07-30 · 综述</span><h3>神经认知评估与训练文献综述</h3><p>Literature Review · 文献综述 轻型创伤性脑损伤（mTBI）情境下，计算机化神经认知评估工具（NCATs）与认知训练 / 神经调控的循证进展、争议与闭环整合。 基于 17 篇 peer-reviewed</p><div class="stats"><span><b>3</b> 章节</span><span><b>4.6 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="neuro/shanghuo/index.html"><span class="tag">2026-10-05 · 综述</span><h3>上火的科学原理综述</h3><p>一个跨越传统概念与现代医学的多维度解读（2022–2026） 伐檀 · 应急心理服务中心 · 2026 年 10 月 “上火”是华人社会广泛使用的一个民间与中医概念，常被用来解释口腔溃疡、咽喉肿痛、目赤肿痛、痤疮、便秘</p><div class="stats"><span><b>8</b> 章节</span><span><b>16.1 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="neuro/lumbar-rehab/index.html"><span class="tag">2026-10-08 · 综述</span><h3>腰肌劳损椅子坐姿康复训练综述</h3><p>一份面向久坐人群与康复工作者的循证综述（2022—2026） 作者：伐檀 · 应急心理服务中心 · 心理援助平台研究组 | 日期：2026 年 10 月 作者：伐檀 · 应急心理服务中心 · 心理援助平台研究组 | 日期</p><div class="stats"><span><b>15</b> 章节</span><span><b>15.9 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="neuro/bci/index.html"><span class="tag">2026-10-20 · 综述</span><h3>脑机接口综述</h3><p>学术综述 · 截至 2026 年公开资料 · 含性能对比表与参考文献 脑机接口（Brain–Computer Interface, BCI；亦称 Brain–Machine Interface, BMI）通过在大脑神经活</p><div class="stats"><span><b>15</b> 章节</span><span><b>20.5 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="neuro/cognitive-bci/index.html"><span class="tag">2026-11-18 · 综述</span><h3>认知脑机接口及技术落地研究综述</h3><p>研究综述 · RESEARCH REVIEW 从认知状态解码到闭环调控：机制、技术与产业化的系统考察 应急心理服务研究中心 · 认知神经工程课题组 2026年11月 目录 1. 摘要 2. 一、引言：从“读懂动作”到“读</p><div class="stats"><span><b>24</b> 章节</span><span><b>27.9 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-</div>
-<h2 class="head" style="margin-top:56px">机构梳理 · 专题 · 其他</h2>
-<p class="sub">7 篇综述 · 研究机构、专业文献与跨领域专题</p><div class="grid">
-<a class="card" href="institute/pet-therapy/index.html"><span class="tag">2026-08-07 · 综述</span><h3>宠物疗愈研究进展综述</h3><p>宠物疗愈，即以伴侣动物为媒介、通过结构化的人—动物互动促进人类身心健康的一类干预，近三十年来已从民间经验逐步发展为一个跨越医学、心理学、护理学、特殊教育与兽医学的交叉研究领域。国际学界普遍采用国际人与动物互动组织协会（I</p><div class="stats"><span><b>15</b> 章节</span><span><b>16.9 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
+<a class="card" href="child/school-refusal-3d/index.html"><span class="tag">2026-11-19 · 综述</span><h3<a class="card" href="child/school-refusal-weight/index.html"><span class="tag">2026-11-19 · 综述</span><h3>拒学厌学成因综述与权重排序</h3><p>生物—心理—社会多层成因 · EWS 权重模型 · 19 项成因排序 约 9800 字 | 8 张数据图表 | 2 张对比表 | 基于 15+ 篇可核验文献 循证综合优先级指标（非因果归因百分比） | 数据截至 2026</p><div class="stats"><span><b>约 10,113</b> 字</span><span><b>1</b> 图</span><span><b>4</b> 文献</span><span><b>4</b> 条论断溯源</span></div><div c<a class="card" href="child/campus-warning/index.html"><span class="tag">2026-11-19 · 综述</span><h3>校园自杀自伤与校园暴力危机事件预警信号与识别综述</h3><p>摘要 校园自杀、非自杀性自伤（NSSI）与校园暴力/欺凌是当前全球青少年心理健康领域最严峻的公共卫生问题之一。我国18岁以下儿童青少年自杀意念、自杀计划与自杀企图的合并检出率分别为15.4%、6.4%与3.5%，青少年N</p><div class="stats"><span><b>约 19,112</b> 字</span><span><b>1</b> 图</span><span><b>12</b> 文献</span><span><b>12</b> 条论断溯源</span></div><div class="go">开始阅读 →</div></a> · 综述</span><h3>校园自杀自伤与校园暴力危机事件预警信号与识别综述</h3><p>摘要 校园自杀、非自杀性自伤（NSSI）与校园暴力/欺凌是当前全球青少年心理健康领域最严峻的公共卫生问题之一。我国1<a class="card" href="neuro/high-altitude-hypoxia-review/index.html"><span class="tag">2026-12-06 · 综述</span><h3>高原低氧环境对心理—认知—脑功能的多维影响及工程作业保障研究进展</h3><p>面向高高原机场、川藏铁路与超高海拔隧道等工程作业人群，梳理低氧对心理、认知、情绪与脑功能的多层次影响及保障研究进展。</p><div class="stats"><span><b>约 15,493</b> 字</span><span><b>1</b> 图</span><span><b>12</b> 文献</span><span><b>12</b> 条论断溯源</span></div><div c<a class="card" href="neuro/cn-neuro-assess/index.html"><span class="tag">2026-07-30 · 综述</span><h3>中国神经认知评估与训练研究综述</h3><p>&gt; 撰写说明：本综述基于截至 2026 年的公开中英文文献全面检索与核实撰写，聚焦 中国情境 下的神经认知评估与训练研究——包括本土化计算机化评估工具的自主研发、认知训练（含计算机化认知训练 CCT、工作记忆训练、神经调</p><div class="stats"><span><b>约 8,901</b> 字</span><span><b>1</b> 图</span><span><b>2</b> 文献</span><span><b>2</b> 条论断溯源</span></div><div class="go">开始阅读 →</div></a>"neuro/cn-neuro-assess/index.html"><span class="tag">2026-07-30 · 综述</span><h3>中国神经认知评估与训练研究综述</h3><p>&gt; 撰写说明：本综述基于截至 2026 年的公开中英文文献全面检索与核实撰写，聚焦 中国情境 下的神经认知评估与训练研究——包括本土化计算机化评估工具的自主研发、认知训练（含计算机化认知训练 CCT、工作记忆训练、神经调</p><div class="stats"><span><b>8</b> 章节</span><span><b>10.1 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅<a class="card" href="neuro/shanghuo/index.html"><span class="tag">2026-10-05 · 综述</span><h3>上火的科学原理综述</h3><p>一个跨越传统概念与现代医学的多维度解读（2022–2026） 伐檀 · 应急心理服务中心 · 2026 年 10 月 “上火”是华人社会广泛使用的一个民间与中医概念，常被用来解释口腔溃疡、咽喉肿痛、目赤肿痛、痤疮、便秘</p><div class="stats"><span><b>约 12,164</b> 字</span><span><b>1</b> 图</span><span><b>11</b> 文献</span><span><b>11</b> 条论断溯源</span></div><di<a class="card" href="neuro/lumbar-rehab/index.html"><span class="tag">2026-10-08 · 综述</span><h3>腰肌劳损椅子坐姿康复训练综述</h3><p>一份面向久坐人群与康复工作者的循证综述（2022—2026） 作者：伐檀 · 应急心理服务中心 · 心理援助平台研究组 | 日期：2026 年 10 月 作者：伐檀 · 应急心理服务中心 · 心理援助平台研究组 | 日期</p><div class="stats"><span><b>约 15,108</b> 字</span><span><b>1</b> 图</span><span><b>10</b> 文献</span><span><b>10</b> 条论断溯源</span></div><div<a class="card" href="neuro/bci/index.html"><span class="tag">2026-10-20 · 综述</span><h3>脑机接口综述</h3><p>学术综述 · 截至 2026 年公开资料 · 含性能对比表与参考文献 脑机接口（Brain–Computer Interface, BCI；亦称 Brain–Machine Interface, BMI）通过在大脑神经活</p><div class="stats"><span><b>约 21,135</b> 字</span><span><b>1</b> 图</span><span><b>12</b> 文献</span><span><b>12</b> 条论断溯源</span></div><div<a class="card" href="neuro/cognitive-bci/index.html"><span class="tag">2026-11-18 · 综述</span><h3>认知脑机接口及技术落地研究综述</h3><p>研究综述 · RESEARCH REVIEW 从认知状态解码到闭环调控：机制、技术与产业化的系统考察 应急心理服务研究中心 · 认知神经工程课题组 2026年11月 目录 1. 摘要 2. 一、引言：从“读懂动作”到“读</p><div class="stats"><span><b>约 19,523</b> 字</span><span><b>1</b> 图</span><span><b>12</b> 文献</span><span><b>12</b> 条论断溯源</span></div><div class="go">开始阅读 →</div></a></span><span><b>20.5 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
+<a <a class="card" href="institute/pet-therapy/index.html"><span class="tag">2026-08-07 · 综述</span><h3>宠物疗愈研究进展综述</h3><p>宠物疗愈，即以伴侣动物为媒介、通过结构化的人—动物互动促进人类身心健康的一类干预，近三十年来已从民间经验逐步发展为一个跨越医学、心理学、护理学、特殊教育与兽医学的交叉研究领域。国际学界普遍采用国际人与动物互动组织协会（I</p><div class="stats"><span><b>约 18,509</b> 字</span><span><b>1</b> 图</span><span><b>10</b> 文献</span><span><b>10</b> 条论断溯源</span></div><div<a class="card" href="institute/fatan-papers/index.html"><span class="tag">2026-08-22 · 综述</span><h3>伐檀论文综述</h3><p>伐檀，男，1985年12月出生，中共党员，高级工程师。现任中国科学院心理研究所心理援助办公室主任、全国心理援助联盟秘书长、中国心理学会心理危机干预工作委员会副主任兼秘书长等职。自2008年&quot;5·12&quot;汶川地震以来，他先</p><div class="stats"><span><b>约 8,682</b> 字</span><span><b>1</b> 图</span><span><b>3</b> 文献</span><span><b>3</b> 条论断溯源</span></div><div class="go">开始阅读 →</div></a>采用国际人与动物互动组织协会（I</p><div class="stats"><span><b>15</b> 章节</span><span><b>16.9 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
 <a class="card" href="institute/fatan-papers/index.html"><span class="tag">2026-08-22 · 综述</span><h3>伐檀论文综述</h3><p>伐檀，男，1985年12月出生，中共党员，高级工程师。现任中国科学院心理研究所心理援助办公室主任、全国心理援助联盟秘书长、中国心理学会心理危机干预工作委员会副主任兼秘书长等职。自2008年&quot;5·12&quot;汶川地震以来，他先</p><div class="stats"><span><b>6</b> 章节</span><span><b>7.9 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="institute/ptsd-institutes/index.html"><span class="tag">2026-08-29 · 综述</span><h3>PTSD研究机构综述</h3><p>面向创伤与哀伤研究的机构图谱 · 编制日期 2026-08-29 · 简体中文 摘要 本综述系统梳理全球范围内在创伤后应激障碍（Post-Traumatic Stress Disorder, PTSD）研究领域具有代表性</p><div class="stats"><span><b>5</b> 章节</span><span><b>9.8 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="institute/us-ptsd-center/index.html"><span class="tag">2026-08-29 · 综述</span><h3>美国国家PTSD中心综述</h3><p>摘要 美国国家PTSD中心（以下简称 NCPTSD 或&quot;中心&quot;）成立于1989年，是美国退伍军人事务部（Department of Veterans Affairs, VA）依据国会授权设立的、全球最具影响力的创伤后应激</p><div class="stats"><span><b>9</b> 章节</span><span><b>7.2 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="institute/us-psych-decision/index.html"><span class="tag">2026-08-29 · 综述</span><h3>美国心理学决策机构五级综述</h3><p>七级综述  |  联邦政府层 → 全国性专业组织层 → 行业协会内部治理层 → 州级监管认证层 → 地方/社区服务层 → 学校教育系统层 → 职业认证与个人执业层  |  2026 框架说明： 本综述将美国心理学领域的最</p><div class="stats"><span><b>9</b> 章节</span><span><b>24.3 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="institute/conflict-mediation/index.html"><span class="tag">2026-10-17 · 综述</span><h3>矛盾调解心理学综述</h3><p>摘要 在社会转型加速、利益格局深刻调整的背景下，人民内部矛盾呈现主体多元、成因复合、情绪化与反复化并存的态势。传统以“分是非、定责任、结案件”为特征的纠纷调处模式， increasingly 暴露出“案结事未了、事了心未</p><div class="stats"><span><b>33</b> 章节</span><span><b>16.6 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
-<a class="card" href="institute/atomic-deterrence/index.html"><span class="tag">2026-12-03 · 专著</span><h3>为什么原子弹只用了两次 · 震慑的心理学</h3><p>以 1945 年广岛、长崎核爆为切口，剖析核震慑背后的心理机制：恐惧的配方、终极震慑、震慑的背面与"想象即现实"，把国际关系事件还原为可理解的认知与情绪过程。</p><div class="stats"><span><b>6</b> 章节</span><span><b>25.2 千字</b></span><span><b>1</b> 全书</span></div><div class="go">开始阅读 →</div></a>
+<a class="card" href="institute/ptsd-institutes/index.html"><span class="tag">2026-08-29 · 综述</span><h3>PTSD研究机构综述</h3><p>面向创伤与哀伤研究的机构图谱 · 编制日期 2026-08-29 · 简体中文 摘要 本综述系统梳理全球范围内在创伤后应激障碍（Post-Traum<a class="card" href="institute/us-psych-decision/index.html"><span class="tag">2026-08-29 · 综述</span><h3>美国心理学决策机构五级综述</h3><p>七级综述  |  联邦政府层 → 全国性专业组织层 → 行业协会内部治理层 → 州级监管认证层 → 地方/社区服务层 → 学校教育系统层 → 职业认证与个人执业层  |  2026 框架说明： 本综述将美国心理学领域的最</p><div class="stats"><span><b>约 14,619</b> 字</span><span><b>1</b> 图</span><span><b>1</b> 文献</span><span><b>1</b> 条论断溯源</span></div><div <a class="card" href="institute/conflict-mediation/index.html"><span class="tag">2026-10-17 · 综述</span><h3>矛盾调解心理学综述</h3><p>摘要 在社会转型加速、利益格局深刻调整的背景下，人民内部矛盾呈现主体多元、成因复合、情绪化与反复化并存的态势。传统以“分是非、定责任、结案件”为特征的纠纷调处模式， increasingly 暴露出“案结事未了、事了心未</p><div class="stats"><span><b>约 12,132</b> 字</span><span><b>1</b> 图</span><span><b>1</b> 文献</span><span><b>1</b> 条论断溯源</span></div><div class="go">开始阅读 →</div></a> 州级监管认证层 → 地方/社区服务层 → 学校教育系统层 → 职业认证与个人执业层  |  2026 框架说明： 本综述将美国心理学领域的最</p><div class="stats"><span><b>9</b> 章节</span><span><b>24.3 千字</b></span><span><b>1</b> 结构图</span></div><div class="go">开始阅读 →</div></a>
+<a class="card" href="institute/conflict-mediation/index.html"><span class="tag">2026-10-17 · 综述</span><h3>矛盾调解心理学综述</h3><p>摘要 在社会转型加速、利益格局深刻调整的背景下，人民内部矛盾呈现主体多元、成因复合、情绪化与反复化并存的态势。传统以“分是非、定责任、结案件”为特征的纠纷调处模式， increasingly 暴露出“案结事未了、事了<a class="card" href="student/grad-student/index.html"><span class="tag">2026-11-17 · 综述</span><h3>当代研究生心理与行为特征研究综述</h3><p>学 术 综 述 ——基于性格、情绪、认知、行为与社会交往五维视角（2018—2026） 文献范围：2018—2026 | 五维视角：性格 · 情绪 · 认知 · 行为 · 社会交往 编制日期：2026 年 11 月 研究</p><div class="stats"><span><b>约 16,658</b> 字</span><span><b>1</b> 图</span><span><b>12</b> 文献</span><span><b>12</b> 条论断溯源</span></div><div class="go">开始阅读 →</div></a>tats"><span><b>6</b> 章节</span><span><b>25.2 千字</b></span><span><b>1</b> 全书</span></div><div class="go">开始阅读 →</div></a>
 </div>
 <h2 class="head" style="margin-top:56px">学生心理</h2>
 <p class="sub">1 篇综述 · 研究生群体的心理与行为特征</p><div class="grid">
