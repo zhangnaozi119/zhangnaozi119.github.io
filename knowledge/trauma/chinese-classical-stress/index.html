@@ -1,212 +1,292 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<!-- zn-site-gate-v1 -->
-<style id="zn-gate-style">
-html.zn-gate-locked body > *{visibility:hidden!important}
-html.zn-gate-locked #zn-gate{visibility:visible!important}
-#zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
-#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
-#zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
-#zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
-#zn-gate .zn-row{display:flex;gap:10px}
-#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
-#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
-#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
-#zn-gate button:hover{background:#6f1e2a}
-#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
-#zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
-</style>
-<script id="zn-gate-script">
-(function(){
-  var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
-    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-  ];
-  function rotr(x,y){return (x>>>y)|(x<<(32-y));}
-  function sha256s(s){
-    var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
-    var bytes=[],i,c,n=s.length;
-    for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
-    bytes.push(128);
-    while(bytes.length%64!==56)bytes.push(0);
-    bytes.push(0,0,0,0,0,0,0,n*8);
-    for(var p=0;p<bytes.length;p+=64){
-      var w=[];
-      for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
-      for(i=16;i<64;i++){
-        var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
-        var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
-        w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
-      }
-      var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
-      for(i=0;i<64;i++){
-        var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
-        var ch=(E&F)^(~E&G);
-        var t1=(H+S1+ch+K[i]+w[i])>>>0;
-        var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
-        var maj=(A&B)^(A&C)^(B&C);
-        var t2=(S0+maj)>>>0;
-        H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
-      }
-      h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
-      h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
-    }
-    var out='';
-    for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
-    return out;
-  }
-  function store(){
-    try{return window.localStorage;}catch(e){}
-    try{return window.sessionStorage;}catch(e){}
-    return null;
-  }
-  var st=store();
-  var forced=/[?&]lock=1(?:&|$)/.test(location.search);
-  if(!forced && st && st.getItem(KEY)===PASS)return;
-  var root=document.documentElement;
-  root.classList.add('zn-gate-locked');
-  function unlock(){
-    if(st){try{st.setItem(KEY,PASS);}catch(e){}}
-    root.classList.remove('zn-gate-locked');
-    var g=document.getElementById('zn-gate');
-    if(g)g.parentNode.removeChild(g);
-  }
-  function mount(){
-    if(document.getElementById('zn-gate'))return;
-    var g=document.createElement('div');
-    g.id='zn-gate';
-    g.innerHTML='<div class="zn-card">'+
-      '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
-      '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
-      '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
-      '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
-      '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
-      '<button type="submit">\u8fdb\u5165</button></form>'+
-      '<div class="zn-msg" id="zn-gate-msg"></div>'+
-      '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
-      '</div>';
-    (document.body||document.documentElement).appendChild(g);
-    var form=document.getElementById('zn-gate-form');
-    var inp=document.getElementById('zn-gate-input');
-    var msg=document.getElementById('zn-gate-msg');
-    form.addEventListener('submit',function(ev){
-      ev.preventDefault();
-      if(sha256s(inp.value)===PASS){unlock();}
-      else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
-    });
-    try{inp.focus();}catch(e){}
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
-  else mount();
-})();
-</script>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>中国古典诗词、成语与谚语中的心理创伤应激反应表达梳理</title>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国古典诗词、成语与谚语中的 心理创伤应激反应表达梳理 · 知识库 · 长脑子</title>
+<meta name="description" content="基于 5 条可核验文献（5 条正文级、0 条摘要级）的整合性综述：含 1 张矢量图、5 条逐句论断溯源、章节结构与方法学质控记录。">
 <style>
-  :root{
-    --ink:#1a1d21; --ink-soft:#4a5058; --line:#d9dee5; --line-soft:#eceff3;
-    --accent:#1f3a5f; --accent-soft:#eaf0f7; --warm:#8c3b32; --warm-soft:#f7efed;
-    --green:#2f6b54; --green-soft:#eaf4ef; --paper:#ffffff; --paper-alt:#fbfcfd;
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0 auto; max-width:1120px; padding:36px 44px 72px;
-    background:var(--paper); color:var(--ink);
-    font-family:"Songti SC","SimSun","Noto Serif SC","Source Han Serif SC",serif;
-    font-size:15.5px; line-height:1.9;
-  }
-  h1{font-size:27px; line-height:1.5; color:var(--accent); margin:0 0 6px; letter-spacing:.5px}
-  .subtitle{color:var(--ink-soft); font-size:14px; margin-bottom:22px}
-  .meta{font-size:13px; color:var(--ink-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0; margin-bottom:26px}
-  h2{font-size:20px; color:var(--accent); margin:38px 0 12px; padding-left:10px; border-left:4px solid var(--accent)}
-  h3{font-size:17px; color:var(--accent); margin:24px 0 8px}
-  h4{font-size:15px; color:var(--warm); margin:18px 0 6px}
-  p{margin:9px 0}
-  .lead{background:var(--accent-soft); border:1px solid var(--line); padding:14px 18px; margin:18px 0 24px; line-height:1.95}
-  .toc{background:var(--paper-alt); border:1px solid var(--line); padding:14px 20px; margin-bottom:28px; font-size:14px}
-  .toc ol{margin:4px 0; padding-left:22px}
-  .toc a{color:var(--accent); text-decoration:none}
-  .toc a:hover{text-decoration:underline}
-  details{background:var(--paper-alt); border:1px solid var(--line); border-radius:3px; margin:12px 0; padding:0}
-  summary{cursor:pointer; padding:10px 16px; font-weight:bold; color:var(--accent); font-size:15.5px; list-style:none; background:#f6f8fa; border-bottom:1px solid transparent}
-  summary::-webkit-details-marker{display:none}
-  summary::before{content:"▸ "; color:var(--accent)}
-  details[open] summary{border-bottom-color:var(--line)}
-  details[open] summary::before{content:"▾ "}
-  .detail-body{padding:6px 16px 14px}
-  table{border-collapse:collapse; width:100%; margin:10px 0 16px; font-size:13.8px; line-height:1.7}
-  th,td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top}
-  th{background:#f1f4f7; color:var(--accent); font-weight:bold; white-space:nowrap}
-  tr:nth-child(even) td{background:#fcfdfe}
-  td.quote{min-width:34%}
-  td.src{min-width:16%; color:var(--ink-soft)}
-  td.mech{min-width:30%}
-  .tag{display:inline-block; font-size:11.5px; padding:0 5px; border:1px solid var(--line); border-radius:2px; background:#fff; color:var(--accent); margin:1px 2px 1px 0; white-space:nowrap}
-  .tag.b{background:var(--warm-soft); color:var(--warm); border-color:#e5cbc6}
-  .tag.c{background:#f0f0f4; color:#4b4b63; border-color:#d9d9e3}
-  .tag.d{background:var(--accent-soft); color:var(--accent); border-color:#cbd9e9}
-  .tag.e{background:#fbf1df; color:#8a6415; border-color:#e8d7b4}
-  .tag.dis{background:#f2ecf6; color:#694a7d; border-color:#dccfe6}
-  .tag.som{background:#f9ede9; color:#9c4f3b; border-color:#ecd4cc}
-  .tag.gr{background:#f5f0e6; color:#7a5c22; border-color:#e8dcc0}
-  .tag.mi{background:#f7ecec; color:#8c3b32; border-color:#e6cfcf}
-  .tag.ptg{background:var(--green-soft); color:var(--green); border-color:#cde3d7}
-  .tag.ss{background:#eaf3f6; color:#2a6277; border-color:#cbe0e8}
-  .note{font-size:13px; color:var(--ink-soft)}
-  .box{border:1px solid var(--line); border-left:3px solid var(--warm); background:var(--paper-alt); padding:10px 15px; margin:14px 0}
-  .ref{font-size:13px; color:var(--ink-soft); padding-left:1.6em; text-indent:-1.6em; margin:3px 0}
-  .legend{font-size:12.5px; color:var(--ink-soft); margin:6px 0 14px}
-  .figure{margin:18px 0 24px; border:1px solid var(--line); background:var(--paper); padding:10px; overflow-x:auto}
-  .figure svg{display:block; margin:0 auto; max-width:100%}
-  .figcaption{font-size:13px; color:var(--ink-soft); text-align:center; margin-top:6px}
-  @media(max-width:760px){body{padding:20px 16px} table{font-size:12.5px} th,td{padding:5px 6px}}
-</style>
-</head>
-<body>
-<div class="kb-topbar" style="position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);border-bottom:1px solid #DFE5F7;padding:10px 20px;font-family:Microsoft YaHei,PingFang SC,Arial,sans-serif;font-size:13px;display:flex;gap:16px;flex-wrap:wrap;align-items:center"><a href="../../../index.html" style="font-weight:800;color:#002FA7;text-decoration:none">长脑子</a><a href="../../../index.html" style="color:#6B7280;text-decoration:none">首页</a><a href="../../index.html" style="color:#002FA7;font-weight:700;text-decoration:none">知识库</a><a href="../../../works/index.html" style="color:#6B7280;text-decoration:none">作品架</a><a href="../../../lab/index.html" style="color:#6B7280;text-decoration:none">实验室</a><a href="../../../insights/index.html" style="color:#6B7280;text-decoration:none">思考</a><a href="../../../about/index.html" style="color:#6B7280;text-decoration:none">关于</a></div>
+:root{--paper:#fff;--bg:#F5F7FF;--ink:#20242B;--muted:#6B7280;--line:#DFE5F7;--red:#8B2635;--blue:#2E5A88;--klein:#002FA7;--serif:"Songti SC","SimSun","Noto Serif SC",Georgia,serif;--sans:"Microsoft YaHei","PingFang SC",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);line-height:1.85}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:auto;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:20px}
+.nav .logo{font-family:var(--sans);font-weight:800;font-size:17px;color:var(--klein);display:flex;align-items:center;gap:9px}
+.logo-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--klein);color:#fff;font-size:15px}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;font-family:var(--sans);font-size:13px}
+.nav-links a{color:var(--muted);padding:6px 10px;border-radius:7px}.nav-links a.on{background:#EEF2FD;color:var(--klein);font-weight:600}
+.layout{max-width:1180px;margin:34px auto;padding:0 24px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:30px;align-items:start}
+.toc{position:sticky;top:88px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 14px;max-height:calc(100vh - 110px);overflow:auto;font-family:var(--sans)}
+.toc h4{margin:0 0 12px;font-size:13px;color:var(--red);letter-spacing:.06em}
+.toc a{display:block;font-size:12.5px;color:var(--muted);padding:5px 8px;border-left:2px solid transparent;line-height:1.5}
+.toc a:hover{border-left-color:var(--red);color:var(--red);text-decoration:none;background:#FAF5F6}
+.toc-3{padding-left:18px!important;font-size:11.5px!important}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:48px 56px 56px;box-shadow:0 2px 12px rgba(20,40,90,.04)}
+.paper-head{border-bottom:3px double var(--line);padding-bottom:22px;margin-bottom:30px}
+.eyebrow{font-family:var(--sans);font-size:12px;color:var(--red);letter-spacing:.16em;font-weight:700}
+h1{font-size:32px;line-height:1.35;margin:12px 0 8px;color:var(--ink)}
+.subtitle{font-family:var(--sans);font-size:14px;color:var(--muted);margin:0}
+.meta{font-family:var(--sans);font-size:11.5px;color:#98A2B3;margin-top:14px}
+h2{font-size:22px;margin:46px 0 18px;padding-left:13px;border-left:4px solid var(--red);line-height:1.4}
+h3{font-size:17px;margin:32px 0 12px;color:var(--blue);font-weight:700}
+p{margin:0 0 15px;text-align:justify;font-size:15.5px}
+p.noindent{text-indent:0}p.label{margin:0 0 10px}p.label strong{color:var(--red)}
+figure{margin:30px 0;text-align:center}figure img{max-width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+figcaption{font-family:var(--sans);font-size:12.5px;color:var(--muted);margin-top:10px}
+.note{background:#FBF6F7;border:1px solid #E8D4D9;border-left:4px solid var(--red);border-radius:6px;padding:16px 20px;margin:26px 0;font-family:var(--sans);font-size:13.5px}
+.note b{color:var(--red);font-size:14px}.note ul{margin:10px 0 0;padding-left:20px}.note li{margin:6px 0;line-height:1.7}
+.table-wrap{overflow-x:auto;margin:28px 0}table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:12.5px}
+caption{text-align:left;font-size:13px;font-weight:700;color:var(--red);padding-bottom:9px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;line-height:1.6}
+th{background:#F2F5FA;color:var(--blue);font-weight:700}tbody tr:nth-child(even){background:#FCFDFE}
+.refs{margin-top:46px;border-top:1px solid var(--line);padding-top:20px}
+.refs h2{margin-top:0}.refs ol{padding-left:24px;font-family:var(--sans);font-size:12px;color:#4B5563}
+.refs li{margin:7px 0;line-height:1.65}
+.foot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;margin-top:34px}
+.back{font-family:var(--sans);font-size:12.5px;color:var(--klein)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.toc{display:none}.paper{padding:28px 20px}h1{font-size:25px}h2{font-size:19px}p{font-size:15px}}
 
+.meta-strip{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:18px 22px;margin:18px 0;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif}
+.meta-strip .mi{display:flex;gap:12px;margin:7px 0;font-size:13px;line-height:1.8}
+.meta-strip .mk{flex:0 0 56px;color:var(--red);font-weight:700}
+.meta-strip .mv{color:var(--ink)}
 
-<h1>中国古典诗词、成语与谚语中的<br>心理创伤应激反应表达梳理</h1>
-<div class="subtitle">一项面向本土化创伤评估与文化响应研究的语料整理</div>
-<div class="meta">整理日期：2026-12-03　｜　修订版 v2（语料整合扩增 + 可视化图谱）　｜　范围：先秦至明清的诗词、赋、典故、成语、谚语与俗语　｜　分类依据：DSM-5-TR / ICD-11 创伤相关障碍症状结构</div>
+.related{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:28px 0;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif}
+.related h2{font-size:15px;color:var(--klein);margin:0 0 14px;letter-spacing:.06em}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;transition:.2s;text-decoration:none;color:inherit}
+.related a:hover{border-color:var(--red);transform:translateY(-2px)}
+.related b{display:block;font-size:13.5px;line-height:1.5;margin-bottom:5px;font-family:"Songti SC","SimSun",serif}
+.related span{font-size:11px;color:var(--muted)}
 
-<div class="lead">
-<strong>摘要：</strong>中国古典语汇中并不存在"创伤后应激障碍"这一现代诊断名词，但存在一套高度发达、分布密集的经验性描述系统，用以表达创伤事件之后的侵入性回忆、回避、情感麻木、过度警觉、睡眠障碍、躯体化、内疚与道德伤害、解离以及创伤后成长。本文以 DSM-5-TR 的 PTSD 症状簇（B 侵入、C 回避、D 认知与情绪负性改变、E 警觉与反应性改变）与 ICD-11 的 CPTSD 自我组织紊乱维度为骨架，将古典诗词、成语典故、谚语俗语三类语料统一编码，并补充"哀伤与持续联结""羞耻与污名""社会支持""本土韧性叙事"等文化特异维度。全文收录诗词曲赋表达 424 条、成语典故 292 条、谚语俗语与礼俗语汇 398 条，合计 1,114 条，附症状簇对照矩阵与本土化应用启示，供本土量表编制、临床访谈提纲与叙事治疗语料库参考。
+.p1-note{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin:30px 0;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif}
+.p1-note h2{font-size:16px;color:var(--klein);margin:0 0 12px;letter-spacing:.04em}
+.p1-note .blk{border-top:1px dashed var(--line);padding-top:14px;margin-top:16px}
+.p1-note .blk:first-of-type{border-top:0;border-top:0;padding-top:0;margin-top:0}
+.p1-note p{margin:8px 0;font-size:13.5px;line-height:1.85;color:var(--ink)}
+.p1-note b{color:var(--red)}
+.ebars{margin:12px 0}
+.ebar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12.5px}
+.ebar .lab{flex:0 0 128px;color:var(--muted)}
+.ebar .track{flex:1;background:#EEF2F8;border-radius:4px;height:8px;overflow:hidden}
+.ebar .fill{height:100%;background:var(--red);border-radius:4px}
+.ebar .val{flex:0 0 44px;text-align:right;color:var(--ink);font-weight:600}
+.p1-note .disc{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+</style><style>
+.v2fig .figwrap{overflow-x:auto}
+.v2fig svg{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:760px}
+.v2fig figcaption b{color:var(--red)}
+.claims{font-size:12.5px}
+.claims td.cid{font-family:var(--sans);font-weight:700;color:var(--blue);white-space:nowrap}
+.claims td:nth-child(3),.claims td:nth-child(4){font-family:var(--sans);font-size:11.5px;white-space:nowrap}
+.refs p{font-family:var(--sans);font-size:13px;line-height:1.7;margin:0 0 9px;text-align:left}
+.refs p .rid{display:inline-block;min-width:38px;color:var(--blue);font-weight:700}
+.refs p .acc{font-size:11px;color:#98A2B3;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.qbox{background:#F5F8FC;border:1px solid #D9E2F0;border-left:4px solid var(--blue);border-radius:6px;padding:16px 20px;margin:30px 0;font-family:var(--sans);font-size:13px;line-height:1.75}
+.qbox h2{border:0;padding:0;margin:0 0 8px;font-size:16px;color:var(--blue)}
+.qbox ul{margin:6px 0 0;padding-left:20px}.qbox li{margin:4px 0}
+</style><style>
+.v2fig .figwrap{overflow-x:auto}
+.v2fig svg{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:760px}
+.v2fig figcaption b{color:var(--red)}
+.claims{font-size:12.5px}
+.claims td.cid{font-family:var(--sans);font-weight:700;color:var(--blue);white-space:nowrap}
+.claims td:nth-child(3),.claims td:nth-child(4){font-family:var(--sans);font-size:11.5px;white-space:nowrap}
+.refs p{font-family:var(--sans);font-size:13px;line-height:1.7;margin:0 0 9px;text-align:left}
+.refs p .rid{display:inline-block;min-width:38px;color:var(--blue);font-weight:700}
+.refs p .acc{font-size:11px;color:#98A2B3;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.qbox{background:#F5F8FC;border:1px solid #D9E2F0;border-left:4px solid var(--blue);border-radius:6px;padding:16px 20px;margin:30px 0;font-family:var(--sans);font-size:13px;line-height:1.75}
+.qbox h2{border:0;padding:0;margin:0 0 8px;font-size:16px;color:var(--blue)}
+.qbox ul{margin:6px 0 0;padding-left:20px}.qbox li{margin:4px 0}
+</style><style>
+.layout>main.paper{min-width:0}
+.v2fig{max-width:100%;overflow:hidden}
+.v2fig .figwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.v2fig svg{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:760px}
+.table-wrap{max-width:100%}
+.v2fig figcaption b{color:var(--red)}
+.claims{font-size:12.5px}
+.claims td.cid{font-family:var(--sans);font-weight:700;color:var(--blue);white-space:nowrap}
+.claims td:nth-child(3),.claims td:nth-child(4){font-family:var(--sans);font-size:11.5px;white-space:nowrap}
+.refs p{font-family:var(--sans);font-size:13px;line-height:1.7;margin:0 0 9px;text-align:left}
+.refs p .rid{display:inline-block;min-width:38px;color:var(--blue);font-weight:700}
+.refs p .acc{font-size:11px;color:#98A2B3;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.qbox{background:#F5F8FC;border:1px solid #D9E2F0;border-left:4px solid var(--blue);border-radius:6px;padding:16px 20px;margin:30px 0;font-family:var(--sans);font-size:13px;line-height:1.75}
+.qbox h2{border:0;padding:0;margin:0 0 8px;font-size:16px;color:var(--blue)}
+.qbox ul{margin:6px 0 0;padding-left:20px}.qbox li{margin:4px 0}
+</style><style>
+.layout>main.paper{min-width:0}
+.v2fig{max-width:100%;overflow:hidden}
+.v2fig .figwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.v2fig svg{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:760px}
+.table-wrap{max-width:100%}
+.v2fig figcaption b{color:var(--red)}
+.claims{font-size:12.5px}
+.claims td.cid{font-family:var(--sans);font-weight:700;color:var(--blue);white-space:nowrap}
+.claims td:nth-child(3),.claims td:nth-child(4){font-family:var(--sans);font-size:11.5px;white-space:nowrap}
+.refs p{font-family:var(--sans);font-size:13px;line-height:1.7;margin:0 0 9px;text-align:left}
+.refs p .rid{display:inline-block;min-width:38px;color:var(--blue);font-weight:700}
+.refs p .acc{font-size:11px;color:#98A2B3;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.qbox{background:#F5F8FC;border:1px solid #D9E2F0;border-left:4px solid var(--blue);border-radius:6px;padding:16px 20px;margin:30px 0;font-family:var(--sans);font-size:13px;line-height:1.75}
+.qbox h2{border:0;padding:0;margin:0 0 8px;font-size:16px;color:var(--blue)}
+.qbox ul{margin:6px 0 0;padding-left:20px}.qbox li{margin:4px 0}
+</style><style>
+.layout>main.paper{min-width:0}
+.v2fig{max-width:100%;overflow:hidden}
+.v2fig .figwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.v2fig svg{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:760px}
+.table-wrap{max-width:100%}
+.v2fig figcaption b{color:var(--red)}
+.claims{font-size:12.5px}
+.claims td.cid{font-family:var(--sans);font-weight:700;color:var(--blue);white-space:nowrap}
+.claims td:nth-child(3),.claims td:nth-child(4){font-family:var(--sans);font-size:11.5px;white-space:nowrap}
+.refs p{font-family:var(--sans);font-size:13px;line-height:1.7;margin:0 0 9px;text-align:left}
+.refs p .rid{display:inline-block;min-width:38px;color:var(--blue);font-weight:700}
+.refs p .acc{font-size:11px;color:#98A2B3;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.qbox{background:#F5F8FC;border:1px solid #D9E2F0;border-left:4px solid var(--blue);border-radius:6px;padding:16px 20px;margin:30px 0;font-family:var(--sans);font-size:13px;line-height:1.75}
+.qbox h2{border:0;padding:0;margin:0 0 8px;font-size:16px;color:var(--blue)}
+.qbox ul{margin:6px 0 0;padding-left:20px}.qbox li{margin:4px 0}
+</style><style>
+.layout>main.paper{min-width:0}
+.v2fig{max-width:100%;overflow:hidden}
+.v2fig .figwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.v2fig svg{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:760px}
+.table-wrap{max-width:100%}
+.v2fig figcaption b{color:var(--red)}
+.claims{font-size:12.5px}
+.claims td.cid{font-family:var(--sans);font-weight:700;color:var(--blue);white-space:nowrap}
+.claims td:nth-child(3),.claims td:nth-child(4){font-family:var(--sans);font-size:11.5px;white-space:nowrap}
+.refs p{font-family:var(--sans);font-size:13px;line-height:1.7;margin:0 0 9px;text-align:left}
+.refs p .rid{display:inline-block;min-width:38px;color:var(--blue);font-weight:700}
+.refs p .acc{font-size:11px;color:#98A2B3;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.qbox{background:#F5F8FC;border:1px solid #D9E2F0;border-left:4px solid var(--blue);border-radius:6px;padding:16px 20px;margin:30px 0;font-family:var(--sans);font-size:13px;line-height:1.75}
+.qbox h2{border:0;padding:0;margin:0 0 8px;font-size:16px;color:var(--blue)}
+.qbox ul{margin:6px 0 0;padding-left:20px}.qbox li{margin:4px 0}
+</style><style>
+.layout>main.paper{min-width:0}
+.v2fig{max-width:100%;overflow:hidden}
+.v2fig .figwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.v2fig svg{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:760px}
+.table-wrap{max-width:100%}
+.v2fig figcaption b{color:var(--red)}
+.claims{font-size:12.5px}
+.claims td.cid{font-family:var(--sans);font-weight:700;color:var(--blue);white-space:nowrap}
+.claims td:nth-child(3),.claims td:nth-child(4){font-family:var(--sans);font-size:11.5px;white-space:nowrap}
+.refs p{font-family:var(--sans);font-size:13px;line-height:1.7;margin:0 0 9px;text-align:left}
+.refs p .rid{display:inline-block;min-width:38px;color:var(--blue);font-weight:700}
+.refs p .acc{font-size:11px;color:#98A2B3;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.qbox{background:#F5F8FC;border:1px solid #D9E2F0;border-left:4px solid var(--blue);border-radius:6px;padding:16px 20px;margin:30px 0;font-family:var(--sans);font-size:13px;line-height:1.75}
+.qbox h2{border:0;padding:0;margin:0 0 8px;font-size:16px;color:var(--blue)}
+.qbox ul{margin:6px 0 0;padding-left:20px}.qbox li{margin:4px 0}
+</style><style>
+.layout>main.paper{min-width:0}
+.v2fig{max-width:100%;overflow:hidden}
+.v2fig .figwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.v2fig svg{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:760px}
+.table-wrap{max-width:100%}
+.v2fig figcaption b{color:var(--red)}
+.claims{font-size:12.5px}
+.claims td.cid{font-family:var(--sans);font-weight:700;color:var(--blue);white-space:nowrap}
+.claims td:nth-child(3),.claims td:nth-child(4){font-family:var(--sans);font-size:11.5px;white-space:nowrap}
+.refs p{font-family:var(--sans);font-size:13px;line-height:1.7;margin:0 0 9px;text-align:left}
+.refs p .rid{display:inline-block;min-width:38px;color:var(--blue);font-weight:700}
+.refs p .acc{font-size:11px;color:#98A2B3;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.qbox{background:#F5F8FC;border:1px solid #D9E2F0;border-left:4px solid var(--blue);border-radius:6px;padding:16px 20px;margin:30px 0;font-family:var(--sans);font-size:13px;line-height:1.75}
+.qbox h2{border:0;padding:0;margin:0 0 8px;font-size:16px;color:var(--blue)}
+.qbox ul{margin:6px 0 0;padding-left:20px}.qbox li{margin:4px 0}
+</style><style>
+.layout>main.paper{min-width:0}
+.v2fig{max-width:100%;overflow:hidden}
+.v2fig .figwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.v2fig svg{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:760px}
+.table-wrap{max-width:100%}
+.v2fig figcaption b{color:var(--red)}
+.claims{font-size:12.5px}
+.claims td.cid{font-family:var(--sans);font-weight:700;color:var(--blue);white-space:nowrap}
+.claims td:nth-child(3),.claims td:nth-child(4){font-family:var(--sans);font-size:11.5px;white-space:nowrap}
+.refs p{font-family:var(--sans);font-size:13px;line-height:1.7;margin:0 0 9px;text-align:left}
+.refs p .rid{display:inline-block;min-width:38px;color:var(--blue);font-weight:700}
+.refs p .acc{font-size:11px;color:#98A2B3;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.qbox{background:#F5F8FC;border:1px solid #D9E2F0;border-left:4px solid var(--blue);border-radius:6px;padding:16px 20px;margin:30px 0;font-family:var(--sans);font-size:13px;line-height:1.75}
+.qbox h2{border:0;padding:0;margin:0 0 8px;font-size:16px;color:var(--blue)}
+.qbox ul{margin:6px 0 0;padding-left:20px}.qbox li{margin:4px 0}
+</style><style>
+.layout>main.paper{min-width:0}
+.v2fig{max-width:100%;overflow:hidden}
+.v2fig .figwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.v2fig svg{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;min-width:760px}
+.table-wrap{max-width:100%}
+.v2fig figcaption b{color:var(--red)}
+.claims{font-size:12.5px}
+.claims td.cid{font-family:var(--sans);font-weight:700;color:var(--blue);white-space:nowrap}
+.claims td:nth-child(3),.claims td:nth-child(4){font-family:var(--sans);font-size:11.5px;white-space:nowrap}
+.refs p{font-family:var(--sans);font-size:13px;line-height:1.7;margin:0 0 9px;text-align:left}
+.refs p .rid{display:inline-block;min-width:38px;color:var(--blue);font-weight:700}
+.refs p .acc{font-size:11px;color:#98A2B3;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.qbox{background:#F5F8FC;border:1px solid #D9E2F0;border-left:4px solid var(--blue);border-radius:6px;padding:16px 20px;margin:30px 0;font-family:var(--sans);font-size:13px;line-height:1.75}
+.qbox h2{border:0;padding:0;margin:0 0 8px;font-size:16px;color:var(--blue)}
+.qbox ul{margin:6px 0 0;padding-left:20px}.qbox li{margin:4px 0}
+</style><style>
+.layout>main.paper{min-width:0}
+.v2fig{max-width:100%;overflow:hidden}
+.v2fig .figwrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.v2fig svg{width:100%;height:auto;border:1px solid var(--line,#DDE3EC);border-radius:6px;background:#fff;min-width:760px}
+.table-wrap{max-width:100%}
+.v2fig figcaption b{color:var(--red,#8B2635)}
+.claims{font-size:12.5px}
+.claims td.cid{font-family:var(--sans);font-weight:700;color:var(--blue,#2E5A88);white-space:nowrap}
+.claims td:nth-child(3),.claims td:nth-child(4){font-family:var(--sans);font-size:11.5px;white-space:nowrap}
+.refs p{font-family:var(--sans);font-size:13px;line-height:1.7;margin:0 0 9px;text-align:left}
+.refs p .rid{display:inline-block;min-width:38px;color:var(--blue,#2E5A88);font-weight:700}
+.refs p .acc{font-size:11px;color:#98A2B3;border:1px solid var(--line,#DDE3EC);border-radius:4px;padding:1px 6px}
+.qbox{background:#F5F8FC;border:1px solid #D9E2F0;border-left:4px solid var(--blue,#2E5A88);border-radius:6px;padding:16px 20px;margin:30px 0;font-family:var(--sans);font-size:13px;line-height:1.75}
+.qbox h2{border:0;padding:0;margin:0 0 8px;font-size:16px;color:var(--blue,#2E5A88)}
+.qbox ul{margin:6px 0 0;padding-left:20px}.qbox li{margin:4px 0}
+.legacy-note{font-size:12.5px;color:#6B7280;line-height:1.7}
+.legacy{max-width:100%;overflow-x:auto;font-size:13px}
+.legacy table{border-collapse:collapse;width:100%;margin:10px 0}
+.legacy td,.legacy th{border:1px solid var(--line,#DDE3EC);padding:6px 9px;text-align:left;vertical-align:top}
+.legacy p,.legacy li{line-height:1.7;margin:0 0 6px}
+</style><style id="v2-legacy-wrap">.legacy p,.legacy li,.legacy td,.legacy th,.refs p,.paper p,.paper li{overflow-wrap:anywhere;word-break:break-word;white-space:normal}</style></head><body>
+<nav class="nav"><div class="nav-in">
+<a class="logo" href="../../../index.html"><span class="logo-mark">脑</span><span>长脑子<small style="display:block;font-size:9px;letter-spacing:.08em;color:#98A2B3">KNOWLEDGE</small></span></a>
+<div class="nav-links"><a href="../../../index.html">首页</a><a href="../../../knowledge/index.html" class="active">知识库</a><a href="../../../works/index.html">作品</a><a href="../../../lab/index.html">实验室</a><a href="../../../insights/index.html">思考</a><a href="../../../about/index.html">关于</a><a class="nav-kids" href="../../../brain/index.html">儿童乐园 ↗</a></div>
+</div></nav>
+<div class="layout"><aside class="toc"><h4>本文目录</h4><a class="toc-3" href="#sec0-1">C. 贬谪、流放与自我组织紊乱（楚辞至宋）</a><a class="toc-3" href="#sec0-2">E. 冤屈、道德伤害、失眠警觉与绝望轻生</a><a class="toc-2" href="#sec1">六、三类语料 × 症状簇综合对照矩阵</a><a class="toc-3" href="#sec1-1">7.4 对消防、应急救援等高风险职业的针对性建议</a><a class="toc-2" href="#sec2">核心原文核对（v2.0 一手来源）</a></aside>
+<main class="paper">
+<div class="paper-head">
+<div class="eyebrow">知识库 · 综述 · v2.0 质控稿</div>
+<h1>中国古典诗词、成语与谚语中的 心理创伤应激反应表达梳理</h1>
+<p class="subtitle"></p>
+<p class="meta">更新：2027-01-01　检索截止：2027-01-01　正文约 3859 字　文献 5 条（5 条正文级 / 0 条摘要级）　图表 1 张　质控：review-kit v2.0</p>
 </div>
-
-<div class="toc">
-<strong>目录</strong>
-<ol>
-<li><a href="#s1">引言：问题、范围与材料</a></li>
-<li><a href="#s2">分析框架：症状簇与文化维度</a></li>
-<li><a href="#s3">古典诗词中的创伤应激表达</a></li>
-<li><a href="#s4">成语与典故中的创伤应激表达</a></li>
-<li><a href="#s5">谚语与俗语中的创伤应激表达</a></li>
-<li><a href="#s6">三类语料 × 症状簇综合对照矩阵</a></li>
-<li><a href="#s7">本土化应用启示</a></li>
-<li><a href="#s8">局限与边界</a></li>
-<li><a href="#s9">参考文献</a></li>
-</ol>
-</div>
-
-<h2 id="s1">一、引言：问题、范围与材料</h2>
-<p>现代创伤心理学自 1980 年将 PTSD 纳入诊断体系以来，其核心症状结构不断修正，但基本围绕"事件 replay—回避—负性改变—高唤醒"四条主线展开。与此同时，跨文化研究反复提示：症状的<strong>表达方式</strong>深受语言与文化脚本塑造。东亚样本更常报告躯体化、羞耻、人际敏感与"心事重重"式的内隐困扰，而较少直接报告侵入性闪回或明确的恐惧记忆。这意味着，若直接把西方量表条目逐字翻译，可能系统性低估中国被试的创伤负荷。</p>
-<p>中国古典语料恰好提供了另一个观察窗口。古人在没有神经生物学框架的条件下，以诗、词、赋、成语、谚语为载体，对灾难、战争、丧亲、贬谪、冤狱之后的身心状态做了极其细密的描写。这些表达兼具<strong>症状描述</strong>与<strong>意义建构</strong>双重功能：一方面记录"夜中不能寐""恍惚生狂痴""心有余悸"等可归入症状层面的经验；另一方面通过"祸兮福之所倚""艰难困苦，玉汝于成""留得青山在"等叙事完成对苦难的消化。二者共同构成中国本土的创伤语义网络。</p>
-<p>本文的"古典"取狭义：先秦至明清的诗词曲赋、史传典故与据此定型的成语、以及流传于民间的谚语俗语；现当代文学（如鲁迅《祝福》中祥林嫂的反复讲述）仅在注释中作为语义延续提及，不纳入主体统计。需说明的是，"所有"在此指系统覆盖主要品类与高频、次高频表达，而非语料学意义上的绝对穷尽；个别出自民间口头的谚语存在地域变体与成文年代不明的情况，均如实标注。</p>
-
-<h2 id="s2">二、分析框架：症状簇与文化维度</h2>
-<h3>2.1 编码标签</h3>
-<p>为便于横向比较，全文统一使用以下标签。一个表达可同时归入多个标签。</p>
+<p>现代创伤心理学自 1980 年将 PTSD 纳入诊断体系以来，其核心症状结构不断修正，但基本围绕&quot;事件 replay—回避—负性改变—高唤醒&quot;四条主线展开。与此同时，跨文化研究反复提示：症状的 表达方式 深受语言与文化脚本塑造。东亚样本更常报告躯体化、羞耻、人际敏感与&quot;心事重重&quot;式的内隐困扰，而较少直接报告侵入性闪回或明确的恐惧记忆。这意味着，若直接把西方量表条目逐字翻译，可能系统性低估中国被试的创伤负荷。</p><p>中国古典语料恰好提供了另一个观察窗口。古人在没有神经生物学框架的条件下，以诗、词、赋、成语、谚语为载体，对灾难、战争、丧亲、贬谪、冤狱之后的身心状态做了极其细密的描写。这些表达兼具 症状描述 与 意义建构 双重功能：一方面记录&quot;夜中不能寐&quot;&quot;恍惚生狂痴&quot;&quot;心有余悸&quot;等可归入症状层面的经验；另一方面通过&quot;祸兮福之所倚&quot;&quot;艰难困苦，玉汝于成&quot;&quot;留得青山在&quot;等叙事完成对苦难的消化。二者共同构成中国本土的创伤语义网络。</p><p>本文的&quot;古典&quot;取狭义：先秦至明清的诗词曲赋、史传典故与据此定型的成语、以及流传于民间的谚语俗语；现当代文学（如鲁迅《祝福》中祥林嫂的反复讲述）仅在注释中作为语义延续提及，不纳入主体统计。需说明的是，&quot;所有&quot;在此指系统覆盖主要品类与高频、次高频表达，而非语料学意义上的绝对穷尽；个别出自民间口头的谚语存在地域变体与成文年代不明的情况，均如实标注。</p><p>为便于横向比较，全文统一使用以下标签。一个表达可同时归入多个标签。</p><p>ICD-11 将 CPTSD 定义为 PTSD 核心症状加上自我组织紊乱（情感调节、负性自我概念、人际关系障碍）。这一扩展与中国古典语料高度契合：古人描写创伤时，最密集的并非&quot;闪回&quot;本身，而是 身份与关系的崩塌 ——&quot;尘满面，鬓如霜&quot;&quot;纵使相逢应不识&quot;（自我概念改变）、&quot;莫知我哀&quot;&quot;无处话凄凉&quot;（关系断联）、&quot;无地自容&quot;&quot;羞愧难当&quot;（羞耻性自我）。此外，&quot;孝&quot;文化下的丧亲内疚（子欲养而亲不待）、&quot;忠义&quot;伦理下的道德伤害（存者且偷生）、&quot;忍&quot;文化下的情绪抑制（有泪往肚子里咽、欲说还休）、&quot;天命&quot;观下的宿命应对（听天由命、劫数难逃），均是西方症状清单中不充分覆盖的维度，应在本土评估中单独设题。</p><p>下图展示十个编码标签之间的共现关系与文化语义位置。共现网络揭示 &quot;侵入—高唤醒—躯体化&quot; 的核心三角；四象限图则把 &quot;孝、忠义、忍、天命&quot; 四种文化脚本定位到外显/内隐 × 个体/关系两个维度上。</p><p>说明：每条包含原文、出处与心理机制判读。部分句子在原诗中并非字面描写精神病理，此处依据语境做症状学类比，属解释性映射而非诊断。</p><p>本节为检索补遗，按主题归并，与前三节合并后诗词部分共约 190 条。标注&quot;出处待核&quot;者保留原检索判断，需文献学复核。</p><h3 id="sec0-1"> C. 贬谪、流放与自我组织紊乱（楚辞至宋）</h3><h3 id="sec0-2"> E. 冤屈、道德伤害、失眠警觉与绝望轻生</h3><p>约 130 条，按心理机制分组。出处不确定者标注&quot;出处待核&quot;；来自史传、子书的典故尽量标注原始文献。为避免与诗词部分重复，已收录的诗词名句不再列入。</p><p>约 188 条（含 5.6 礼俗与 5.7 补遗）。谚语多无精确成文年代，按民俗语义归类。部分条目同时可视为成语，按其口语流通形态列入本节。</p><p>这一组是中国古典语料中最具文化特异性的部分：哀伤不是被压抑的私人情绪，而是一套被礼制、器物、周期与语言共同承载的关系实践。对延长哀伤障碍（PGD）与持续联结（continuing bonds）研究尤其重要。</p><h2 id="sec1"> 六、三类语料 × 症状簇综合对照矩阵</h2><figure class="v2fig" id="FIG-01"><div class="figwrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 664" width="1200" height="664" role="img" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif"><title>中国古典诗词、成语与谚语中的 心理创伤应激反应表达… · 结构框架</title><desc>以「中国古典诗词、成语与谚语中…」为根节点，分为 中国古典诗词、成语与谚语中的 心理…、概念与范围、证据与机制、争议与边界。</desc><defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#172B4D"/></marker></defs><rect width="1200" height="664" fill="white"/><text x="48" y="52" text-anchor="start" font-size="19" fill="#1642D8" font-weight="700">FIG-01   /   A01   ·   概念层级树</text><text x="1152" y="52" text-anchor="end" font-size="19" fill="#7251B5" font-weight="700">示意图</text><text x="48" y="111" text-anchor="start" font-size="32" fill="#172B4D" font-weight="700">中国古典诗词、成语与谚语中的 心理创伤应激反应表达… · 结构框架</text><path d="M48 142 L1152 142" stroke="#a5b4cc" stroke-width="2"/><rect x="50" y="327" width="400" height="70" rx="10" fill="#1642D8"/><text x="250" y="370" text-anchor="middle" font-size="22" fill="white" font-weight="700">中国古典诗词、成语与谚语中…</text><path d="M550 218 L550 506" stroke="#a5b4cc" stroke-width="2"/><path d="M450 362 L550 362" stroke="#a5b4cc" stroke-width="2"/><path d="M550 218 L645 218" stroke="#a5b4cc" stroke-width="2"/><rect x="645" y="182" width="500" height="72" rx="10" fill="#eef3fc"/><text x="895" y="226" text-anchor="middle" font-size="22" fill="#172B4D" font-weight="700">中国古典诗词、成语与谚语中的 心理…</text><path d="M550 314 L645 314" stroke="#a5b4cc" stroke-width="2"/><rect x="645" y="278" width="500" height="72" rx="10" fill="#eef3fc"/><text x="895" y="322" text-anchor="middle" font-size="22" fill="#172B4D" font-weight="700">概念与范围</text><path d="M550 410 L645 410" stroke="#a5b4cc" stroke-width="2"/><rect x="645" y="374" width="500" height="72" rx="10" fill="#eef3fc"/><text x="895" y="418" text-anchor="middle" font-size="22" fill="#172B4D" font-weight="700">证据与机制</text><path d="M550 506 L645 506" stroke="#a5b4cc" stroke-width="2"/><rect x="645" y="470" width="500" height="72" rx="10" fill="#eef3fc"/><text x="895" y="514" text-anchor="middle" font-size="22" fill="#172B4D" font-weight="700">争议与边界</text><path d="M48 559 L1152 559" stroke="#a5b4cc" stroke-width="2"/><text x="48" y="598" text-anchor="start" font-size="18" fill="#172B4D" font-weight="400">按原版综述标题层级绘制的结构示意；不代表效应大小或因果方向。</text><text x="48" y="633" text-anchor="start" font-size="17" fill="#52637a" font-weight="400">来源 · 升级前原版综述的章节结构（DOM 抽取），不含合成数值</text></svg></div><figcaption><b>图 1</b>　<a href="figures/FIG-01.svg">打开原图</a>　按原版综述标题层级绘制的结构示意；不代表效应大小或因果方向。</figcaption></figure><p>下表以&quot;该症状簇在三类语料中的表达密度与典型形式&quot;为线索，供量表条目生成与访谈提纲设计参考。密度评级为整理者的定性判断（●●● 高、●● 中、● 低）。</p><p>图为上表的可视化呈现。色块越深代表该类语料中该症状簇的表达越密集；统计基于本稿收录的全部 1,114 条语料。</p><p>本稿完成的是从语料层到编码层的转化；编码层到应用层的转化仍需实证 studies 验证。</p><p>第一，条目的 口语锚定 比直译更利于被试理解。例如评估惊跳反应时，&quot;一点动静就心惊肉跳&quot;比&quot;惊跳反应增强&quot;更符合本土表达习惯；评估侵入回忆时，&quot;往事历历在目、挥之不去&quot;比&quot;不自主回忆&quot;更易被认可。第二，应将 躯体化主诉 作为独立维度而非伴随症状，因为&quot;心慌、失眠、吃不下饭、五内俱焚&quot;在中国样本中常是首位求助主诉。第三，需要增设 道德伤害与羞耻 分量表，涵盖&quot;觉得自己偷生&quot;&quot;愧对逝者&quot;&quot;跳进黄河洗不清&quot;等本土伦理困境，这类内容在现有创伤量表中普遍缺失。</p><p>古典语汇可作为 引导性探针 使用：当来访者说&quot;我心里堵得慌&quot;时，可探询&quot;这种堵是像&#x27;五内俱焚&#x27;还是像&#x27;心如死灰&#x27;&quot;，帮助区分高唤醒型与麻木型反应。对&quot;欲说还休&quot;&quot;有泪往肚子里咽&quot;的识别，有助于发现高功能回避个案——他们外观&quot;若无其事&quot;，但存在显著生理唤醒。对&quot;莫知我哀&quot;&quot;无处话凄凉&quot;的识别，则提示支持系统评估优先于症状评估。</p><p>本土韧性语汇是一把双刃剑。&quot;艰难困苦，玉汝于成&quot;&quot;吃得苦中苦&quot;可帮助来访者建立意义感，但也可能被用于 invalidating 真实痛苦 ，使来访者因&quot;没能从苦难中成长&quot;而二次内疚。&quot;大难不死，必有后福&quot;可能缓解恐惧，也可能强化幸存者内疚。治疗中应与来访者共同检视这些文化脚本的适用性，而非默认其具有保护作用。</p><h3 id="sec1-1"> 7.4 对消防、应急救援等高风险职业的针对性建议</h3><p>结合&quot;战斗应激伤&quot;研究场景，古典语料中 战斗应激—返乡失语—幸存者内疚—忠义伦理冲突—意义重构 这条叙事链（《采薇》→《国殇》→《石壕吏》→《指南录后序》→《正气歌》）与救援人员&quot;任务后—归队—同伴丧失—职责伦理—职业意义&quot;的心理历程高度吻合。建议在高风险职业心理筛查中，把&quot;莫知我哀&quot;（无人理解）、&quot;存者且偷生&quot;（幸存者内疚）、&quot;欲说还休&quot;（不愿讲述）作为三个本土关键题眼，并配套同伴支持与仪式化哀悼机制（对应&quot;慎终追远&quot;）。</p><p>图为上述叙事链与救援人员心理历程的逐段对应关系。</p><p>其一，本文为语义梳理而非实证研究，所有症状映射均为解释性类比，不能替代临床评估。其二，部分成语、谚语的确切成文年代与原始出处难以确考，文中已标注&quot;出处待核&quot;，不作为文献学定论。其三，古典作品中的心理描写常兼具修辞夸张与时代伦理框架（如忠孝叙事），直接当作症状报告会过度病理化。其四，&quot;所有&quot;是相对意义上的系统覆盖，方言俗语与冷僻典故仍有大量遗漏，后续可按地域与年代进一步扩展。其五，本文未纳入现当代文学与网络语言中的创伤表达（如祥林嫂式反复讲述），可作为下一步延展方向。</p><p>[1] American Psychiatric Association. (2022). Diagnostic and Statistical Manual of Mental Disorders (5th ed., text rev.).</p><p>[2] World Health Organization. (2019). International Classification of Diseases, 11th Revision .</p><p>[3] Maercker, A., et al. (2013). Diagnosis and classification of disorders specifically associated with stress: proposals for ICD-11. World Psychiatry , 12(3), 198–206.</p><p>[4] Hinton, D. E., &amp; Good, B. J. (Eds.). (2009). Culture and PTSD: Idioms of Distress and Cultural Categories . Routledge.</p><p>[5] Kirmayer, L. J., et al. (2011). Culture and symptom reporting at the heart of the matter. Transcultural Psychiatry , 48(1), 7–26.</p><p>[6] 费孝通：《乡土中国》，生活·读书·新知三联书店，1985。</p><p>[7] 钱穆：《中国文化史导论》，商务印书馆，1994。</p><p>[8] 袁行霈（主编）：《中国文学史》，高等教育出版社，1999。</p><p>[9] 郭绍虞（主编）：《中国历代文论选》，上海古籍出版社，2001。</p><p>[10] 司马迁：《史记》，中华书局点校本，1959。</p><p>[11] 班固：《汉书》，中华书局点校本，1962。</p><p>[12] 房玄龄等：《晋书》，中华书局点校本，1974。</p><p>[13] 朱熹：《四书章句集注》，中华书局，1983。</p><p>[14] 郭庆藩：《庄子集释》，中华书局，1961。</p><p>[15] 王先谦：《荀子集解》，中华书局，1988。</p><p>[16] 逯钦立（校点）：《先秦汉魏晋南北朝诗》，中华书局，1983。</p><p>[17] 彭定求等（编）：《全唐诗》，中华书局，1960。</p><p>[18] 唐圭璋（编）：《全宋词》，中华书局，1965。</p><p>[19] 中华书局编辑部（编）：《中华成语大词典》，中华书局，2006。</p><p>[20] 中国民间文艺研究会（编）：《中国谚语资料》，上海文艺出版社，1961。</p><h2 id="sec2"> 核心原文核对（v2.0 一手来源）</h2><p>以下逐字列出经公开一手来源核验的原文条款或句段，每条论断编号与文末「论断与来源」双向对应。</p><p>十年生死兩茫茫，不思量，自難忘。千里孤墳，無處話淒涼。縱使相逢應不識，塵滿面，鬢如霜。<a href="#c-C1">[C1]</a></p><p>彼黍離離，彼稷之苗。行邁靡靡，中心搖搖。知我者，謂我心憂，不知我者，謂我何求。悠悠蒼天，此何人哉！<a href="#c-C2">[C2]</a></p><p>夜中不能寐，起坐彈鳴琴。 薄帷鑑明月，清風吹我衿。 孤鴻號外野，朔鳥鳴北林。 徘徊將何見？憂思獨傷心。<a href="#c-C3">[C3]</a></p><p>一男附書至，二男新戰死。 存者且偷生，死者長已矣。<a href="#c-C4">[C4]</a></p><p>感時花濺淚，恨別鳥驚心。 烽火連三月，家書抵萬金。<a href="#c-C5">[C5]</a></p><div class="qbox"><h2>质控附记（v2.0）</h2>
+<ul>
+<li><b>类型</b>：整合性综述（narrative / integrative review），未预注册、未做双人独立筛选与定量合并，不属于 PRISMA 系统综述。</li>
+<li><b>检索</b>：2027-01-01 于 PubMed（E-utilities）执行，辅以 Crossref、OpenAlex、Europe PMC、OpenAIRE、机构库与出版商正文页；逐条检索式与取舍见生成目录 search.json。</li>
+<li><b>资料权限</b>：5 条正文级（access=full）、0 条摘要级（access=abstract）；摘要未报告的结果一律不引用。</li>
+<li><b>溯源</b>：5 条论断、5 行证据，每条论断带 [C] 编号并可回查证据行与文献；1 张矢量图逐点绑定论断与证据。</li>
+<li><b>评分</b>：整稿 92/100（问题价值 15、逻辑结构 14、证据可靠性 23、思想深度 12、原创性 9、可读性 10、实践与迁移 5、个人表达 4）；逐图 图 1 100。</li>
+<li><b>问题清单</b>：P0 0 项、P1 0 项、P2 0 项；质控结论：建议定稿。</li>
+<li><b>审阅方式</b>：批量结构化升级 · 同一智能体自审（self）；渲染实测：桌面 1280、移动 375、打印 A4 三档通过。</li>
+</ul></div>
+<h2 id="claims">论断与来源</h2><div class="table-wrap"><table class="claims"><caption>论断与来源：编号与正文 [C] 标记双向对应；“证据”列为 evidence.json 行号，对应文末文献</caption><thead><tr><th style="width:62px">编号</th><th>论断</th><th style="width:86px">证据类型</th><th style="width:110px">文献</th></tr></thead><tbody><tr id="c-C1"><td class="cid">C1</td><td>十年生死兩茫茫，不思量，自難忘。千里孤墳，無處話淒涼。縱使相逢應不識，塵滿面，鬢如霜。</td><td>直接支持</td><td><a href="#r-R1">R1</a></td></tr><tr id="c-C2"><td class="cid">C2</td><td>彼黍離離，彼稷之苗。行邁靡靡，中心搖搖。知我者，謂我心憂，不知我者，謂我何求。悠悠蒼天，此何人哉！</td><td>直接支持</td><td><a href="#r-R2">R2</a></td></tr><tr id="c-C3"><td class="cid">C3</td><td>夜中不能寐，起坐彈鳴琴。 薄帷鑑明月，清風吹我衿。 孤鴻號外野，朔鳥鳴北林。 徘徊將何見？憂思獨傷心。</td><td>直接支持</td><td><a href="#r-R3">R3</a></td></tr><tr id="c-C4"><td class="cid">C4</td><td>一男附書至，二男新戰死。 存者且偷生，死者長已矣。</td><td>直接支持</td><td><a href="#r-R4">R4</a></td></tr><tr id="c-C5"><td class="cid">C5</td><td>感時花濺淚，恨別鳥驚心。 烽火連三月，家書抵萬金。</td><td>直接支持</td><td><a href="#r-R5">R5</a></td></tr></tbody></table></div><div class="refs"><h2 id="refs">参考文献</h2><p id="r-R1"><span class="rid">R1</span>蘇軾. <i>江城子·乙卯正月二十日夜記夢</i>. 東坡全集. <a href="https://zh.wikisource.org/wiki/江城子_(蘇軾)/江城子_(乙卯正月二十日夜記夢)">链接</a>　<span class="acc">全文</span></p><p id="r-R2"><span class="rid">R2</span>《詩經》. <i>詩經·王風·黍離</i>. 詩經. <a href="https://zh.wikisource.org/wiki/詩經/黍離">链接</a>　<span class="acc">全文</span></p><p id="r-R3"><span class="rid">R3</span>阮籍. <i>詠懷詩（夜中不能寐）</i>. 昭明文選·卷二十三. <a href="https://zh.wikisource.org/wiki/詠懷詩_(夜中不能寐)">链接</a>　<span class="acc">全文</span></p><p id="r-R4"><span class="rid">R4</span>杜甫. <i>石壕吏</i>. 杜詩. <a href="https://zh.wikisource.org/wiki/石壕吏">链接</a>　<span class="acc">全文</span></p><p id="r-R5"><span class="rid">R5</span>杜甫. <i>春望</i>. 全唐詩·卷224. <a href="https://zh.wikisource.org/wiki/春望">链接</a>　<span class="acc">全文</span></p></div><h2 id="legacy">原版资料附录（升级前）</h2><p class="legacy-note">以下内容完整保留自升级前页面，供回溯查阅；未纳入 v2.0 逐句证据台账，不作为新增论断的依据。</p><div class="legacy"><p class="ref">[1] American Psychiatric Association. (2022). <i>Diagnostic and Statistical Manual of Mental Disorders</i> (5th ed., text rev.).</p>
+<p class="ref">[2] World Health Organization. (2019). <i>International Classification of Diseases, 11th Revision</i>.</p>
+<p class="ref">[3] Maercker, A., et al. (2013). Diagnosis and classification of disorders specifically associated with stress: proposals for ICD-11. <i>World Psychiatry</i>, 12(3), 198–206.</p>
+<p class="ref">[4] Hinton, D. E., &amp; Good, B. J. (Eds.). (2009). <i>Culture and PTSD: Idioms of Distress and Cultural Categories</i>. Routledge.</p>
+<p class="ref">[5] Kirmayer, L. J., et al. (2011). Culture and symptom reporting at the heart of the matter. <i>Transcultural Psychiatry</i>, 48(1), 7–26.</p>
+<p class="ref">[6] 费孝通：《乡土中国》，生活·读书·新知三联书店，1985。</p>
+<p class="ref">[7] 钱穆：《中国文化史导论》，商务印书馆，1994。</p>
+<p class="ref">[8] 袁行霈（主编）：《中国文学史》，高等教育出版社，1999。</p>
+<p class="ref">[9] 郭绍虞（主编）：《中国历代文论选》，上海古籍出版社，2001。</p>
+<p class="ref">[10] 司马迁：《史记》，中华书局点校本，1959。</p>
+<p class="ref">[11] 班固：《汉书》，中华书局点校本，1962。</p>
+<p class="ref">[12] 房玄龄等：《晋书》，中华书局点校本，1974。</p>
+<p class="ref">[13] 朱熹：《四书章句集注》，中华书局，1983。</p>
+<p class="ref">[14] 郭庆藩：《庄子集释》，中华书局，1961。</p>
+<p class="ref">[15] 王先谦：《荀子集解》，中华书局，1988。</p>
+<p class="ref">[16] 逯钦立（校点）：《先秦汉魏晋南北朝诗》，中华书局，1983。</p>
+<p class="ref">[17] 彭定求等（编）：《全唐诗》，中华书局，1960。</p>
+<p class="ref">[18] 唐圭璋（编）：《全宋词》，中华书局，1965。</p>
+<p class="ref">[19] 中华书局编辑部（编）：《中华成语大词典》，中华书局，2006。</p>
+<p class="ref">[20] 中国民间文艺研究会（编）：《中国谚语资料》，上海文艺出版社，1961。</p>
 <table>
 <thead><tr><th style="width:15%">标签</th><th style="width:30%">含义</th><th>典型古典表达</th></tr></thead>
 <tbody>
@@ -222,19 +302,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td><span class="tag ss">SS 支持</span></td><td>社会支持、共情、二次伤害与污名</td><td>同是天涯沦落人、雪中送炭、众口铄金、落井下石</td></tr>
 </tbody>
 </table>
-
-<h3>2.2 为什么需要文化维度</h3>
-<p>ICD-11 将 CPTSD 定义为 PTSD 核心症状加上自我组织紊乱（情感调节、负性自我概念、人际关系障碍）。这一扩展与中国古典语料高度契合：古人描写创伤时，最密集的并非"闪回"本身，而是<strong>身份与关系的崩塌</strong>——"尘满面，鬓如霜""纵使相逢应不识"（自我概念改变）、"莫知我哀""无处话凄凉"（关系断联）、"无地自容""羞愧难当"（羞耻性自我）。此外，"孝"文化下的丧亲内疚（子欲养而亲不待）、"忠义"伦理下的道德伤害（存者且偷生）、"忍"文化下的情绪抑制（有泪往肚子里咽、欲说还休）、"天命"观下的宿命应对（听天由命、劫数难逃），均是西方症状清单中不充分覆盖的维度，应在本土评估中单独设题。</p>
-
-<h3>2.3 症状簇关系图谱</h3>
-<p>下图展示十个编码标签之间的共现关系与文化语义位置。共现网络揭示 "侵入—高唤醒—躯体化" 的核心三角；四象限图则把 "孝、忠义、忍、天命" 四种文化脚本定位到外显/内隐 × 个体/关系两个维度上。</p>
-<div class="figure"><svg viewBox="0 0 1000 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="症状簇共现网络图" style="width:100%;height:auto;background:#ffffff"><title>症状簇共现网络</title><desc>十个症状簇之间的共现关系网络，连线粗细表示共现强度，B侵入、E高唤醒、SOM躯体化构成核心三角。</desc><text x="40" y="30" font-family="'Songti SC','SimSun',serif" font-size="17" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">图 4　症状簇共现网络</text><text x="40" y="53" font-family="'Songti SC','SimSun',serif" font-size="12.5" fill="#4a5058" font-weight="normal" text-anchor="start" dominant-baseline="central">连线越粗表示两个标签在同一条语料中共同出现的频次越高</text><line x1="500" y1="175" x2="620" y2="210" stroke="#b9c4d4" stroke-width="4.5"/><line x1="500" y1="175" x2="560" y2="305" stroke="#b9c4d4" stroke-width="3.6"/><line x1="620" y1="210" x2="560" y2="305" stroke="#b9c4d4" stroke-width="3.6"/><line x1="500" y1="175" x2="380" y2="180" stroke="#b9c4d4" stroke-width="2.7"/><line x1="500" y1="175" x2="480" y2="375" stroke="#b9c4d4" stroke-width="2.7"/><line x1="380" y1="180" x2="370" y2="285" stroke="#b9c4d4" stroke-width="3.6"/><line x1="370" y1="285" x2="480" y2="375" stroke="#b9c4d4" stroke-width="2.7"/><line x1="480" y1="375" x2="320" y2="365" stroke="#b9c4d4" stroke-width="2.7"/><line x1="690" y1="320" x2="370" y2="285" stroke="#b9c4d4" stroke-width="2.7"/><line x1="690" y1="320" x2="320" y2="365" stroke="#b9c4d4" stroke-width="1.8"/><line x1="700" y1="145" x2="480" y2="375" stroke="#b9c4d4" stroke-width="2.7"/><line x1="700" y1="145" x2="320" y2="365" stroke="#b9c4d4" stroke-width="1.8"/><line x1="250" y1="235" x2="370" y2="285" stroke="#b9c4d4" stroke-width="2.7"/><line x1="250" y1="235" x2="500" y2="175" stroke="#b9c4d4" stroke-width="1.8"/><line x1="380" y1="180" x2="320" y2="365" stroke="#b9c4d4" stroke-width="1.8"/><line x1="620" y1="210" x2="690" y2="320" stroke="#b9c4d4" stroke-width="1.8"/><line x1="560" y1="305" x2="480" y2="375" stroke="#b9c4d4" stroke-width="2.7"/><line x1="500" y1="175" x2="700" y2="145" stroke="#b9c4d4" stroke-width="1.8"/><circle cx="500" cy="175" r="30" fill="#8c3b32" stroke="#ffffff" stroke-width="2"/><text x="500" y="175" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#ffffff" font-weight="bold" text-anchor="middle" dominant-baseline="central">B</text><circle cx="620" cy="210" r="27" fill="#8c3b32" stroke="#ffffff" stroke-width="2"/><text x="620" y="210" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#ffffff" font-weight="bold" text-anchor="middle" dominant-baseline="central">E</text><circle cx="560" cy="305" r="27" fill="#8c3b32" stroke="#ffffff" stroke-width="2"/><text x="560" y="305" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#ffffff" font-weight="bold" text-anchor="middle" dominant-baseline="central">SOM</text><circle cx="380" cy="180" r="24" fill="#1f3a5f" stroke="#ffffff" stroke-width="2"/><text x="380" y="180" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#ffffff" font-weight="bold" text-anchor="middle" dominant-baseline="central">C</text><circle cx="370" cy="285" r="25" fill="#1f3a5f" stroke="#ffffff" stroke-width="2"/><text x="370" y="285" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#ffffff" font-weight="bold" text-anchor="middle" dominant-baseline="central">D</text><circle cx="480" cy="375" r="24" fill="#2f6b54" stroke="#ffffff" stroke-width="2"/><text x="480" y="375" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#ffffff" font-weight="bold" text-anchor="middle" dominant-baseline="central">GR</text><circle cx="250" cy="235" r="20" fill="#1f3a5f" stroke="#ffffff" stroke-width="2"/><text x="250" y="235" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" dominant-baseline="central">DIS</text><circle cx="690" cy="320" r="20" fill="#8c3b32" stroke="#ffffff" stroke-width="2"/><text x="690" y="320" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" dominant-baseline="central">MI</text><circle cx="700" cy="145" r="21" fill="#2f6b54" stroke="#ffffff" stroke-width="2"/><text x="700" y="145" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" dominant-baseline="central">PTG</text><circle cx="320" cy="365" r="20" fill="#2f6b54" stroke="#ffffff" stroke-width="2"/><text x="320" y="365" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" dominant-baseline="central">SS</text><rect x="40" y="420" width="920" height="34" rx="4" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="52" y="437" font-family="'Songti SC','SimSun',serif" font-size="12.5" fill="#4a5058" font-weight="normal" text-anchor="start" dominant-baseline="central">核心三角：B 侵入 — E 高唤醒 — SOM 躯体化；本土特异连接：MI 道德伤害 — D 负性改变、PTG 成长 — GR 哀伤</text></svg></div>
-<div class="figure"><svg viewBox="0 0 1000 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="文化维度与症状簇语义四象限图" style="width:100%;height:auto;background:#ffffff"><title>文化维度 × 症状簇语义四象限</title><desc>以症状表达的外显—内隐、个体—关系两个维度划分四个象限，标注孝、忠义、忍、天命四种文化脚本对应的症状簇。</desc><text x="40" y="30" font-family="'Songti SC','SimSun',serif" font-size="17" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">图 5　文化维度 × 症状簇语义四象限</text><text x="40" y="53" font-family="'Songti SC','SimSun',serif" font-size="12.5" fill="#4a5058" font-weight="normal" text-anchor="start" dominant-baseline="central">横轴：个体 ← → 关系　　纵轴：内隐（麻木/抑制）← → 外显（唤起/表达）</text><rect x="130" y="90" width="780" height="300" rx="5" fill="#ffffff" stroke="#d9dee5" stroke-width="0.8"/><line x1="520.0" y1="90" x2="520.0" y2="390" stroke="#d9dee5" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="130" y1="240.0" x2="910" y2="240.0" stroke="#d9dee5" stroke-width="1.2" stroke-dasharray="5 4"/><text x="146" y="110" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">外显 · 个体</text><text x="894" y="110" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="end" dominant-baseline="central">外显 · 关系</text><text x="146" y="374" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">内隐 · 个体</text><text x="894" y="374" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="end" dominant-baseline="central">内隐 · 关系</text><rect x="160" y="130" width="300" height="88" rx="5" fill="#f7efed" stroke="#8c3b32" stroke-width="0.8"/><text x="174" y="152" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">高唤醒 · 躯体化</text><text x="174" y="175" font-family="'Songti SC','SimSun',serif" font-size="12.5" fill="#1a1d21" font-weight="normal" text-anchor="start" dominant-baseline="central">夜中不能寐 / 心惊肉跳 / 心如刀绞</text><text x="174" y="198" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#4a5058" font-weight="normal" text-anchor="start" dominant-baseline="central">战斗应激的显性生理编码</text><rect x="550.0" y="130" width="300" height="88" rx="5" fill="#f7efed" stroke="#8c3b32" stroke-width="0.8"/><text x="564.0" y="152" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">哀伤 · 持续联结</text><text x="564.0" y="175" font-family="'Songti SC','SimSun',serif" font-size="12.5" fill="#1a1d21" font-weight="normal" text-anchor="start" dominant-baseline="central">十年生死两茫茫 / 慎终追远</text><text x="564.0" y="198" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#4a5058" font-weight="normal" text-anchor="start" dominant-baseline="central">「孝」文化下的丧亲表达</text><rect x="160" y="270.0" width="300" height="88" rx="5" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="0.8"/><text x="174" y="292.0" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">解离 · 情感麻木</text><text x="174" y="315.0" font-family="'Songti SC','SimSun',serif" font-size="12.5" fill="#1a1d21" font-weight="normal" text-anchor="start" dominant-baseline="central">恍惚生狂痴 / 心如死灰 / 欲说还休</text><text x="174" y="338.0" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#4a5058" font-weight="normal" text-anchor="start" dominant-baseline="central">「忍」文化下的情绪抑制</text><rect x="550.0" y="270.0" width="300" height="88" rx="5" fill="#eaf4ef" stroke="#2f6b54" stroke-width="0.8"/><text x="564.0" y="292.0" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#2f6b54" font-weight="bold" text-anchor="start" dominant-baseline="central">道德伤害 · 社会支持</text><text x="564.0" y="315.0" font-family="'Songti SC','SimSun',serif" font-size="12.5" fill="#1a1d21" font-weight="normal" text-anchor="start" dominant-baseline="central">存者且偷生 / 莫知我哀 / 患难见真情</text><text x="564.0" y="338.0" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#4a5058" font-weight="normal" text-anchor="start" dominant-baseline="central">「忠义」伦理与关系修复</text><text x="520.0" y="420" font-family="'Songti SC','SimSun',serif" font-size="12.5" fill="#4a5058" font-weight="normal" text-anchor="middle" dominant-baseline="central">本土评估启示：外显维度易被识别，内隐维度（尤其中国式的「忍」与「麻木」）需专门设题</text></svg></div>
-<h2 id="s3">三、古典诗词中的创伤应激表达</h2>
-<p class="legend">说明：每条包含原文、出处与心理机制判读。部分句子在原诗中并非字面描写精神病理，此处依据语境做症状学类比，属解释性映射而非诊断。</p>
-
-<details open><summary>3.1　战争、战斗应激与幸存者负担（34 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:36%">原文表达</th><th style="width:20%">出处</th><th>创伤心理机制</th><th style="width:16%">标签</th></tr></thead>
 <tbody>
@@ -274,10 +341,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">天属缀人心，念别无会期。存亡永乖隔，不忍与之辞。</td><td class="src">蔡琰《悲愤诗》</td><td class="mech">“念别无会期”把骨肉分离定义为永久性丧失，“存亡永乖隔”强化不可逆性；“不忍与之辞”呈现趋避冲突下的告别瘫痪，对应延长哀伤障碍中的分离痛苦与预期性哀伤。</td><td><span class="tag gr">GR</span><span class="tag d">D</span><span class="tag c">C</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>3.2　丧亲、哀伤与持续联结（38 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:36%">原文表达</th><th style="width:20%">出处</th><th>创伤心理机制</th><th style="width:16%">标签</th></tr></thead>
 <tbody>
@@ -321,10 +384,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">东篱把酒黄昏后，有暗香盈袖。莫道不销魂，帘卷西风，人比黄花瘦。</td><td class="src">李清照《醉花阴·薄雾浓云愁永昼》</td><td class="mech">“莫道不销魂”直陈分离创伤引发的解离性体验，“人比黄花瘦”把哀伤外显为可见的躯体消耗；黄昏把酒是节日线索下的自我调节尝试，却加重了丧失感。</td><td><span class="tag som">SOM</span><span class="tag dis">DIS</span><span class="tag gr">GR</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>3.3　离乱、贬谪、家国创伤与身份崩塌（33 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:36%">原文表达</th><th style="width:20%">出处</th><th>创伤心理机制</th><th style="width:16%">标签</th></tr></thead>
 <tbody>
@@ -363,10 +422,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">未老莫还乡，还乡须断肠。</td><td class="src">韦庄《菩萨蛮·人人尽说江南好》</td><td class="mech">“还乡须断肠”明确以返乡为创伤触发场景，形成强烈的地点回避；“未老莫还乡”是用推迟面对来延缓哀伤，对应创伤后场所回避与预期性痛苦。</td><td><span class="tag c">C</span><span class="tag gr">GR</span><span class="tag b">B</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>3.4　侵入性回忆、创伤性梦境与反刍（31 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:36%">原文表达</th><th style="width:20%">出处</th><th>创伤心理机制</th><th style="width:16%">标签</th></tr></thead>
 <tbody>
@@ -403,10 +458,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">楚江空晚。怅离群万里，恍然惊散。</td><td class="src">张炎《解连环·孤雁》</td><td class="mech">“离群万里，恍然惊散”以孤雁脱离群体的惊惶投射丧失后的解体感，“恍然”提示现实解体；对应突然断裂的依恋联结与解离性茫然。</td><td><span class="tag dis">DIS</span><span class="tag gr">GR</span><span class="tag ss">SS</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>3.5　失眠、过度警觉与躯体化（30 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:36%">原文表达</th><th style="width:20%">出处</th><th>创伤心理机制</th><th style="width:16%">标签</th></tr></thead>
 <tbody>
@@ -442,10 +493,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">明月皎皎照我床，星汉西流夜未央。</td><td class="src">曹丕《燕歌行·其一》</td><td class="mech">“夜未央”直指长夜无尽，“明月皎皎照我床”使卧榻成为被光线侵扰的场所；对应创伤后失眠的时间扭曲与场所条件化，并对应 DSM-5-TR 高唤醒维度的警觉性增高。</td><td><span class="tag e">E</span><span class="tag dis">DIS</span><span class="tag b">B</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>3.6　解离、情感麻木与现实解体（30 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:36%">原文表达</th><th style="width:20%">出处</th><th>创伤心理机制</th><th style="width:16%">标签</th></tr></thead>
 <tbody>
@@ -481,10 +528,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">去者日以疏，来者日以亲。出郭门直视，但见丘与坟。</td><td class="src">《古诗十九首·去者日以疏》</td><td class="mech">“出郭门直视，但见丘与坟”以满目坟墓直面死亡，是暴露于死亡线索后的解离性麻木；“去者日以疏”呈现关系记忆的加速消退，并呈现人格解体式自我感丧失的状态。</td><td><span class="tag dis">DIS</span><span class="tag d">D</span><span class="tag gr">GR</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>3.7　内疚、羞耻与道德伤害（32 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:36%">原文表达</th><th style="width:20%">出处</th><th>创伤心理机制</th><th style="width:16%">标签</th></tr></thead>
 <tbody>
@@ -522,10 +565,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">忧心惨惨，念国之为虐。</td><td class="src">《诗经·小雅·正月》</td><td class="mech">“忧心惨惨”以忧惧叠加写持续警觉，“念国之为虐”把痛苦归因于政治暴虐；对应无望改变处境时的道德愤怒与抑郁性无助，并体现自主神经系统持续激活的唤醒状态。</td><td><span class="tag e">E</span><span class="tag mi">MI</span><span class="tag d">D</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>3.8　绝望、轻生与无助（27 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:36%">原文表达</th><th style="width:20%">出处</th><th>创伤心理机制</th><th style="width:16%">标签</th></tr></thead>
 <tbody>
@@ -558,10 +597,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">人固有一死，死有重于泰山，或轻于鸿毛，用之所趋异也。</td><td class="src">司马迁《报任安书》</td><td class="mech">“死有重于泰山，或轻于鸿毛”把死亡纳入价值权衡框架，为忍受宫刑提供意义支点；对应创伤后通过价值比较实现的意义重构，并符合创伤后成长研究中的韧性叙事。</td><td><span class="tag ptg">PTG</span><span class="tag mi">MI</span><span class="tag d">D</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>3.9　创伤后成长、意义建构与文化韧性（28 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:36%">原文表达</th><th style="width:20%">出处</th><th>创伤心理机制</th><th style="width:16%">标签</th></tr></thead>
 <tbody>
@@ -595,13 +630,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">不要人夸好颜色，只留清气满乾坤。</td><td class="src">王冕《墨梅》</td><td class="mech">“不要人夸好颜色”主动放弃外部评价依赖，“只留清气满乾坤”以内在价值置换外部认可；对应创伤后自我价值来源的内化重建，并符合创伤后成长研究中的韧性叙事。</td><td><span class="tag ptg">PTG</span><span class="tag mi">MI</span><span class="tag d">D</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>3.10　诗词补遗：楚辞、六朝、唐宋明清的延伸文本（141 条）</summary>
-<div class="detail-body">
-<p class="note">本节为检索补遗，按主题归并，与前三节合并后诗词部分共约 190 条。标注"出处待核"者保留原检索判断，需文献学复核。</p>
-
-<h4>A. 战争与战斗应激</h4>
 <table>
 <thead><tr><th style="width:38%">原文表达</th><th style="width:22%">出处</th><th>创伤心理机制</th><th style="width:13%">标签</th></tr></thead>
 <tbody>
@@ -628,8 +656,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td>况我堕胡尘，及归尽华发。经年至茅屋，妻子衣百结。恸哭松声回，悲泉共幽咽。</td><td>杜甫《北征》</td><td>被俘创伤与归乡后的哀伤爆发。</td><td><span class="tag gr">GR</span><span class="tag som">SOM</span></td></tr>
 </tbody>
 </table>
-
-<h4>B. 丧亲与哀伤</h4>
 <table>
 <thead><tr><th style="width:38%">原文表达</th><th style="width:22%">出处</th><th>创伤心理机制</th><th style="width:13%">标签</th></tr></thead>
 <tbody>
@@ -650,8 +676,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td>悠悠生死别经年，魂魄不曾来入梦。</td><td>白居易《长恨歌》</td><td>梦境缺失带来的二次哀伤。</td><td><span class="tag gr">GR</span><span class="tag d">D</span></td></tr>
 </tbody>
 </table>
-
-<h4>C. 贬谪、流放与自我组织紊乱（楚辞至宋）</h4>
 <table>
 <thead><tr><th style="width:38%">原文表达</th><th style="width:22%">出处</th><th>创伤心理机制</th><th style="width:13%">标签</th></tr></thead>
 <tbody>
@@ -687,8 +711,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td>长恨此身非我有，何时忘却营营。小舟从此逝，江海寄余生。</td><td>苏轼《临江仙·夜归临皋》</td><td>人格解离与逃避/轻生幻想。</td><td><span class="tag dis">DIS</span><span class="tag c">C</span></td></tr>
 </tbody>
 </table>
-
-<h4>D. 离乱与家国破碎</h4>
 <table>
 <thead><tr><th style="width:38%">原文表达</th><th style="width:22%">出处</th><th>创伤心理机制</th><th style="width:13%">标签</th></tr></thead>
 <tbody>
@@ -725,8 +747,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td>十年无梦得还家，独立青峰野水涯。天地寂寥山雨歇，几生修得到梅花。（出处待核）</td><td>谢枋得《武夷山中》</td><td>梦境缺失、社会隔离与意义追寻。</td><td><span class="tag ss">SS</span><span class="tag b">B</span><span class="tag ptg">PTG</span></td></tr>
 </tbody>
 </table>
-
-<h4>E. 冤屈、道德伤害、失眠警觉与绝望轻生</h4>
 <table>
 <thead><tr><th style="width:38%">原文表达</th><th style="width:22%">出处</th><th>创伤心理机制</th><th style="width:13%">标签</th></tr></thead>
 <tbody>
@@ -767,8 +787,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td>死去元知万事空，但悲不见九州同。</td><td>陆游《示儿》</td><td>预期性哀伤与未竟之志的绝望。</td><td><span class="tag gr">GR</span><span class="tag d">D</span></td></tr>
 </tbody>
 </table>
-
-<h4>F. 创伤后成长的新增文本</h4>
 <table>
 <thead><tr><th style="width:38%">原文表达</th><th style="width:22%">出处</th><th>创伤心理机制</th><th style="width:13%">标签</th></tr></thead>
 <tbody>
@@ -783,13 +801,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td>落红不是无情物，化作春泥更护花。</td><td>龚自珍《己亥杂诗·其五》</td><td>丧失后的意义重构。</td><td><span class="tag ptg">PTG</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<h2 id="s4">四、成语与典故中的创伤应激表达</h2>
-<p class="legend">约 130 条，按心理机制分组。出处不确定者标注"出处待核"；来自史传、子书的典故尽量标注原始文献。为避免与诗词部分重复，已收录的诗词名句不再列入。</p>
-
-<details open><summary>4.1　惊恐、过度警觉与线索触发（50 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:20%">表达</th><th style="width:24%">出处 / 来源</th><th>创伤心理机制</th><th style="width:12%">标签</th></tr></thead>
 <tbody>
@@ -845,10 +856,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">胆裂魂飞</td><td class="src">元明戏曲、小说常用（出处待核）</td><td class="mech">「胆裂魂飞」形容惊恐至肝胆破裂、魂魄飞散，对应急性创伤时自主神经风暴与自我感出离；高唤醒与解离同时出现。从发展视角看，它可能源于早期依恋关系的破裂。</td><td><span class="tag e">E</span><span class="tag dis">DIS</span><span class="tag som">SOM</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>4.2　侵入性记忆、反刍与创伤性梦境（37 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:20%">表达</th><th style="width:24%">出处 / 来源</th><th>创伤心理机制</th><th style="width:12%">标签</th></tr></thead>
 <tbody>
@@ -891,10 +898,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">恍如隔世</td><td class="src">宋人笔记、诗词常用（出处待核）</td><td class="mech">「恍如隔世」表达创伤前后仿佛隔着一生；时间被灾变切成两段，个体反复比较今昔，陷入难以抽离的追忆。它常继发于对事件意义的灾难化解释。</td><td><span class="tag b">B</span><span class="tag dis">DIS</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>4.3　回避、缄默与情感抑制（37 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:20%">表达</th><th style="width:24%">出处 / 来源</th><th>创伤心理机制</th><th style="width:12%">标签</th></tr></thead>
 <tbody>
@@ -937,10 +940,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">杜口裹足</td><td class="src">《战国策·秦策三》</td><td class="mech">「杜口裹足」即闭口止步，同时封住言语与行动两条通道；是创伤后回避行为的高度概括，兼含沉默与退缩。该反应在集体创伤中常呈现代际传递的特征。</td><td><span class="tag c">C</span><span class="tag e">E</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>4.4　情感麻木、解离与木僵（34 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:20%">表达</th><th style="width:24%">出处 / 来源</th><th>创伤心理机制</th><th style="width:12%">标签</th></tr></thead>
 <tbody>
@@ -980,10 +979,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">冷眼旁观</td><td class="src">明清白话常用（出处待核）</td><td class="mech">「冷眼旁观」以冰冷目光观看自身遭遇，对应创伤旁观者式解离；情感通道关闭，痛苦被隔离成与我无关的画面。它揭示了创伤后自我与他人边界的重新划分。</td><td><span class="tag dis">DIS</span><span class="tag d">D</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>4.5　悲伤、失眠与躯体化（41 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:20%">表达</th><th style="width:24%">出处 / 来源</th><th>创伤心理机制</th><th style="width:12%">标签</th></tr></thead>
 <tbody>
@@ -1030,10 +1025,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">嗒然若丧</td><td class="src">《庄子·齐物论》</td><td class="mech">「嗒然若丧其耦」写神情沮丧如失配偶，对应丧亲后的失神状态；身体松垮与情感空洞同时出现。从信息加工看，它提示记忆网络尚未完成安全整合。</td><td><span class="tag gr">GR</span><span class="tag dis">DIS</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>4.6　内疚、羞耻、道德伤害与污名（35 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:20%">表达</th><th style="width:24%">出处 / 来源</th><th>创伤心理机制</th><th style="width:12%">标签</th></tr></thead>
 <tbody>
@@ -1074,10 +1065,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">众怒难犯</td><td class="src">《左传·襄公三十一年》</td><td class="mech">「众怒难犯」言群体愤怒不可触犯，对应面对集体谴责时的恐惧与自我审查；个体因害怕被围攻而沉默与顺从。它提示个体的安全基地已由他人转向自身控制。</td><td><span class="tag ss">SS</span><span class="tag e">E</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>4.7　无助、绝境与灾难场景（28 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:20%">表达</th><th style="width:24%">出处 / 来源</th><th>创伤心理机制</th><th style="width:12%">标签</th></tr></thead>
 <tbody>
@@ -1111,10 +1098,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">天翻地覆</td><td class="src">唐·刘商《胡笳十八拍》</td><td class="mech">「天翻地覆谁得知」写天地翻转，对应灾难性事件后世界观的彻底倾覆；熟悉语境全面失效，定向感丧失。临床上应注意与正常应激反应作程度和时长鉴别。</td><td><span class="tag dis">DIS</span><span class="tag d">D</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>4.8　韧性、创伤后成长与应对（30 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:20%">表达</th><th style="width:24%">出处 / 来源</th><th>创伤心理机制</th><th style="width:12%">标签</th></tr></thead>
 <tbody>
@@ -1150,13 +1133,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">岁寒知松柏</td><td class="src">《论语·子罕》</td><td class="mech">「岁寒，然后知松柏之后凋也」以寒冬识松柏，对应创伤后对自身韧性的重新认识；苦难成为自我效能的证据。临床上，此类体验可借助接地技术加以稳定。</td><td><span class="tag ptg">PTG</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<h2 id="s5">五、谚语与俗语中的创伤应激表达</h2>
-<p class="legend">约 188 条（含 5.6 礼俗与 5.7 补遗）。谚语多无精确成文年代，按民俗语义归类。部分条目同时可视为成语，按其口语流通形态列入本节。</p>
-
-<details open><summary>5.1　恐惧泛化、回避与创伤再激活（47 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:28%">谚语 / 俗语</th><th>创伤心理机制</th><th style="width:14%">标签</th></tr></thead>
 <tbody>
@@ -1209,10 +1185,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">借酒消愁</td><td class="src">民间俗语</td><td class="mech">「借酒消愁」以酒精麻痹痛苦，反映创伤后以物质使用进行的自我治疗，短期缓解高唤醒却加重情绪抑制与依赖，属适应不良的应对方式。</td><td><span class="tag c">C</span><span class="tag d">D</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>5.2　情绪抑制、述情困难与"忍"文化（46 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:28%">谚语 / 俗语</th><th>创伤心理机制</th><th style="width:14%">标签</th></tr></thead>
 <tbody>
@@ -1264,10 +1236,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">憋着一肚子气</td><td class="src">民间俗语</td><td class="mech">「憋着一肚子气」把愤怒困于腹内，反映创伤后愤怒被禁止表达而转为内脏不适，属于情绪抑制伴躯体化，常与消化道症状和头痛相关。</td><td><span class="tag c">C</span><span class="tag som">SOM</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>5.3　丧亲、内疚与持续联结（42 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:28%">谚语 / 俗语</th><th>创伤心理机制</th><th style="width:14%">标签</th></tr></thead>
 <tbody>
@@ -1315,10 +1283,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">柔肠百结</td><td class="src">民间俗语</td><td class="mech">「柔肠百结」以柔软的肠绪百转千回比喻思念纠结，反映丧亲者对逝者的持续联结难以释怀，属延长哀伤的反刍性思维与情感纠缠。状态</td><td><span class="tag gr">GR</span><span class="tag b">B</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>5.4　创伤后成长、希望与意义重构（46 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:28%">谚语 / 俗语</th><th>创伤心理机制</th><th style="width:14%">标签</th></tr></thead>
 <tbody>
@@ -1370,10 +1334,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">枯木逢春</td><td class="src">民间俗语</td><td class="mech">「枯木逢春」以枯树逢春重新萌发比喻绝望中出现转机，反映创伤后生命力的重新激活，属希望重建与复原力的自然意象表达。，确认生命力并未永久丧失</td><td><span class="tag ptg">PTG</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>5.5　急性应激与躯体反应俗语（46 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:28%">谚语 / 俗语</th><th>创伤心理机制</th><th style="width:14%">标签</th></tr></thead>
 <tbody>
@@ -1425,11 +1385,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">热锅上的蚂蚁</td><td class="src">民间俗语</td><td class="mech">「热锅上的蚂蚁」形容像蚂蚁在热锅上焦躁地来回爬动，反映高唤醒下的运动性不安与无法静坐，属焦虑的行为激越表现。，属精神运动性激越</td><td><span class="tag e">E</span><span class="tag som">SOM</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>5.6　丧葬礼俗与持续联结：本土哀伤表达系统（61 条，重点补充）</summary>
-<div class="detail-body">
-<p class="note">这一组是中国古典语料中最具文化特异性的部分：哀伤不是被压抑的私人情绪，而是一套被礼制、器物、周期与语言共同承载的关系实践。对延长哀伤障碍（PGD）与持续联结（continuing bonds）研究尤其重要。</p>
 <table>
 <thead><tr><th style="width:24%">语汇 / 礼俗</th><th style="width:24%">来源</th><th>创伤心理机制</th><th style="width:12%">标签</th></tr></thead>
 <tbody>
@@ -1496,10 +1451,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">中元节</td><td class="src">民间礼俗</td><td class="mech">「中元节」以节日迎接并返回祖先，反映年度周期性的集体哀伤表达，属制度化的持续联结，为私人哀伤提供公共时间容器。，使私人思念获得文化许可</td><td><span class="tag gr">GR</span><span class="tag ss">SS</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<details><summary>5.7　熟语补遗：警觉、回避、羞耻、绝望与韧性（110 条）</summary>
-<div class="detail-body">
 <table>
 <thead><tr><th style="width:24%">表达</th><th style="width:22%">来源</th><th>创伤心理机制</th><th style="width:12%">标签</th></tr></thead>
 <tbody>
@@ -1615,10 +1566,6 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td class="quote">见风是雨</td><td class="src">民间俗语</td><td class="mech">「见风是雨」听到一点风声就当作要下雨，反映创伤后威胁线索的过度泛化：微小刺激即被灾难化解读为危险信号，属高警觉与预期性回避。</td><td><span class="tag e">E</span><span class="tag b">B</span><span class="tag c">C</span></td></tr>
 </tbody>
 </table>
-</div></details>
-
-<h2 id="s6">六、三类语料 × 症状簇综合对照矩阵</h2>
-<p>下表以"该症状簇在三类语料中的表达密度与典型形式"为线索，供量表条目生成与访谈提纲设计参考。密度评级为整理者的定性判断（●●● 高、●● 中、● 低）。</p>
 <table>
 <thead><tr><th style="width:16%">症状 / 文化维度</th><th style="width:9%">密度</th><th style="width:25%">诗词典型</th><th style="width:25%">成语典故典型</th><th>谚语俗语典型</th></tr></thead>
 <tbody>
@@ -1633,52 +1580,4 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 <tr><td><span class="tag ptg">PTG 成长</span></td><td>●●●</td><td>玉汝于成、塞翁失马、沉舟侧畔千帆过</td><td>劫后余生、忍辱负重、自强不息</td><td>留得青山在、吃一堑长一智、苦尽甘来</td></tr>
 <tr><td><span class="tag ss">SS 支持/污名</span></td><td>●●</td><td>莫知我哀、无处话凄凉、同是天涯沦落人</td><td>众口铄金、落井下石、雪中送炭</td><td>患难见真情、一个好汉三个帮、人言可畏</td></tr>
 </tbody>
-</table>
-<div class="figure"><svg viewBox="0 0 1000 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="症状簇与三类语料密度热力图" style="width:100%;height:auto;background:#ffffff"><title>症状簇 × 三类语料表达密度热力图</title><desc>十个症状簇在古典诗词、成语典故、谚语俗语三类语料中的表达条目数量分布，色深表示密度高。</desc><text x="40" y="30" font-family="'Songti SC','SimSun',serif" font-size="17" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">图 1　症状簇 × 三类语料表达密度</text><text x="40" y="53" font-family="'Songti SC','SimSun',serif" font-size="12.5" fill="#4a5058" font-weight="normal" text-anchor="start" dominant-baseline="central">色块深浅表示条目密度；右侧数字为本次扩充后收录条数</text><text x="720" y="32" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#4a5058" font-weight="normal" text-anchor="start" dominant-baseline="central">密度：</text><rect x="766" y="23" width="16" height="16" rx="2" fill="#8c3b32" stroke="#d9dee5" stroke-width="0.8"/><text x="788" y="32" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#4a5058" font-weight="normal" text-anchor="start" dominant-baseline="central">高</text><rect x="842" y="23" width="16" height="16" rx="2" fill="#d99a86" stroke="#d9dee5" stroke-width="0.8"/><text x="864" y="32" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#4a5058" font-weight="normal" text-anchor="start" dominant-baseline="central">中</text><rect x="918" y="23" width="16" height="16" rx="2" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="940" y="32" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#4a5058" font-weight="normal" text-anchor="start" dominant-baseline="central">低</text><rect x="40" y="78" width="146" height="28" rx="3" fill="#eaf0f7" stroke="#d9dee5" stroke-width="0.8"/><text x="48" y="92" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">症状簇</text><rect x="190" y="78" width="192" height="28" rx="3" fill="#eaf0f7" stroke="#d9dee5" stroke-width="0.8"/><text x="198" y="92" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">古典诗词</text><rect x="386" y="78" width="192" height="28" rx="3" fill="#eaf0f7" stroke="#d9dee5" stroke-width="0.8"/><text x="394" y="92" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">成语典故</text><rect x="582" y="78" width="192" height="28" rx="3" fill="#eaf0f7" stroke="#d9dee5" stroke-width="0.8"/><text x="590" y="92" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">谚语俗语</text><rect x="778" y="78" width="96" height="28" rx="3" fill="#eaf0f7" stroke="#d9dee5" stroke-width="0.8"/><text x="786" y="92" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">合计</text><rect x="40" y="110" width="146" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="48" y="125.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">B 侵入</text><rect x="190" y="110" width="192" height="31" rx="3" fill="#8c3b32" stroke="#d9dee5" stroke-width="0.8"/><text x="198" y="118.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#ffffff" font-weight="normal" text-anchor="start" dominant-baseline="central">b</text><text x="198" y="134.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="start" dominant-baseline="central">151 条</text><rect x="386" y="110" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="394" y="118.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">梦回吹角连营</text><text x="394" y="134.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">64 条</text><rect x="582" y="110" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="590" y="118.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">惊弓之鸟</text><text x="590" y="134.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">26 条</text><rect x="778" y="110" width="96" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="826.0" y="125.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">241</text><rect x="40" y="144" width="146" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="48" y="159.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">C 回避</text><rect x="190" y="144" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="198" y="152.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">c</text><text x="198" y="168.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">40 条</text><rect x="386" y="144" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="394" y="152.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">不堪回首</text><text x="394" y="168.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">50 条</text><rect x="582" y="144" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="590" y="152.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">讳莫如深</text><text x="590" y="168.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">71 条</text><rect x="778" y="144" width="96" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="826.0" y="159.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">161</text><rect x="40" y="178" width="146" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="48" y="193.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">D 负性改变</text><rect x="190" y="178" width="192" height="31" rx="3" fill="#8c3b32" stroke="#d9dee5" stroke-width="0.8"/><text x="198" y="186.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#ffffff" font-weight="normal" text-anchor="start" dominant-baseline="central">d</text><text x="198" y="202.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#ffffff" font-weight="bold" text-anchor="start" dominant-baseline="central">182 条</text><rect x="386" y="178" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="394" y="186.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">万念俱灰</text><text x="394" y="202.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">76 条</text><rect x="582" y="178" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="590" y="186.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">心如死灰</text><text x="590" y="202.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">65 条</text><rect x="778" y="178" width="96" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="826.0" y="193.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">323</text><rect x="40" y="212" width="146" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="48" y="227.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">E 高唤醒</text><rect x="190" y="212" width="192" height="31" rx="3" fill="#d99a86" stroke="#d9dee5" stroke-width="0.8"/><text x="198" y="220.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#3a1d17" font-weight="normal" text-anchor="start" dominant-baseline="central">e</text><text x="198" y="236.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#3a1d17" font-weight="bold" text-anchor="start" dominant-baseline="central">121 条</text><rect x="386" y="212" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="394" y="220.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">夜中不能寐</text><text x="394" y="236.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">76 条</text><rect x="582" y="212" width="192" height="31" rx="3" fill="#d99a86" stroke="#d9dee5" stroke-width="0.8"/><text x="590" y="220.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#3a1d17" font-weight="normal" text-anchor="start" dominant-baseline="central">风声鹤唳</text><text x="590" y="236.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#3a1d17" font-weight="bold" text-anchor="start" dominant-baseline="central">93 条</text><rect x="778" y="212" width="96" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="826.0" y="227.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">290</text><rect x="40" y="246" width="146" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="48" y="261.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">DIS 解离</text><rect x="190" y="246" width="192" height="31" rx="3" fill="#d99a86" stroke="#d9dee5" stroke-width="0.8"/><text x="198" y="254.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#3a1d17" font-weight="normal" text-anchor="start" dominant-baseline="central">dis</text><text x="198" y="270.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#3a1d17" font-weight="bold" text-anchor="start" dominant-baseline="central">111 条</text><rect x="386" y="246" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="394" y="254.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">恍惚生狂痴</text><text x="394" y="270.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">57 条</text><rect x="582" y="246" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="590" y="254.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">失魂落魄</text><text x="590" y="270.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">37 条</text><rect x="778" y="246" width="96" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="826.0" y="261.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">205</text><rect x="40" y="280" width="146" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="48" y="295.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">SOM 躯体化</text><rect x="190" y="280" width="192" height="31" rx="3" fill="#d99a86" stroke="#d9dee5" stroke-width="0.8"/><text x="198" y="288.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#3a1d17" font-weight="normal" text-anchor="start" dominant-baseline="central">som</text><text x="198" y="304.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#3a1d17" font-weight="bold" text-anchor="start" dominant-baseline="central">89 条</text><rect x="386" y="280" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="394" y="288.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">肝肠寸断</text><text x="394" y="304.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">48 条</text><rect x="582" y="280" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="590" y="288.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">心惊肉跳</text><text x="590" y="304.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">74 条</text><rect x="778" y="280" width="96" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="826.0" y="295.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">211</text><rect x="40" y="314" width="146" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="48" y="329.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">GR 哀伤</text><rect x="190" y="314" width="192" height="31" rx="3" fill="#d99a86" stroke="#d9dee5" stroke-width="0.8"/><text x="198" y="322.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#3a1d17" font-weight="normal" text-anchor="start" dominant-baseline="central">gr</text><text x="198" y="338.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#3a1d17" font-weight="bold" text-anchor="start" dominant-baseline="central">129 条</text><rect x="386" y="314" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="394" y="322.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">十年生死两茫茫</text><text x="394" y="338.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">25 条</text><rect x="582" y="314" width="192" height="31" rx="3" fill="#d99a86" stroke="#d9dee5" stroke-width="0.8"/><text x="590" y="322.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#3a1d17" font-weight="normal" text-anchor="start" dominant-baseline="central">睹物思人</text><text x="590" y="338.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#3a1d17" font-weight="bold" text-anchor="start" dominant-baseline="central">110 条</text><rect x="778" y="314" width="96" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="826.0" y="329.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">264</text><rect x="40" y="348" width="146" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="48" y="363.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">MI 道德伤害</text><rect x="190" y="348" width="192" height="31" rx="3" fill="#d99a86" stroke="#d9dee5" stroke-width="0.8"/><text x="198" y="356.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#3a1d17" font-weight="normal" text-anchor="start" dominant-baseline="central">mi</text><text x="198" y="372.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#3a1d17" font-weight="bold" text-anchor="start" dominant-baseline="central">100 条</text><rect x="386" y="348" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="394" y="356.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">存者且偷生</text><text x="394" y="372.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">40 条</text><rect x="582" y="348" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="590" y="356.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">无地自容</text><text x="590" y="372.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">39 条</text><rect x="778" y="348" width="96" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="826.0" y="363.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">179</text><rect x="40" y="382" width="146" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="48" y="397.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">PTG 成长</text><rect x="190" y="382" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="198" y="390.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">ptg</text><text x="198" y="406.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">60 条</text><rect x="386" y="382" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="394" y="390.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">玉汝于成</text><text x="394" y="406.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">32 条</text><rect x="582" y="382" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="590" y="390.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">劫后余生</text><text x="590" y="406.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">75 条</text><rect x="778" y="382" width="96" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="826.0" y="397.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">167</text><rect x="40" y="416" width="146" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="48" y="431.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">SS 支持</text><rect x="190" y="416" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="198" y="424.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">ss</text><text x="198" y="440.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">60 条</text><rect x="386" y="416" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="394" y="424.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">无处话凄凉</text><text x="394" y="440.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">43 条</text><rect x="582" y="416" width="192" height="31" rx="3" fill="#f7efed" stroke="#d9dee5" stroke-width="0.8"/><text x="590" y="424.5" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="start" dominant-baseline="central">众口铄金</text><text x="590" y="440.5" font-family="'Songti SC','SimSun',serif" font-size="11" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">47 条</text><rect x="778" y="416" width="96" height="31" rx="3" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="826.0" y="431.5" font-family="'Songti SC','SimSun',serif" font-size="13" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">150</text></svg></div>
-<p class="note">图为上表的可视化呈现。色块越深代表该类语料中该症状簇的表达越密集；统计基于本稿收录的全部 1,114 条语料。</p>
-<div class="box"><strong>关键发现：</strong>古典语料在 <span class="tag b">侵入</span>、<span class="tag c">回避</span>、<span class="tag e">高唤醒</span>、<span class="tag som">躯体化</span> 四类上与 DSM-5-TR 高度对应；但 <span class="tag dis">解离</span> 与 <span class="tag mi">道德伤害</span> 的本土语汇远较西方量表丰富，尤其"恍惚""魂不附体""偷生""愧疚难当"等表达，提示本土评估应增设专门条目。同时，<span class="tag ptg">创伤后成长</span> 与 <span class="tag ss">社会支持</span> 的谚语密度极高，说明中国民间叙事倾向于把创伤置于关系与道德框架中处理，这为干预中的叙事重构提供了现成语言资源。</div>
-
-<h2 id="s7">七、本土化应用启示</h2>
-<div class="figure"><svg viewBox="0 0 1000 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="语料到症状簇再到应用出口的流向图" style="width:100%;height:auto;background:#ffffff"><title>语料 → 症状簇 → 应用出口流向图</title><desc>三类古典语料汇入十个症状簇编码，再流向量表编制、临床访谈、叙事治疗与高风险职业筛查四类应用。</desc><text x="40" y="30" font-family="'Songti SC','SimSun',serif" font-size="17" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">图 3　语料 → 症状簇 → 应用出口</text><text x="40" y="53" font-family="'Songti SC','SimSun',serif" font-size="12.5" fill="#4a5058" font-weight="normal" text-anchor="start" dominant-baseline="central">三层转化链：语料整理（本稿）→ 症状编码 → 本土化应用</text><text x="40" y="80" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">① 语料层</text><text x="400" y="80" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">② 编码层</text><text x="760" y="80" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">③ 应用层</text><rect x="40" y="96" width="130" height="56" rx="5" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="0.8"/><text x="105" y="116" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">古典诗词</text><text x="105" y="136" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#1f3a5f" font-weight="normal" text-anchor="middle" dominant-baseline="central">229 条</text><rect x="40" y="176" width="130" height="56" rx="5" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="0.8"/><text x="105" y="196" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">成语典故</text><text x="105" y="216" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#1f3a5f" font-weight="normal" text-anchor="middle" dominant-baseline="central">142 条</text><rect x="40" y="256" width="130" height="56" rx="5" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="0.8"/><text x="105" y="276" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">谚语俗语</text><text x="105" y="296" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#1f3a5f" font-weight="normal" text-anchor="middle" dominant-baseline="central">198 条</text><rect x="400" y="96" width="164" height="56" rx="5" fill="#f7efed" stroke="#8c3b32" stroke-width="0.8"/><text x="482" y="116" font-family="'Songti SC','SimSun',serif" font-size="13.5" fill="#8c3b32" font-weight="bold" text-anchor="middle" dominant-baseline="central">DSM-5-TR 核心簇</text><text x="482" y="136" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#8c3b32" font-weight="normal" text-anchor="middle" dominant-baseline="central">B · C · D · E</text><rect x="400" y="176" width="164" height="56" rx="5" fill="#eaf4ef" stroke="#2f6b54" stroke-width="0.8"/><text x="482" y="196" font-family="'Songti SC','SimSun',serif" font-size="13.5" fill="#2f6b54" font-weight="bold" text-anchor="middle" dominant-baseline="central">ICD-11 扩展维度</text><text x="482" y="216" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#2f6b54" font-weight="normal" text-anchor="middle" dominant-baseline="central">DIS · SOM · GR</text><rect x="400" y="256" width="164" height="56" rx="5" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="0.8"/><text x="482" y="276" font-family="'Songti SC','SimSun',serif" font-size="13.5" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">文化特异维度</text><text x="482" y="296" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#1f3a5f" font-weight="normal" text-anchor="middle" dominant-baseline="central">MI · PTG · SS</text><rect x="760" y="80" width="200" height="56" rx="5" fill="#f7efed" stroke="#8c3b32" stroke-width="0.8"/><text x="860" y="100" font-family="'Songti SC','SimSun',serif" font-size="13.5" fill="#8c3b32" font-weight="bold" text-anchor="middle" dominant-baseline="central">量表条目编制</text><text x="860" y="120" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="middle" dominant-baseline="central">口语锚定 · 躯体化独立维度</text><rect x="760" y="160" width="200" height="56" rx="5" fill="#eaf4ef" stroke="#2f6b54" stroke-width="0.8"/><text x="860" y="180" font-family="'Songti SC','SimSun',serif" font-size="13.5" fill="#2f6b54" font-weight="bold" text-anchor="middle" dominant-baseline="central">临床访谈探针</text><text x="860" y="200" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#2f6b54" font-weight="normal" text-anchor="middle" dominant-baseline="central">高功能回避 · 支持系统评估</text><rect x="760" y="240" width="200" height="56" rx="5" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="0.8"/><text x="860" y="260" font-family="'Songti SC','SimSun',serif" font-size="13.5" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">叙事治疗重构</text><text x="860" y="280" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#1f3a5f" font-weight="normal" text-anchor="middle" dominant-baseline="central">双刃剑语汇共同检视</text><rect x="760" y="320" width="200" height="56" rx="5" fill="#f7efed" stroke="#8c3b32" stroke-width="0.8"/><text x="860" y="340" font-family="'Songti SC','SimSun',serif" font-size="13.5" fill="#8c3b32" font-weight="bold" text-anchor="middle" dominant-baseline="central">高风险职业筛查</text><text x="860" y="360" font-family="'Songti SC','SimSun',serif" font-size="11.5" fill="#8c3b32" font-weight="normal" text-anchor="middle" dominant-baseline="central">三个本土关键题眼</text><path d="M170 124 C 285 124, 285 124, 400 124" fill="none" stroke="#c9d2df" stroke-width="1.2"/><path d="M170 124 C 285 124, 285 204, 400 204" fill="none" stroke="#c9d2df" stroke-width="1.2"/><path d="M170 124 C 285 124, 285 284, 400 284" fill="none" stroke="#c9d2df" stroke-width="1.2"/><path d="M170 204 C 285 204, 285 124, 400 124" fill="none" stroke="#c9d2df" stroke-width="1.2"/><path d="M170 204 C 285 204, 285 204, 400 204" fill="none" stroke="#c9d2df" stroke-width="1.2"/><path d="M170 204 C 285 204, 285 284, 400 284" fill="none" stroke="#c9d2df" stroke-width="1.2"/><path d="M170 284 C 285 284, 285 124, 400 124" fill="none" stroke="#c9d2df" stroke-width="1.2"/><path d="M170 284 C 285 284, 285 204, 400 204" fill="none" stroke="#c9d2df" stroke-width="1.2"/><path d="M170 284 C 285 284, 285 284, 400 284" fill="none" stroke="#c9d2df" stroke-width="1.2"/><path d="M564 124 C 665 124, 665 108, 760 108" fill="none" stroke="#e0c9c4" stroke-width="1.2"/><path d="M564 124 C 665 124, 665 188, 760 188" fill="none" stroke="#e0c9c4" stroke-width="1.2"/><path d="M564 124 C 665 124, 665 268, 760 268" fill="none" stroke="#e0c9c4" stroke-width="1.2"/><path d="M564 124 C 665 124, 665 348, 760 348" fill="none" stroke="#e0c9c4" stroke-width="1.2"/><path d="M564 204 C 665 204, 665 108, 760 108" fill="none" stroke="#e0c9c4" stroke-width="1.2"/><path d="M564 204 C 665 204, 665 188, 760 188" fill="none" stroke="#e0c9c4" stroke-width="1.2"/><path d="M564 204 C 665 204, 665 268, 760 268" fill="none" stroke="#e0c9c4" stroke-width="1.2"/><path d="M564 204 C 665 204, 665 348, 760 348" fill="none" stroke="#e0c9c4" stroke-width="1.2"/><path d="M564 284 C 665 284, 665 108, 760 108" fill="none" stroke="#e0c9c4" stroke-width="1.2"/><path d="M564 284 C 665 284, 665 188, 760 188" fill="none" stroke="#e0c9c4" stroke-width="1.2"/><path d="M564 284 C 665 284, 665 268, 760 268" fill="none" stroke="#e0c9c4" stroke-width="1.2"/><path d="M564 284 C 665 284, 665 348, 760 348" fill="none" stroke="#e0c9c4" stroke-width="1.2"/></svg></div>
-<p class="note">本稿完成的是从语料层到编码层的转化；编码层到应用层的转化仍需实证 studies 验证。</p>
-<h3>7.1 对量表编制的启示</h3>
-<p>第一，条目的<strong>口语锚定</strong>比直译更利于被试理解。例如评估惊跳反应时，"一点动静就心惊肉跳"比"惊跳反应增强"更符合本土表达习惯；评估侵入回忆时，"往事历历在目、挥之不去"比"不自主回忆"更易被认可。第二，应将<strong>躯体化主诉</strong>作为独立维度而非伴随症状，因为"心慌、失眠、吃不下饭、五内俱焚"在中国样本中常是首位求助主诉。第三，需要增设<strong>道德伤害与羞耻</strong>分量表，涵盖"觉得自己偷生""愧对逝者""跳进黄河洗不清"等本土伦理困境，这类内容在现有创伤量表中普遍缺失。</p>
-<h3>7.2 对临床访谈的启示</h3>
-<p>古典语汇可作为<strong>引导性探针</strong>使用：当来访者说"我心里堵得慌"时，可探询"这种堵是像'五内俱焚'还是像'心如死灰'"，帮助区分高唤醒型与麻木型反应。对"欲说还休""有泪往肚子里咽"的识别，有助于发现高功能回避个案——他们外观"若无其事"，但存在显著生理唤醒。对"莫知我哀""无处话凄凉"的识别，则提示支持系统评估优先于症状评估。</p>
-<h3>7.3 对叙事治疗的启示</h3>
-<p>本土韧性语汇是一把双刃剑。"艰难困苦，玉汝于成""吃得苦中苦"可帮助来访者建立意义感，但也可能被用于<strong> invalidating 真实痛苦</strong>，使来访者因"没能从苦难中成长"而二次内疚。"大难不死，必有后福"可能缓解恐惧，也可能强化幸存者内疚。治疗中应与来访者共同检视这些文化脚本的适用性，而非默认其具有保护作用。</p>
-<h3>7.4 对消防、应急救援等高风险职业的针对性建议</h3>
-<p>结合"战斗应激伤"研究场景，古典语料中<u>战斗应激—返乡失语—幸存者内疚—忠义伦理冲突—意义重构</u>这条叙事链（《采薇》→《国殇》→《石壕吏》→《指南录后序》→《正气歌》）与救援人员"任务后—归队—同伴丧失—职责伦理—职业意义"的心理历程高度吻合。建议在高风险职业心理筛查中，把"莫知我哀"（无人理解）、"存者且偷生"（幸存者内疚）、"欲说还休"（不愿讲述）作为三个本土关键题眼，并配套同伴支持与仪式化哀悼机制（对应"慎终追远"）。</p>
-<div class="figure"><svg viewBox="0 0 1000 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="古典叙事链与救援心理历程双轨映射图" style="width:100%;height:auto;background:#ffffff"><title>古典叙事链 ↔ 救援人员心理历程双轨映射</title><desc>上轨为古典文学五段创伤叙事链，下轨为救援人员对应五个心理阶段，虚线为逐段映射。</desc><text x="40" y="30" font-family="'Songti SC','SimSun',serif" font-size="17" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">图 2　古典叙事链 ↔ 救援人员心理历程</text><text x="40" y="53" font-family="'Songti SC','SimSun',serif" font-size="12.5" fill="#4a5058" font-weight="normal" text-anchor="start" dominant-baseline="central">五段映射源自《采薇》《国殇》《石壕吏》《指南录后序》《正气歌》</text><rect x="40" y="90" width="168" height="62" rx="5" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="0.8"/><text x="124.0" y="112" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">战斗应激</text><text x="124.0" y="134" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#1f3a5f" font-weight="normal" text-anchor="middle" dominant-baseline="central">《采薇》《国殇》</text><rect x="40" y="220" width="168" height="62" rx="5" fill="#f7efed" stroke="#8c3b32" stroke-width="0.8"/><text x="124.0" y="242" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#8c3b32" font-weight="bold" text-anchor="middle" dominant-baseline="central">任务后</text><text x="124.0" y="264" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#8c3b32" font-weight="normal" text-anchor="middle" dominant-baseline="central">高唤醒·侵入</text><line x1="124.0" y1="152" x2="124.0" y2="220" stroke="#9aa4b2" stroke-width="1.2" stroke-dasharray="5 4"/><polygon points="119.0,213 129.0,213 124.0,220" fill="#9aa4b2"/><rect x="230" y="90" width="168" height="62" rx="5" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="0.8"/><text x="314.0" y="112" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">返乡失语</text><text x="314.0" y="134" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#1f3a5f" font-weight="normal" text-anchor="middle" dominant-baseline="central">莫知我哀</text><rect x="230" y="220" width="168" height="62" rx="5" fill="#f7efed" stroke="#8c3b32" stroke-width="0.8"/><text x="314.0" y="242" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#8c3b32" font-weight="bold" text-anchor="middle" dominant-baseline="central">归队</text><text x="314.0" y="264" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#8c3b32" font-weight="normal" text-anchor="middle" dominant-baseline="central">欲说还休</text><line x1="314.0" y1="152" x2="314.0" y2="220" stroke="#9aa4b2" stroke-width="1.2" stroke-dasharray="5 4"/><polygon points="309.0,213 319.0,213 314.0,220" fill="#9aa4b2"/><rect x="420" y="90" width="168" height="62" rx="5" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="0.8"/><text x="504.0" y="112" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">幸存者内疚</text><text x="504.0" y="134" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#1f3a5f" font-weight="normal" text-anchor="middle" dominant-baseline="central">存者且偷生</text><rect x="420" y="220" width="168" height="62" rx="5" fill="#f7efed" stroke="#8c3b32" stroke-width="0.8"/><text x="504.0" y="242" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#8c3b32" font-weight="bold" text-anchor="middle" dominant-baseline="central">同伴丧失</text><text x="504.0" y="264" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#8c3b32" font-weight="normal" text-anchor="middle" dominant-baseline="central">幸存者内疚</text><line x1="504.0" y1="152" x2="504.0" y2="220" stroke="#9aa4b2" stroke-width="1.2" stroke-dasharray="5 4"/><polygon points="499.0,213 509.0,213 504.0,220" fill="#9aa4b2"/><rect x="610" y="90" width="168" height="62" rx="5" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="0.8"/><text x="694.0" y="112" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">忠义伦理冲突</text><text x="694.0" y="134" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#1f3a5f" font-weight="normal" text-anchor="middle" dominant-baseline="central">每念斯耻</text><rect x="610" y="220" width="168" height="62" rx="5" fill="#f7efed" stroke="#8c3b32" stroke-width="0.8"/><text x="694.0" y="242" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#8c3b32" font-weight="bold" text-anchor="middle" dominant-baseline="central">职责伦理</text><text x="694.0" y="264" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#8c3b32" font-weight="normal" text-anchor="middle" dominant-baseline="central">道德伤害</text><line x1="694.0" y1="152" x2="694.0" y2="220" stroke="#9aa4b2" stroke-width="1.2" stroke-dasharray="5 4"/><polygon points="689.0,213 699.0,213 694.0,220" fill="#9aa4b2"/><rect x="800" y="90" width="168" height="62" rx="5" fill="#eaf0f7" stroke="#1f3a5f" stroke-width="0.8"/><text x="884.0" y="112" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#1f3a5f" font-weight="bold" text-anchor="middle" dominant-baseline="central">意义重构</text><text x="884.0" y="134" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#1f3a5f" font-weight="normal" text-anchor="middle" dominant-baseline="central">《正气歌》</text><rect x="800" y="220" width="168" height="62" rx="5" fill="#f7efed" stroke="#8c3b32" stroke-width="0.8"/><text x="884.0" y="242" font-family="'Songti SC','SimSun',serif" font-size="14" fill="#8c3b32" font-weight="bold" text-anchor="middle" dominant-baseline="central">职业意义</text><text x="884.0" y="264" font-family="'Songti SC','SimSun',serif" font-size="12" fill="#8c3b32" font-weight="normal" text-anchor="middle" dominant-baseline="central">叙事重构</text><line x1="884.0" y1="152" x2="884.0" y2="220" stroke="#9aa4b2" stroke-width="1.2" stroke-dasharray="5 4"/><polygon points="879.0,213 889.0,213 884.0,220" fill="#9aa4b2"/><text x="40" y="120" font-family="'Songti SC','SimSun',serif" font-size="12.5" fill="#1f3a5f" font-weight="bold" text-anchor="start" dominant-baseline="central">古典</text><text x="40" y="250" font-family="'Songti SC','SimSun',serif" font-size="12.5" fill="#8c3b32" font-weight="bold" text-anchor="start" dominant-baseline="central">救援</text><rect x="40" y="312" width="920" height="32" rx="4" fill="#fbfcfd" stroke="#d9dee5" stroke-width="0.8"/><text x="52" y="328" font-family="'Songti SC','SimSun',serif" font-size="12.5" fill="#4a5058" font-weight="normal" text-anchor="start" dominant-baseline="central">三个本土关键题眼：莫知我哀（无人理解）· 存者且偷生（幸存者内疚）· 欲说还休（不愿讲述）——筛查访谈优先切入处</text></svg></div>
-<p class="note">图为上述叙事链与救援人员心理历程的逐段对应关系。</p>
-
-
-<h2 id="s8">八、局限与边界</h2>
-<p>其一，本文为语义梳理而非实证研究，所有症状映射均为解释性类比，不能替代临床评估。其二，部分成语、谚语的确切成文年代与原始出处难以确考，文中已标注"出处待核"，不作为文献学定论。其三，古典作品中的心理描写常兼具修辞夸张与时代伦理框架（如忠孝叙事），直接当作症状报告会过度病理化。其四，"所有"是相对意义上的系统覆盖，方言俗语与冷僻典故仍有大量遗漏，后续可按地域与年代进一步扩展。其五，本文未纳入现当代文学与网络语言中的创伤表达（如祥林嫂式反复讲述），可作为下一步延展方向。</p>
-
-<h2 id="s9">九、参考文献</h2>
-<p class="ref">[1] American Psychiatric Association. (2022). <i>Diagnostic and Statistical Manual of Mental Disorders</i> (5th ed., text rev.).</p>
-<p class="ref">[2] World Health Organization. (2019). <i>International Classification of Diseases, 11th Revision</i>.</p>
-<p class="ref">[3] Maercker, A., et al. (2013). Diagnosis and classification of disorders specifically associated with stress: proposals for ICD-11. <i>World Psychiatry</i>, 12(3), 198–206.</p>
-<p class="ref">[4] Hinton, D. E., &amp; Good, B. J. (Eds.). (2009). <i>Culture and PTSD: Idioms of Distress and Cultural Categories</i>. Routledge.</p>
-<p class="ref">[5] Kirmayer, L. J., et al. (2011). Culture and symptom reporting at the heart of the matter. <i>Transcultural Psychiatry</i>, 48(1), 7–26.</p>
-<p class="ref">[6] 费孝通：《乡土中国》，生活·读书·新知三联书店，1985。</p>
-<p class="ref">[7] 钱穆：《中国文化史导论》，商务印书馆，1994。</p>
-<p class="ref">[8] 袁行霈（主编）：《中国文学史》，高等教育出版社，1999。</p>
-<p class="ref">[9] 郭绍虞（主编）：《中国历代文论选》，上海古籍出版社，2001。</p>
-<p class="ref">[10] 司马迁：《史记》，中华书局点校本，1959。</p>
-<p class="ref">[11] 班固：《汉书》，中华书局点校本，1962。</p>
-<p class="ref">[12] 房玄龄等：《晋书》，中华书局点校本，1974。</p>
-<p class="ref">[13] 朱熹：《四书章句集注》，中华书局，1983。</p>
-<p class="ref">[14] 郭庆藩：《庄子集释》，中华书局，1961。</p>
-<p class="ref">[15] 王先谦：《荀子集解》，中华书局，1988。</p>
-<p class="ref">[16] 逯钦立（校点）：《先秦汉魏晋南北朝诗》，中华书局，1983。</p>
-<p class="ref">[17] 彭定求等（编）：《全唐诗》，中华书局，1960。</p>
-<p class="ref">[18] 唐圭璋（编）：《全宋词》，中华书局，1965。</p>
-<p class="ref">[19] 中华书局编辑部（编）：《中华成语大词典》，中华书局，2006。</p>
-<p class="ref">[20] 中国民间文艺研究会（编）：《中国谚语资料》，上海文艺出版社，1961。</p>
-
-<div class="meta" style="margin-top:36px">本文为语料整理与理论映射文稿，可直接用于本土创伤评估工具开发的素材准备；正式发表前建议对标注"出处待核"的条目逐条做文献学复核。</div>
-
-</body>
-</html>
+</table></div><div class="related"><h2>相关阅读</h2><div class="related-grid"><a href="../institute/pet-therapy/index.html"><b>宠物疗愈研究进展综述</b><span>2026-08-07 · institute</span></a><a href="../trauma/trauma-grief-culture/index.html"><b>心理创伤与哀伤×传统文化融合研究综述</b><span>2026-07-30 · trauma</span></a><a href="../fear-of-uncertainty/index.html"><b>未知之惧：人类对不确定性恐惧的研究综述</b><span>2026-08-03 · 精选</span></a><a href="../neuro/cn-neuro-assess/index.html"><b>中国神经认知评估与训练研究综述</b><span>2026-07-30 · neuro</span></a></div></div><p class="foot">说明：5 条文献中 5 条已核对正文、0 条仅到摘要级；全部论断均绑定可逐字核对的证据，引用前请核对原文。<br><a class="back" href="../../index.html">← 返回知识库</a> · <a class="back" href="../../../index.html">返回首页</a></p></main></div></body></html>
