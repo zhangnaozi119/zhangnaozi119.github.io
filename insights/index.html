@@ -149,14 +149,14 @@ window.PAGE_DICT = {
   "x4_d": "把跑通的多智能体集群、每日内容管线做成可复制的工具。关键判断：先自用，再产品化。",
   "x5_t": "为什么把排版工具做成纯浏览器端",
   "x5_d": "文件只在本地处理，代价是只支持 .docx 与核心排版，换来的是隐私与零部署——用户不用注册、文件不出浏览器。",
-  "x6_t": "把「智能体」拆成作品与实验室",
-  "x6_d": "按访客能获得的内容分栏：能用的是作品，能理解实现的是实验室，再用「智能体」「多模态」等标签跨栏检索。",
+  "x6_t": "把「智能体」拆成作品架与实验室",
+  "x6_d": "按访客能获得的内容分栏：能用的是作品架，能理解实现的是实验室，再用「智能体」「多模态」等标签跨栏检索。",
   "x7_t": "心理援助平台的部署取舍",
   "x7_d": "全栈 FastAPI + SQLite 无法放 GitHub Pages，GitHub Free 也不支持私有仓库 Pages。结论：源码私有仓库 + 独立服务器（Docker + Nginx Basic Auth）。",
   "x8_t": "在线工具的错误提示复盘",
   "x8_d": "「Can't find end of central directory」的根因是上传的不是有效 docx。现在上传前先看文件头，分 5 类给出中文提示。",
   "x9_t": "一次站点重构：从七个入口到四个栏目",
-  "x9_d": "首页负责引路：知识库、作品、实验室、思考四个内容栏目，加上关于；儿童乐园保留独立入口。旧栏目留导览页。",
+  "x9_d": "首页负责引路：知识库、作品架、实验室、思考四个内容栏目，加上关于；儿童乐园保留独立入口。旧栏目留导览页。",
   "st_shipped": "已上线",
   "st_developing": "开发中",
   "st_prototype": "原型",
@@ -196,13 +196,13 @@ window.PAGE_DICT = {
   "x5_t": "Why the typeset tool runs entirely in the browser",
   "x5_d": "文件只在本地处理，代价是只支持 .docx 与核心排版，换来的是隐私与零部署——用户不用注册、文件不出浏览器。",
   "x6_t": "Splitting “Agents” into Works and Lab",
-  "x6_d": "按访客能获得的内容分栏：能用的是作品，能理解实现的是实验室，再用「智能体」「多模态」等标签跨栏检索。",
+  "x6_d": "按访客能获得的内容分栏：能用的是作品架，能理解实现的是实验室，再用「智能体」「多模态」等标签跨栏检索。",
   "x7_t": "Deployment trade-offs for the survey platform",
   "x7_d": "全栈 FastAPI + SQLite 无法放 GitHub Pages，GitHub Free 也不支持私有仓库 Pages。结论：源码私有仓库 + 独立服务器（Docker + Nginx Basic Auth）。",
   "x8_t": "A postmortem on the typeset tool's error messages",
   "x8_d": "「Can't find end of central directory」的根因是上传的不是有效 docx。现在上传前先看文件头，分 5 类给出中文提示。",
   "x9_t": "A site refactor: from seven entries to four columns",
-  "x9_d": "首页负责引路：知识库、作品、实验室、思考四个内容栏目，加上关于；儿童乐园保留独立入口。旧栏目留导览页。",
+  "x9_d": "首页负责引路：知识库、作品架、实验室、思考四个内容栏目，加上关于；儿童乐园保留独立入口。旧栏目留导览页。",
   "st_shipped": "Shipped",
   "st_developing": "Developing",
   "st_prototype": "Prototype",
@@ -221,7 +221,7 @@ window.PAGE_DICT = {
   <div class="nav-links">
     <a href="../index.html" data-i18n="nav_home">首页</a>
     <a href="../knowledge/index.html" data-i18n="nav_knowledge">知识库</a>
-    <a href="../works/index.html" data-i18n="nav_works">作品</a>
+    <a href="../works/index.html" data-i18n="nav_works">作品架</a>
     <a href="../lab/index.html" data-i18n="nav_lab">实验室</a>
     <a href="../insights/index.html" class="active" data-i18n="nav_insights">思考</a>
     <a href="../about/index.html" data-i18n="nav_about">关于</a>
@@ -288,9 +288,9 @@ window.PAGE_DICT = {
     </div>
     <div class="item" id="insight-split-agents" data-cat="note">
       <div class="body">
-        <h3><span data-i18n="x6_t">把「智能体」拆成作品与实验室</span></h3>
+        <h3><span data-i18n="x6_t">把「智能体」拆成作品架与实验室</span></h3>
         <div class="sub">2026-12-31 · 产品笔记</div>
-        <p data-i18n="x6_d">按访客能获得的内容分栏：能用的是作品，能理解实现的是实验室，再用「智能体」「多模态」等标签跨栏检索。</p>
+        <p data-i18n="x6_d">按访客能获得的内容分栏：能用的是作品架，能理解实现的是实验室，再用「智能体」「多模态」等标签跨栏检索。</p>
       </div>
     </div>
     <div class="item" id="insight-deploy-tradeoff" data-cat="review">
@@ -311,7 +311,7 @@ window.PAGE_DICT = {
       <div class="body">
         <h3><span data-i18n="x9_t">一次站点重构：从七个入口到四个栏目</span></h3>
         <div class="sub">2026-12-31 · 文章随笔</div>
-        <p data-i18n="x9_d">首页负责引路：知识库、作品、实验室、思考四个内容栏目，加上关于；儿童乐园保留独立入口。旧栏目留导览页。</p>
+        <p data-i18n="x9_d">首页负责引路：知识库、作品架、实验室、思考四个内容栏目，加上关于；儿童乐园保留独立入口。旧栏目留导览页。</p>
       </div>
     </div>
   </div>
@@ -357,7 +357,7 @@ window.PAGE_DICT = {
     <div><h4>🧠 长脑子</h4><p style="opacity:.7;margin:0" data-i18n="footer_slogan">把想法做成东西，把日子过成作品。</p></div>
     <div><h4 data-i18n="footer_modules">站点栏目</h4><ul>
       <li><a href="../knowledge/index.html" data-i18n="nav_knowledge">知识库</a></li>
-      <li><a href="../works/index.html" data-i18n="nav_works">作品</a></li>
+      <li><a href="../works/index.html" data-i18n="nav_works">作品架</a></li>
       <li><a href="../lab/index.html" data-i18n="nav_lab">实验室</a></li>
       <li><a href="../insights/index.html" data-i18n="nav_insights">思考</a></li>
       <li><a href="../about/index.html" data-i18n="nav_about">关于</a></li>
