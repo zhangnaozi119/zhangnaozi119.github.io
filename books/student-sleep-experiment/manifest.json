@@ -1,0 +1,12 @@
+{
+  "name": "中小学生的睡眠剥夺实验场",
+  "short_name": "睡眠剥夺实验场",
+  "description": "睡不够不是自律问题，而是被制度时钟截断的发育条件。以「一间教室里的未登记实验场」为主隐喻，143 条 PubMed 实测核验文献的大众科学读物。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#8B2635",
+  "lang": "zh-CN"
+}

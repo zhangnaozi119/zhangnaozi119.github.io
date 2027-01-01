@@ -1,0 +1,12 @@
+{
+  "name": "心疼——心脏莫名疼痛的原理",
+  "short_name": "心疼",
+  "description": "疼痛是真的，只是警报被调得太灵敏。以三道闸门解释加班、熬夜与饮酒后持续胸痛的机制与边界；268 条 PubMed 实测核验文献的大众科学读物。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#8B2635",
+  "lang": "zh-CN"
+}

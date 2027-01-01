@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+<!-- zn-site-gate-v1 -->
+<style id="zn-gate-style">
+html.zn-gate-locked body > *{visibility:hidden!important}
+html.zn-gate-locked #zn-gate{visibility:visible!important}
+#zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
+#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
+#zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
+#zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
+#zn-gate .zn-row{display:flex;gap:10px}
+#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
+#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
+#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+#zn-gate button:hover{background:#6f1e2a}
+#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
+#zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
+</style>
+<script id="zn-gate-script">
+(function(){
+  var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  function rotr(x,y){return (x>>>y)|(x<<(32-y));}
+  function sha256s(s){
+    var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
+    var bytes=[],i,c,n=s.length;
+    for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
+    bytes.push(128);
+    while(bytes.length%64!==56)bytes.push(0);
+    bytes.push(0,0,0,0,0,0,0,n*8);
+    for(var p=0;p<bytes.length;p+=64){
+      var w=[];
+      for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
+      for(i=16;i<64;i++){
+        var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+        var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
+        w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
+      }
+      var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
+      for(i=0;i<64;i++){
+        var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
+        var ch=(E&F)^(~E&G);
+        var t1=(H+S1+ch+K[i]+w[i])>>>0;
+        var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
+        var maj=(A&B)^(A&C)^(B&C);
+        var t2=(S0+maj)>>>0;
+        H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
+      }
+      h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
+      h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
+    }
+    var out='';
+    for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
+    return out;
+  }
+  function store(){
+    try{return window.localStorage;}catch(e){}
+    try{return window.sessionStorage;}catch(e){}
+    return null;
+  }
+  var st=store();
+  var forced=/[?&]lock=1(?:&|$)/.test(location.search);
+  if(!forced && st && st.getItem(KEY)===PASS)return;
+  var root=document.documentElement;
+  root.classList.add('zn-gate-locked');
+  function unlock(){
+    if(st){try{st.setItem(KEY,PASS);}catch(e){}}
+    root.classList.remove('zn-gate-locked');
+    var g=document.getElementById('zn-gate');
+    if(g)g.parentNode.removeChild(g);
+  }
+  function mount(){
+    if(document.getElementById('zn-gate'))return;
+    var g=document.createElement('div');
+    g.id='zn-gate';
+    g.innerHTML='<div class="zn-card">'+
+      '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
+      '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
+      '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
+      '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
+      '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
+      '<button type="submit">\u8fdb\u5165</button></form>'+
+      '<div class="zn-msg" id="zn-gate-msg"></div>'+
+      '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
+      '</div>';
+    (document.body||document.documentElement).appendChild(g);
+    var form=document.getElementById('zn-gate-form');
+    var inp=document.getElementById('zn-gate-input');
+    var msg=document.getElementById('zn-gate-msg');
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(sha256s(inp.value)===PASS){unlock();}
+      else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
+    });
+    try{inp.focus();}catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
+  else mount();
+})();
+</script>
+
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>书库 · 长脑子</title>
+
+<meta name="description" content="Kindle 风格的私人书库——中英简介列表，所有书可在线读完。">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%238B2635'/><text x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='serif' font-weight='bold'>书</text></svg>">
+
+<link rel="stylesheet" href="../_assets/site.css">
+
+<style>
+
+  /* 书架书名在深色主题下对比不足，显式取正文墨色 */
+
+  .book-card h3, .book-row h3 { color: var(--ink); }
+
+  .book-card .zn-prog i { transition: width .3s ease; }
+  .book-card .cover.cover-art, .book-row .mini-cover.mini-cover-art { padding:0; background:none; overflow:hidden; }
+  .book-card .cover.cover-art:before { display:none; }
+  .book-card .cover.cover-art img { width:100%; height:100%; object-fit:cover; display:block; border-radius:4px 9px 9px 4px; }
+  .book-row .mini-cover.mini-cover-art img { width:100%; height:100%; object-fit:cover; display:block; }
+
+
+</style>
+
+<script>
+
+window.PAGE_DICT = {
+
+  zh:{
+
+    page_title:'书库 · 长脑子',
+
+    lib_eyebrow:'私人书库', lib_h:'我的书架', lib_p:'像 Kindle 一样：封面、书架、翻开来读。所有书都能在浏览器里直接读完。',
+
+    lib_count:'24 本已上架', lib_sort:'最近添加',
+
+    b1_title:'心理学是一种生活方式', b1_author:'伐檀 大模型 著', b1_meta:'28 章 · 31 张图表 · 10.5 万字',
+
+    b1_desc:'心理学不是一门学问，而是一套可以过出来的生活方式。从与自己相处、与他人相处，到与痛苦相处、在中国语境里重新理解自己。',
+
+    b1_cover:'心理学<br>是一种<br>生活方式',
+
+    b2_title:'回到感觉', b2_author:'伐檀 大模型 著', b2_meta:'序章 + 六部分 21 章 · 14 张图表 · 11.7 万字',
+
+    b2_desc:'人的抽象能力在增长，心理困扰也在增长——这两件事是同一件事的两面。痛苦没有变多，是它换了一种表达形态。',
+
+    b2_cover:'回到<br>感觉', b2_sub:'内耗与落地',
+
+    b3_title:'一座城 一个故事', b3_author:'伐檀 大模型 著', b3_meta:'序章 + 34 城 · 59.8 万字字符源',
+
+    b3_desc:'以城市为单元，用地理小卡片、故事主菜与记忆钩子，把一座城的名字、性格与来处讲成一个记得住的故事。',
+
+    b3_cover:'一座城<br>一个<br>故事', b3_sub:'城市记忆',
+
+    b4_title:'情绪的进化', b4_author:'伐檀 大模型 著', b4_meta:'作者序 + 前言 + 六部分 22 章 · 14 张图表 · 203 万字符源',
+
+    b4_desc:'从演化视角梳理情绪：它为何存在、如何分类、按什么次序登场，以及进化错配如何代价性地作用于现代心理健康。',
+
+    b4_cover:'情绪的<br>进化', b4_sub:'演化视角',
+
+    b5_title:'情绪收支', b5_author:'伐檀 大模型 著', b5_meta:'十二章 · 九图 · 1.93万字',
+
+    b5_desc:'心理健康的真谛是情绪收支的平衡；从亚里士多德的中道到韦伯的铁笼，追问压力与快乐的个人与时代根源。',
+
+    b5_cover:'情绪<br>收支', b5_sub:'心理健康的输入—输出平衡论',
+
+    b6_title:'主体观', b6_author:'伐檀 大模型 著', b6_meta:'序论+六卷+两组深度专题 · 29幅图12张表 · 3.2万字',
+
+    b6_desc:'主动不是性格特质，而是主体在因果链条中的位置——从主体性哲学、国家与政治到机会结构的五层实践框架。',
+
+    b6_cover:'主体<br>观', b6_sub:'《主动紧张》续作：主体位置的生成条件',
+
+    b7_title:'主动紧张', b7_author:'伐檀 大模型 著', b7_meta:'理念框架+五层模型+深度专题 · 16幅图17张表 · 全书稿',
+
+    b7_desc:'问题不是压力太大，而是设定权、终止权与目的权的失落——一套有剂量、可终止、指向明确的张力应对框架。',
+
+    b7_cover:'主动<br>紧张', b7_sub:'从身体到社会文化的张力主权',
+
+    b8_title:'应急心理学', b8_author:'伐檀 大模型 著', b8_meta:'十九章 · 26 图 84 表 · 102 条文献 · 15.5 万字',
+
+    b8_desc:'五编十九章加前言与六个附录：从学科定位、机制与病程，到评估分流、心理急救、危机干预、哀伤支持、沟通、儿童与脆弱群体、社区恢复与文化资源；再把管理与指挥作为独立一编，落在体制法制、指挥协调、队伍能力、演练质控，并以美、俄、日、英四国体制的国际比较收束，末编收于研究方法与伦理。',
+
+    b8_cover:'应急<br>心理学', b8_sub:'个体、现场与系统',
+    b9_title:'穴位的发现与现代的应用', b9_author:'伐檀 大模型 著', b9_meta:'序章+十二章+结语+三附录 · 14图15表 · 1.45万字',
+    b9_desc:'穴位不是玄学的发明，而是经验的数据；本书从砭石、马王堆帛书走到神经科学与临床试验，为古老的身体地图补上现代坐标。',
+    b9_cover:'穴位的发现<br>与现代应用', b9_sub:'从《内经》到神经科学的一张身体地图',
+    b10_title:'恐惧的复利', b10_author:'伐檀 大模型 著', b10_meta:'序章+十二章 · 15图 · 1.02万字',
+    b10_desc:'死亡恐惧是本金，资本主义是利率，保险是复利计算器——一部死亡恐惧的资本化史。',
+    b10_cover:'恐惧<br>的复利', b10_sub:'死亡恐惧 · 资本家 · 保险',
+    b11_title:'危机，是来清理不良资产的', b11_author:'伐檀 大模型 著', b11_meta:'十二章 · 十三图 · 1.2万字 · 密码访问',
+    b11_desc:'危机不制造亏损，只暴露亏损。从个人账目、组织损益到天地不仁的损益之道，把灾难重新理解为一次强制出清。',
+    b11_cover:'危机<br>是来清理<br>不良资产的', b11_sub:'一场关于损失、出清与重配的通识课',
+    b12_title:'催眠的效果及生理机制', b12_author:'伐檀 大模型 著', b12_meta:'八章十三节 · 3 张对比表 · 87 条文献 · 1.33 万字',
+
+    b12_desc:'从 18 世纪的"动物磁气"走到现代神经科学：整合 PET/fMRI 脑成像、脑电生理、自主神经与 87 条 PubMed 逐条核验的文献，系统梳理催眠的神经机制、临床效果、与安慰剂的辨析及日常生活应用。',
+
+    b12_cover:'催眠<br>的效果<br>与机制', b12_sub:'从神经环路到临床证据',
+    b24_title:'神经递质集合', b24_author:'伐檀 大模型 著', b24_meta:'序章+十八章 · 14图6表 · 0.93万字',
+    b24_desc:'不是快乐按钮，而是速度不同、管辖范围不同的化学消息。以「一座大脑城市的信使系统」贯通谷氨酸、GABA、单胺、乙酰胆碱、神经肽与非经典信使：从突触五关、共传递与兴奋毒性，到奖赏预测误差、睡眠压力、肠脑轴与因果证据阶梯，311 条文献全部经 PubMed 实测核验。',
+    b24_cover:'神经<br>递质', b24_sub:'一座大脑城市的信使系统',
+    b23_title:'心疼', b23_author:'伐檀 大模型 著', b23_meta:'序章+十八章 · 14图6表 · 0.86万字',
+    b23_desc:'疼痛是真的，只是警报被调得太灵敏。以「三道闸门」解释加班、熬夜与饮酒后持续胸痛：先守红旗与规范评估，再修睡眠节律与酒精暴露，最后处理心脏焦虑与不确定性回路，268 条文献全部经 PubMed 实测核验。',
+    b23_cover:'心<br>疼', b23_sub:'心脏莫名疼痛的原理',
+    b22_title:'梦中学', b22_author:'伐檀 大模型 著', b22_meta:'序章+十八章 · 14图5表 · 0.85万字',
+    b22_desc:'梦不是课堂，是夜间结算的舞台。梦不能替你编码，却能结算、重组与演练白天已经写下的痕迹；从「梦里急了说英语」出发，贯通梦中语言、清醒梦排练、睡眠线索、定向孵化、情绪账本与临床边界，218 条文献全部经 PubMed 实测核验。',
+    b22_cover:'梦中<br>学', b22_sub:'梦不是课堂，是夜间结算的舞台',
+    b21_title:'睡觉就是学习', b21_author:'伐檀 大模型 著', b21_meta:'序章+十九章 · 14图5表 · 1.0万字',
+    b21_desc:'睡眠不是把知识塞进脑子，而是把白天写下的草稿结算成长期资产。以「夜间账本」为主隐喻，贯通编码与巩固、靶向记忆再激活、气味与声音线索、闭环慢波刺激、技能与情绪加工、失败与边界，202 条文献全部经 PubMed 实测核验。',
+    b21_cover:'睡觉就是<br>学习', b21_sub:'白天写下的草稿，夜里结算成资产',
+    b20_title:'中小学生的睡眠剥夺实验场', b20_author:'伐檀 大模型 著', b20_meta:'序章+十四章 · 14图5表 · 1.0万字',
+    b20_desc:'睡不够不是自律的失败，而是发育条件被制度时钟截断之后，由孩子在白天替全体大人支付的账单。以「一间教室里的未登记实验场」为主隐喻，贯通时长与规律性、注意与记忆、情绪双向循环、学校作息与干预阶梯，143 条文献全部经 PubMed 实测核验。',
+    b20_cover:'睡眠剥夺<br>实验场', b20_sub:'一间教室里的未登记实验',
+    b19_title:'情绪物质', b19_author:'伐檀 大模型 著', b19_meta:'序章+十四章 · 14图4表 · 0.9万字',
+    b19_desc:'便宜的不是情绪，而是把情绪临时外包出去的成本。以「短路径、窄窗口、长账本」为主隐喻，贯通咖啡因、茶氨酸、微量营养素、植物制剂、期待与价格效应、相互作用与监管边界，112 条文献全部经 PubMed 实测核验。',
+    b19_cover:'情绪<br>物质', b19_sub:'便宜的情绪价值物',
+    b18_title:'酒与性', b18_author:'伐檀 大模型 著', b18_meta:'序章+十四章 · 14图8表 · 1.1万字',
+    b18_desc:'酒不制造欲望，它拆掉刹车并把账本的字迹泡糊。以「两道闸门与一张模糊的账」为主隐喻，贯通剂量曲线、性功能、保护行为、同意与黑蒙、三层减害，91 条文献全部经 PubMed 实测核验。',
+    b18_cover:'酒与<br>性', b18_sub:'清醒之前的故事',
+    b16_title:'双赢论', b16_author:'伐檀 大模型 著', b16_meta:'序章+十八章 · 18图22表 · 1.6万字',
+    b16_desc:'双赢不是礼让，而是把零和账本改写成正和账本的能力。作为《双赢学习法》成套升级专著·卷二，从三声回声抽象出一般正和理论，贯通重复博弈、分工声誉、公平与排名、制度与边界。',
+    b16_cover:'双赢<br>论', b16_sub:'从一次交换到一种文明',
+    b17_title:'人心的量化', b17_author:'伐檀 大模型 著', b17_meta:'序章 + 四部分十二章 + 结语 + 四附录 · 16 图 49 表 · 389 项指标 · 59 条文献 · 5.8 万字',
+
+    b17_desc:'人的心理状态可以细分到什么程度？本书从生物—心理—社会（含家庭、群体）—文化四个层级，把情绪、压力、创伤与关系拆成 14 组 389 项可观测指标，逐一给出采集方式、时间分辨率、成本量级与主要失效模式。',
+
+    b17_cover:'人心<br>的量化', b17_sub:'从多模态信号到可校准的预测',
+
+    b15_title:'睡眠科学', b15_author:'伐檀 大模型 著', b15_meta:'序章+十八章 · 23图24表 · 2.6万字',
+    b15_desc:'睡眠不是意识关机，而是身体最繁忙的夜班。以「昼夜共和国」为主隐喻，贯通节律机制、三类损伤通路、补觉与午睡、光干预边界到慢性失眠的循证应对。',
+    b15_cover:'睡眠<br>科学', b15_sub:'夜的秩序',
+    b14_title:'双赢学习法', b14_author:'伐檀 大模型 著', b14_meta:'序章+十一章 · 12图 · 1.5万字',
+    b14_desc:'从教与学的双赢走到任务、乐趣与关系的三赢：同一份学习投入，同时收获学会、乐学与人同行。',
+    b14_cover:'双赢<br>学习法', b14_sub:'一次投入，三份回报',
+
+    b13_title:'心理学家眼中的巴菲特', b13_author:'伐檀 大模型 著', b13_meta:'序章+十一章 · 12图 · 1.4万字',
+    b13_desc:'后巴菲特时代的判断力解剖：能力圈、反推清单与等待区，重新理解耐心、偏误与财富。',
+    b13_cover:'心理学家<br>眼中的巴菲特', b13_sub:'后巴菲特时代的判断力解剖',
+
+    read:'开始阅读 →', details:'书籍详情',
+
+    note_title:'阅读提示', note:'23本书都是单文件 HTML，图表全部内嵌，可离线保存。正文含目录、进度记录与章节跳转；手机与电脑都能读。',
+
+    aa:'Aa 阅读外观', aa_white:'白', aa_sepia:'羊皮纸', aa_dark:'夜',
+
+    detail_about:'关于这本书', detail_structure:'结构', detail_toc:'目录速览',
+
+    d1:'序章 + 六编 28 章 + 30 天心理生活实验 + 四个附录。',
+
+    d2:'贯穿主线：看见 → 读懂 → 选择 → 行动。',
+
+    d3:'三位贯穿人物：阿岚、老周、小满，从第一编走到第六编。',
+
+    d4:'第四编集中呈现应激、创伤、哀伤、不确定性恐惧与危机现场心理急救。',
+
+    d5:'第五编回到中国语境：关系中的自我、传统智慧、面子与人情、本土化研究路径。',
+
+    e1:'序章 + 六部分 21 章 + 结语 + 三个附录：识别信号与转介路径、21 天落地协议表、落地六维观察表。',
+
+    e2:'贯穿框架：个体 → 家庭 → 群体 → 组织 → 文明 → 综合，六个尺度共用一套机制描述。',
+
+    e3:'一个贯穿人物：周远。从会议室里汇报卡壳的三秒，走到行业惯例里的一句“坏消息要带方案”。',
+
+    e4:'第二十章专设一节「什么证据会推翻这个模型」，写明五类可证伪条件。',
+
+    e5:'第二十一章四个案例全部来自一线现场。没有一个是成功案例，只有“能过下去”的案例。',
+
+    e6:'附一节使用边界：不把感觉浪漫化、不把层级说成对立、不承诺疗效、不美化原始。',
+
+    f1:'序章 + 34 座城市 + 后记「三招记忆法」。',
+
+    f2:'每城三件套：地理小卡片、故事主菜、记忆钩子。',
+
+    f3:'覆盖北京、宁夏、新疆、香港、澳门、台湾等地。',
+
+    fn5_1:'十二章正文，从购物车到情绪经济与疗愈经济，追问压力、快乐与时代。',
+
+    fn5_2:'核心论点：输入与输出的动态平衡是心理健康的底层机制。',
+
+    fn5_3:'新增「中道与自控」哲学章与「铁笼与附近」社会学章。',
+
+    fn5_4:'九张白底学术风图表、32 条可核验文献，全部内嵌可离线阅读。',
+
+    fn5_5:'每章配场景、边读边测与一句话小结，附一周能量账本，可复制使用。',
+
+    fn6_1:'全书 27 章：序论、六卷、两组深度专题与终论。',
+
+    fn6_2:'核心命题：主动不是性格特质，而是主体在因果链条中的位置。',
+
+    fn6_3:'新增四章硬内容：预测加工、承认操作化、机会结构测量、行为遗传学；卷六扩展至国家与政治领域，第二组专题补齐政治层测量、行政负担与渠道比较。',
+
+    fn6_4:'29 幅概念图与 12 张数据表，图表全部内嵌可离线阅读。',
+
+    fn6_5:'223 条分层书目，含 32 条 DOI 与 12 条 PMID 可核验标识。',
+
+    fn7_1:'三权诊断、五要素操作语法与五层递进模型。',
+
+    fn7_2:'核心命题：张力的问题不在强度，而在设定权、终止权与目的权的失落。',
+
+    fn7_3:'第五部分深度专题：神经内分泌机制、剂量—反应、干预方案比较与案例剖析。',
+
+    fn7_4:'16 幅概念图与 17 张表，覆盖身体到社会文化五个层级。',
+
+    fn7_5:'183 条分层书目与四道伦理闸门，明确禁止把结构问题改写为个人责任。',
+
+    fn8_1:'五编十九章：基础与机制、现场作业、人群与组织、管理与指挥、方法与伦理。管理与指挥独立成编，覆盖体制法制、现场指挥部、队伍能力、演练质控，并以一章国际比较收束，回答“什么能借、什么不能借”。',
+
+    fn8_2:'每章配学习目标、关键术语、章首案例、本章小结、思考与练习、延伸阅读；附录 E 给出 48 学时教学大纲、六项实践环节与 30/30/40 考核方案，可直接开课。',
+
+    fn8_3:'26 幅白底学术图表与 84 张对比表，覆盖双通路、睡眠循环、反应谱系、分流决策、稳定化阶梯、双程模型、需求与投入错配、指挥结构、演练闭环与五国体制定位。',
+
+    fn8_4:'102 条可核验文献与法规，含 WHO 心理急救指南与 mhGAP-HIG、IASC 指南、NICE NG116、ICD-11 与 DSM-5、美国《斯塔福德法》与 SAMHSA 危机咨询项目指南、日本 DPAT 活动要领导则，以及国内立法与政策文件。',
+
+    fn8_5:'附录含筛查工具清单、心理急救现场操作卡、预案自查 20 项、术语表与 19 个案例索引；全书贯穿“不做诊断、不强制叙事、不强制疏导”三条红线。'
+,
+    fn9_1:'序章 + 十二章 + 结语 + 三附录：从发现、机制到验证与应用的完整路径。',
+    fn9_2:'核心概念对“经验坐标／现代坐标”，附全书通用判断标准。',
+    fn9_3:'十四张白底学术配图与十五张对比表，覆盖时间轴、解剖层次、机制通路与证据矩阵。',
+    fn9_4:'二十余条可核验文献，含 DOI 与 PMID，涵盖 Nature、Science、Cochrane 等来源。',
+    fn9_5:'附录提供常用穴位速查、四步判断标准与读者自测，强调安全边界。'
+,
+    fn10_1:'序章 + 十二章 + 结语 + 附录，从裸恐惧到定价恐惧层层递进。',
+    fn10_2:'核心隐喻：恐惧的复利——死亡恐惧是本金，资本主义是利率，保险是复利计算器。',
+    fn10_3:'15 张学术配图，含哈雷生命表真实数据与 2025 年中国保险监管数据。',
+    fn10_4:'21 条真实参考文献，覆盖恐怖管理理论、前景理论、精算史与本土保险数据。',
+    fn10_5:'附录附恐惧理财三问、保单体检七步法与裸恐惧观察日志。',
+    fn11_1:'加密阅读：正文以密文存储，输入四位密码后在本机解密，密码不写入源码。',
+    fn11_2:'序章加十二章，从个人账目、组织损益到损益之道，三视角均衡推进。',
+    fn11_3:'核心概念对「不良资产／核心资产」，全书判断标准：压力测试。',
+    fn11_4:'十三张学术配图与六张对比表，二十四条真实可核验文献。',
+    fn11_5:'附录含资产负债表、压力测试十二问与九十天重配计划。',
+    fn12_1:'八章结构：引言 → 神经生理机制 → 感受性与个体差异 → 临床与生活应用（13 节）→ 典型情境 → 安全伦理与局限 → 未来方向 → 结语。',
+    fn12_2:'核心机制证据：Faymonville 的 PET 镇痛研究、Cojan 发表于 Neuron 的催眠瘫痪 fMRI、Egner 的 ACC-DLPFC 解耦、α/θ 脑电与迷走张力调节。',
+    fn12_3:'临床证据覆盖疼痛、IBS、PTSD、抑郁、围术期、分娩等 13 个领域，含 3 篇 Cochrane 综述与具体效应量。',
+    fn12_4:'专节辨析催眠、安慰剂与心理暗示的同与异；另设日常应用一节：自我催眠、睡眠、运动表现与数字化催眠 App。',
+    fn12_5:'87 条参考文献全部经 PubMed 逐条核验，含 PMID 与 DOI；顶刊占比约 26%（Lancet ×6、JAMA ×2、Neuron ×2 等）。',
+    fn24_1:'序章 + 十八章 + 结语 + 两个附录：场景、机制、边界、处方、自测与金句的标准章法。',
+    fn24_2:'核心命题：递质的作用由受体亚型、脑区与时标定义，而非由分子名定义；「多巴胺决定快乐」「血清素不够就抑郁」都省略了最关键的后半句。',
+    fn24_3:'14 张白底学术配图与 6 张对照表，覆盖家族总览、突触五关、共传递、谷氨酸受体、兴奋毒性、抑制性平衡、单胺通路、多巴胺、5-羟色胺、乙酰胆碱、神经肽、非经典信使、临床靶点地图与因果证据阶梯。',
+    fn24_4:'311 条经 PubMed E-utilities 实测核验的参考文献，305 条含 DOI，与配套学术综述共用同一核验文献库。',
+    fn24_5:'附录含读懂递质新闻、睡眠与唤醒基础自查、何时寻求医疗评估三张清单与证据版图；适合希望理解神经化学而不满足于口号式科普的读者。',
+    fn23_1:'序章 + 十八章 + 结语 + 两个附录：场景、机制、边界、处方、自测与金句的标准章法。',
+    fn23_2:'核心命题：心因性心脏疼的痛是真的，但「心因性」必须以规范排除急症与非阻塞性冠脉病变为前提；静息心电图正常从来不是免责证书。',
+    fn23_3:'14 张白底学术配图与 6 张对照表，覆盖三道闸门、证据阶梯、诊断史、痛觉增益、触发叠加、心脏焦虑回路、鉴别版图、红旗分诊与两周修复决策树。',
+    fn23_4:'268 条经 PubMed E-utilities 实测核验的参考文献，243 条含 DOI，与配套学术综述共用同一核验文献库。',
+    fn23_5:'附录含红旗症状自查、两周修复自查、转诊自查三张清单与证据版图；适合长期加班、睡眠不足、反复胸痛而检查阴性的读者。',
+    fn22_1:'序章 + 十八章 + 结语 + 两个附录：场景、机制、边界、处方、自测与金句的标准章法。',
+    fn22_2:'核心命题：梦不能凭空交付从未编码过的新能力；睡眠结算的是白天已经写下的痕迹，梦是这一结算在主观层面的可见舞台。',
+    fn22_3:'14 张白底学术配图与 5 张对照表，覆盖证据阶梯、梦中语言四层拆解、睡眠分期分工、清醒梦迁移、词汇零效应、定向孵化、情绪账本、延迟融入与决策树。',
+    fn22_4:'218 条经 PubMed E-utilities 实测核验的参考文献，含真实 PMID 与 DOI，与配套学术综述共用同一核验文献库。',
+    fn22_5:'附录含三张自测清单与证据版图；适合外语学习者、学生、家长与对睡眠与梦境科学感兴趣的普通读者。',
+    fn21_1:'序章 + 十九章 + 结语 + 两个附录：场景、机制、边界、处方、自测与金句的标准章法。',
+    fn21_2:'核心命题：睡眠不是把新知识塞进脑子的传送带，而是把白天已经留下的临时草稿转成长期资产的夜间结算系统；能被线索定向唤醒的是已有痕迹。',
+    fn21_3:'14 张白底学术配图与 5 张对照表，覆盖证据阶梯、编码与巩固分离、三阶段分工、线索通道、闭环门槛、技能增益、情绪账本、语言图式与决策树。',
+    fn21_4:'202 条经 PubMed E-utilities 实测核验的参考文献，含真实 PMID 与 DOI，与配套学术综述共用同一核验文献库。',
+    fn21_5:'附录含三张自测清单与证据版图；适合学生、家长、教师与对睡眠科学感兴趣的普通读者。',
+    fn20_1:'序章 + 十四章 + 结语 + 三个附录：场景、机制、边界、处方、自测与金句的标准章法。',
+    fn20_2:'核心命题：睡不够不是自律的失败，而是发育条件被制度时钟截断之后，由孩子在白天替全体大人支付的账单；优先去除干扰，而不是继续加码。',
+    fn20_3:'14 张白底学术配图与 5 张对照表，覆盖四维睡眠尺度、双过程模型、注意路径、记忆封存、情绪回路、学校延迟开学、周末补觉与分层决策路径。',
+    fn20_4:'143 条经 PubMed E-utilities 实测核验的参考文献，含真实 PMID 与 DOI，与配套学术综述共用同一核验文献库。',
+    fn20_5:'附录含家庭与学校五步核对清单、十二问自检与证据版图；适合家长、教师与学校管理者共读。',
+    fn19_1:'序章 + 十四章 + 结语 + 三个附录：场景、机制、边界、处方、自测与金句的标准章法。',
+    fn19_2:'核心命题：便宜的不是情绪，而是把情绪临时外包出去的成本——价格标签只写当下，长账本记录耐受、反弹、相互作用与延误诊疗。',
+    fn19_3:'14 张白底学术配图与 4 张对照表，覆盖四层合规阶梯、四条短路径、咖啡因睡眠债、证据阶梯、植物风险矩阵与五步选择流程。',
+    fn19_4:'112 条经 PubMed E-utilities 实测核验的参考文献，含真实 PMID 与 DOI，文内引文一一对应。',
+    fn19_5:'附录含现场五步核对清单、十二问自检与证据版图；与配套学术综述《情绪物质：合法廉价情绪调节物质的循证综述》共用同一核验文献库。',
+    fn18_1:'序章 + 十四章 + 结语 + 三个附录：场景、机制、边界、处方、自测与金句的标准章法。',
+    fn18_2:'核心命题：酒改动的是门槛而非人格——放大即刻奖赏线索、抬高抑制闸门、模糊同意与风险的账本。',
+    fn18_3:'14 张白底学术配图与 8 张对照表，覆盖酒精近视、倒 U 形剂量曲线、性腺轴、安全套事件链、同意四门槛与三层减害。',
+    fn18_4:'91 条经 PubMed E-utilities 实测核验的参考文献，含真实 PMID 与 DOI，文内引文一一对应。',
+    fn18_5:'附录含现场五步判断清单、十二问自检、核心词表与证据版图；与配套学术综述《酒精与性》共用同一核验文献库。',
+    fn16_1:'序章 + 十八章 + 结语 + 四个附录，五篇结构：概念地基、发生机制、零和为何胜出、关系落地、边界与伦理。',
+    fn16_2:'核心命题：双赢不是礼让，而是把零和账本改写成正和账本的能力；卷一《双赢学习法》的三声回声在此升级为正和生成模型。',
+    fn16_3:'18 张白底学术配图、22 张对比表，覆盖重复博弈、以牙还牙、互惠利他、分工与交易成本、信任声誉、制度四象限与边界矩阵。',
+    fn16_4:'48 条经 PubMed 与 Crossref 实测核验的参考文献，含真实 PMID 与 DOI，另附丛书卷一自引。',
+    fn16_5:'附录含十二问双赢自检表、核心机制词典、五类场景处方单与参考文献；五步流程可直接用于复核任何一笔合作。',
+    fn17_1:'序章 → 第一部分 测量的地基（三章）→ 第二部分 生物层：从神经到分子（三章）→ 第三部分 心理、家庭与群体（四章）→ 第四部分 融合与落地（两章）→ 结语 + 附录 A—D。',
+
+    fn17_2:'核心方法：把构念变成指标要过六道工序；每一项指标必须写明层级、采集方式、时间分辨率、成本与失效模式——五项缺一，指标即不可用。',
+
+    fn17_3:'指标全库 14 组 389 项：中枢与神经电、自主神经与心血管、内分泌免疫遗传、运动眼动语音表情、数字痕迹、自陈他评、关系群体文化、睡眠节律、应激容量、空间环境、临床功能、语言叙事、代谢体能、网络与平台行为。',
+
+    fn17_4:'新增「采集设备」维度：手机、穿戴、平台、样本、问卷、访谈、实验、体测、档案、地理十类，可按「手上有什么设备」反查可用指标；附录 D15 与图 16 给出设备 × 层级的交叉覆盖。',
+
+    fn17_5:'16 张图、49 张表、59 条文献；附录 B 给出 22 条研究设计检查清单，附录 C 覆盖伦理与合规要点，附录 D 是可按层级、分辨率、成本与设备四种方式检索的完整指标库。',
+
+    fn15_1:'序章 + 十八章 + 结语 + 四个附录，从睡眠认知溯源到个性化方案与伦理提醒。',
+    fn15_2:'核心隐喻：昼夜共和国——视交叉上核是中枢议会，光是执政官，褪黑素是夜间法令，腺苷是财政欠单。',
+    fn15_3:'23 张白底学术配图、24 张对比表，覆盖 90 分钟周期、三类损伤通路、补觉与午睡参数、光干预证据分层。',
+    fn15_4:'68 条 PubMed 逐条核验的参考文献，全部含 PMID 与 DOI；红光、40Hz 与双光技术按探索性证据降调处理。',
+    fn15_5:'附录含十四天睡眠观察日志、睡前两小时降级清单、就医红旗与术语速查、证据等级与技术边界速查。',
+    fn14_1:'序章 + 十一章 + 结语 + 四个附录，从替学生效应到三赢飞轮层层递进。',
+    fn14_2:'核心隐喻：三声回声——一次学习投入，同时激起掌握、愉悦与联结三重回报。',
+    fn14_3:'12 张白底学术配图、16 张对比表，覆盖提取练习、兴趣四阶段与同伴网络。',
+    fn14_4:'27 条真实可核验参考文献，全部含 DOI 或 PMID。',
+    fn14_5:'附录附三赢自评表、费曼式讲解清单、学习对子协议与 30 天打卡表。',
+
+    fn13_1:'序章 + 十一章 + 结语 + 附录，从能力圈到等待区层层递进。',
+    fn13_2:'核心隐喻：三层同心圆——能力圈、反推清单、等待区。',
+    fn13_3:'12 张白底学术配图与 14 张对比表，覆盖前景理论、延迟折扣与人格特质。',
+    fn13_4:'26 条真实可核验参考文献，全部含 DOI 链接。',
+    fn13_5:'附录附决策反推清单、等待区日志与心理账户审计表。',
+
+    g1:'作者序 + 前言 + 六部分 22 章 + 结语 + 参考文献 + 主题索引。',
+
+    g2:'六部分：导论 / 情绪种类 / 进化序列 / 社会功能 / 发展与个体差异 / 心理健康与未来。',
+
+    g3:'核心问题：情绪为何值得一部进化史，以及它如何塑造也更现代人的心理。'
+
+  },
+
+  en:{
+
+    page_title:'Library · Zhang Naozi',
+
+    lib_eyebrow:'Private library', lib_h:'My bookshelf', lib_p:'Just like a Kindle: covers, a shelf, and a book to open. Everything reads in the browser.',
+
+    lib_count:'24 titles', lib_sort:'Recently added',
+
+    b1_title:'Psychology Is a Way of Life', b1_author:'By Fatan & LLM', b1_meta:'28 chapters · 31 figures · 105k characters',
+
+    b1_desc:'Psychology is not a subject to study but a way to live. From being with yourself and others, to living with pain, and rereading yourself in a Chinese context.',
+
+    b1_cover:'Psychology<br>is a Way<br>of Life',
+
+    b2_title:'Back to Feeling', b2_author:'By Fatan & LLM', b2_meta:'Prologue + 6 parts, 21 chapters · 14 figures · 117k characters',
+
+    b2_desc:'Abstraction grows, and so does psychological distress — two sides of the same coin. Pain did not increase; it changed the form in which it speaks.',
+
+    b2_cover:'Back<br>to<br>Feeling', b2_sub:'Friction and Grounding',
+
+    b3_title:'A City, A Story', b3_author:'By Fatan & LLM', b3_meta:'Prologue + 34 cities · 598k characters',
+
+    b3_desc:'One city at a time: geography cards, the main story, and memory hooks that make a place and its name stick.',
+
+    b3_cover:'A City<br>A Story', b3_sub:'City memory',
+
+    b4_title:'The Evolution of Emotion', b4_author:'By Fatan & LLM', b4_meta:'Preface + 6 parts, 22 chapters · 14 figures · 2.03m characters',
+
+    b4_desc:'An evolutionary account of emotion: why it exists, how it is classified, the order in which it appears, and the cost of mismatch on modern mental health.',
+
+    b4_cover:'The<br>Evolution<br>of Emotion', b4_sub:'Evolutionary view',
+
+    b5_title:'The Emotional Ledger', b5_author:'By Fatan & LLM', b5_meta:'12 chapters · 9 figures · 19.3k chars',
+
+    b5_desc:'Mental health is a flexible balance of emotional giving and getting, traced from Aristotle’s golden mean to Weber’s iron cage.',
+
+    b5_cover:'Emotional<br>Ledger', b5_sub:'The Input-Output Balance of Mental Health',
+
+    b6_title:'On Agency', b6_author:'By Fatan & LLM', b6_meta:'Intro+6 volumes+7 depth chapters · 29 figs · 32k chars',
+
+    b6_desc:'Agency is not a trait but a position in the causal chain — a five-layer framework from philosophy and the state to institutions.',
+
+    b6_cover:'On<br>Agency', b6_sub:'Sequel to Active Tension',
+
+    b7_title:'Active Tension', b7_author:'By Fatan & LLM', b7_meta:'Framework+5 levels+depth topics · 16 figs · full manuscript',
+
+    b7_desc:'The problem is not too much stress but the loss of three rights — a dosed, stoppable, purposeful framework for tension.',
+
+    b7_cover:'Active<br>Tension', b7_sub:'From body to culture',
+
+    b8_title:'Emergency Psychology', b8_author:'By Fatan & LLM', b8_meta:'19 chapters · 26 figures · 84 tables · 102 references · 155k characters',
+
+    b8_desc:'A complete textbook in five parts and nineteen chapters, treating management and command as a subject in its own right, comparing the American, Russian, Japanese and British systems, and closing with method, evidence and ethics.',
+
+    b8_cover:'Emergency<br>Psychology', b8_sub:'Individual, Field, System',
+    b9_title:'The Discovery of Acupuncture Points', b9_author:'By Fatan & LLM', b9_meta:'Prologue + 12 chapters + epilogue + 3 appendices · 14 figs · 14.5k chars',
+    b9_desc:'Acupuncture points are not an invention of mysticism but empirical data. This book traces them from stone lancets and Mawangdui manuscripts to neuroscience and clinical trials.',
+    b9_cover:'Acupuncture<br>Points', b9_sub:'A Body Map from the Neijing to Neuroscience',
+    b10_title:'The Compound Interest of Fear', b10_author:'By Fatan & LLM', b10_meta:'Prologue + 12 chapters · 15 figures · 10.2k chars',
+    b10_desc:'Death anxiety is the principal, capitalism the interest rate, insurance the calculator — a history of how fear is priced.',
+    b10_cover:'Compound<br>Interest of Fear', b10_sub:'Death Anxiety, Capitalists and Insurance',
+    b11_title:'Crisis as Clearance', b11_author:'By Fatan & LLM', b11_meta:'12 chapters · 13 figures · 12k chars · Password protected',
+    b11_desc:'Crisis does not create losses; it only reveals them. A general course on loss, clearance and reallocation across personal, organizational and cultural perspectives.',
+    b11_cover:'Crisis<br>as<br>Clearance', b11_sub:'A General Course on Loss, Clearance and Reallocation',
+    b12_title:'Hypnosis: Effects and Neural Mechanisms', b12_author:'By Fatan & LLM', b12_meta:'8 chapters · 3 tables · 87 references · 13k characters',
+
+    b12_desc:'From 18th-century animal magnetism to modern neuroscience: PET/fMRI imaging, EEG, autonomic evidence and 87 PubMed-verified references on how hypnosis works, where it helps, and how it differs from placebo.',
+
+    b12_cover:'Hypnosis<br>Effects &<br>Mechanisms', b12_sub:'From neural circuits to clinical evidence',
+    b24_title:'The Neurotransmitter Collection', b24_author:'By Fatan & LLM', b24_meta:'Prologue + 18 chapters · 14 figures · 9.3k chars',
+    b24_desc:'Not mood buttons, but chemical messages of different speeds and reach. Through the metaphor of a brain city and its messenger systems, this book connects glutamate, GABA, monoamines, acetylcholine, neuropeptides and non-classical messengers: from the five synaptic gates and cotransmission to reward prediction error, sleep pressure, the gut-brain axis and the evidence ladder for causality, grounded in 311 PubMed-verified references.',
+    b24_cover:'Neuro<br>transmitters', b24_sub:'Messengers of a Brain City',
+    b23_title:'When the Heart Aches', b23_author:'By Fatan & LLM', b23_meta:'Prologue + 18 chapters · 14 figures · 8.6k chars',
+    b23_desc:'The pain is real; only the alarm is set too sensitively. Through three gates, this book explains chest pain after overtime, sleep loss and drinking: first red-flag triage and proper evaluation, then sleep and alcohol repair, and finally cardiac anxiety and the uncertainty loop, grounded in 268 PubMed-verified references.',
+    b23_cover:'When the<br>Heart Aches', b23_sub:'Why the Heart Hurts Without a Cause',
+    b22_title:'Learning in Dreams', b22_author:'By Fatan & LLM', b22_meta:'Prologue + 18 chapters · 14 figures · 8.5k chars',
+    b22_desc:'Dreams are not classrooms but the nightly stage where the day is settled. Dreams cannot encode new skills, yet they consolidate, recombine and rehearse traces already written during waking life. Starting from speaking English in a stressful dream, this book traces dream language, lucid rehearsal, sleep cues, targeted incubation, the emotional ledger and clinical boundaries, grounded in 218 PubMed-verified references.',
+    b22_cover:'Learning in<br>Dreams', b22_sub:'A Nightly Stage, Not a Classroom',
+    b21_title:'Sleeping Is Learning', b21_author:'By Fatan & LLM', b21_meta:'Prologue + 19 chapters · 14 figures · 10k chars',
+    b21_desc:'Sleep does not pour new knowledge into the brain; it settles drafts written during the day into long-term assets. Through the metaphor of a night ledger, this book traces encoding versus consolidation, targeted memory reactivation, odour and sound cues, closed-loop slow-wave stimulation, motor and emotional processing, failures and boundaries, grounded in 202 PubMed-verified references.',
+    b21_cover:'Sleeping Is<br>Learning', b21_sub:'Daytime Drafts, Nightly Settlements',
+    b20_title:'The Student Sleep Experiment', b20_author:'By Fatan & LLM', b20_meta:'Prologue + 14 chapters · 14 figures · 10k chars',
+    b20_desc:'Insufficient sleep is not a failure of self-discipline but a developmental condition truncated by the institutional clock. Through the metaphor of an unregistered experiment in the classroom, this book traces duration and regularity, attention and memory, bidirectional mood loops, school schedules and intervention ladders, grounded in 143 PubMed-verified references.',
+    b20_cover:'Student Sleep<br>Experiment', b20_sub:'The Unregistered Classroom Trial',
+    b19_title:'Cheap Mood Substances', b19_author:'By Fatan & LLM', b19_meta:'Prologue + 14 chapters · 14 figures · 9k chars',
+    b19_desc:'What is cheap is not mood, but the cost of outsourcing it for a moment. Through short paths, narrow windows and long ledgers, this book traces caffeine, theanine, micronutrients, botanicals, price expectations, interactions and regulatory boundaries, grounded in 112 PubMed-verified references.',
+    b19_cover:'Mood<br>Substances', b19_sub:'The Price of Cheap Comfort',
+    b18_title:'Alcohol & Sexuality', b18_author:'By Fatan & LLM', b18_meta:'Prologue + 14 chapters · 14 figures · 11k chars',
+    b18_desc:'Alcohol does not create desire; it lifts the brake and blurs the ledger. Through two gates and a blurred ledger, this book traces dose response, sexual function, protection, consent and blackout, and three-layer harm reduction, grounded in 91 PubMed-verified references.',
+    b18_cover:'Alcohol<br>&amp; Sex', b18_sub:'Before Sobriety Returns',
+    b16_title:'On Win-Win', b16_author:'By Fatan & LLM', b16_meta:'Prologue + 18 chapters · 18 figures · 16k chars',
+    b16_desc:'Win-win is not concession, but the capacity to rewrite a zero-sum ledger into a positive-sum one. Volume II of the Win-Win series elevates the three echoes of learning into a general theory of cooperation, institutions and boundaries.',
+    b16_cover:'On<br>Win-Win', b16_sub:'From One Exchange to a Civilization',
+    b17_title:'Quantifying the Mind', b17_author:'By Fatan & LLM', b17_meta:'Prologue + 4 parts / 12 chapters + 4 appendices · 16 figures · 49 tables · 389 indicators · 59 references · 58k characters',
+
+    b17_desc:'How finely can a mental state be measured? Across biological, psychological, social and cultural levels, this book breaks emotion, stress, trauma and relationship into 389 observable indicators in 14 families — each with acquisition method, temporal resolution, cost and dominant failure mode.',
+
+    b17_cover:'Quantifying<br>the Mind', b17_sub:'From multimodal signals to calibrated prediction',
+
+    b15_title:'The Science of Sleep', b15_author:'By Fatan & LLM', b15_meta:'Prologue + 18 chapters · 23 figures · 26k chars',
+    b15_desc:'Sleep is not consciousness switched off, but the body’s busiest night shift. Through the metaphor of the "Republic of Day and Night", it links circadian mechanisms, damage pathways, recovery, light interventions and evidence-based insomnia care.',
+    b15_cover:'The Science<br>of Sleep', b15_sub:'The Order of Night',
+    b14_title:'The Win-Win-Win Learning Method', b14_author:'By Fatan & LLM', b14_meta:'Prologue + 11 chapters · 12 figures · 15k chars',
+    b14_desc:'From the win-win of teaching and learning to task, joy and relationships: one investment, three returns.',
+    b14_cover:'Win-Win-Win<br>Learning', b14_sub:'One investment, three returns',
+
+    b13_title:'The Psychology of Buffett', b13_author:'By Fatan & LLM', b13_meta:'Prologue + 11 chapters · 12 figures · 14k chars',
+    b13_desc:'A psychologist\'s anatomy of Buffett\'s legacy: circle of competence, inversion checklist and the waiting zone.',
+    b13_cover:'The Psychology<br>of Buffett', b13_sub:'The Anatomy of Judgment After Buffett',
+
+    read:'Start reading →', details:'Book details',
+
+    note_title:'Reading notes', note:'All 17 books are single HTML files with every figure embedded — save them for offline reading. Each includes contents, reading-position tracking, and chapter navigation.',
+
+    aa:'Aa appearance', aa_white:'White', aa_sepia:'Sepia', aa_dark:'Night',
+
+    detail_about:'About this book', detail_structure:'Structure', detail_toc:'At a glance',
+
+    d1:'Prologue + six parts, 28 chapters + a 30-day experiment + four appendices.',
+
+    d2:'Through-line: See → Understand → Choose → Act.',
+
+    d3:'Three recurring characters — Arlan, Lao Zhou, and Xiaoman — walk from part one to part six.',
+
+    d4:'Part four focuses on stress, trauma, grief, intolerance of uncertainty, and psychological first aid.',
+
+    d5:'Part five returns to the Chinese context: the relational self, traditional wisdom, face and renqing, and localized research.',
+
+    e1:'Prologue + six parts, 21 chapters + epilogue + three appendices: warning signs and referral, a 21-day protocol, a six-dimension observation sheet.',
+
+    e2:'Through-line: individual → family → community → organization → civilization → synthesis, one mechanism described at six scales.',
+
+    e3:'One recurring figure, Zhou Yuan: from a three-second freeze while reporting in a meeting to an industry habit of never bringing bad news without a plan.',
+
+    e4:'Chapter 20 devotes a section to what evidence would overturn the model, listing five falsifiability conditions.',
+
+    e5:'The four cases in chapter 21 all come from fieldwork. None is a success story, only stories of getting by.',
+
+    e6:'A closing note on limits: no romancing of feeling, no pitting cognition against it, no promise of cure, no idealizing of the primitive.',
+
+    f1:'Prologue + 34 cities + an afterword on three memory techniques.',
+
+    f2:'Each city: a geography card, the main story, and a memory hook.',
+
+    f3:'Covers Beijing, Ningxia, Xinjiang, Hong Kong (China), Macao (China), Taiwan (China), and more.',
+
+    fn5_1:'Twelve chapters, from the shopping cart to the economies of emotion and healing.',
+
+    fn5_2:'Core thesis: dynamic balance between input and output underlies mental health.',
+
+    fn5_3:'New chapters on the philosophical golden mean and the sociological roots of imbalance.',
+
+    fn5_4:'Nine academic-style figures and 32 verifiable references, all embedded for offline use.',
+
+    fn5_5:'Each chapter opens with a scene, a self-check and a one-line takeaway; includes a copyable weekly energy ledger.',
+
+    fn6_1:'27 chapters: intro, six volumes, two sets of depth topics, and conclusion.',
+
+    fn6_2:'Core thesis: agency is a position in the causal chain, not a trait.',
+
+    fn6_3:'Four new chapters: predictive processing, recognition, opportunity structure, behavior genetics; Volume VI extends to state and politics, with a second depth set on measurement, administrative burden and channels.',
+
+    fn6_4:'29 concept figures and 12 tables, all embedded for offline reading.',
+
+    fn6_5:'223 annotated references with 32 verified DOIs and 12 PMIDs.',
+
+    fn7_1:'Three-rights diagnosis, five-element grammar, and a five-level model.',
+
+    fn7_2:'The problem is not intensity but the loss of setting, stopping, and purpose rights.',
+
+    fn7_3:'Depth topics: neuroendocrine mechanisms, dose-response, intervention comparison, case analysis.',
+
+    fn7_4:'16 concept figures and 17 tables spanning body to culture.',
+
+    fn7_5:'183 annotated references and four ethical gates against victim-blaming.',
+
+    fn8_1:'Five parts, nineteen chapters: foundations and mechanisms; field work; people and organisations; management and command; method and ethics. Management and command form a part of their own and close with an international comparison.',
+
+    fn8_2:'Every chapter carries objectives, key terms, an opening case, a summary, exercises and further reading. Appendix E supplies a 48-hour syllabus, six practical exercises and a 30/30/40 assessment scheme.',
+
+    fn8_3:'Twenty-six academic-style figures and eighty-four comparison tables covering dual pathways, the sleep loop, the response spectrum, triage, the stabilisation ladder, the dual process model, need-versus-investment mismatch, command structure, the drill cycle and the positioning of five national systems.',
+
+    fn8_4:'One hundred and two verifiable references and statutes, including WHO PFA and mhGAP-HIG, IASC guidance, NICE NG116, ICD-11 and DSM-5, the US Stafford Act and SAMHSA crisis counselling guidance, Japanese and Russian regulatory documents, plus Chinese legislation.',
+
+    fn8_5:'Appendices include a screening-instrument list, a field PFA card, a twenty-item plan checklist, a glossary and an index of nineteen cases. Three red lines run throughout: no diagnosis, no forced narration, no forced debriefing.'
+,
+    fn9_1:'Prologue, 12 chapters, epilogue and 3 appendices: a full path from discovery to application.',
+    fn9_2:'A core concept pair: empirical coordinates vs modern coordinates, with a book-wide test.',
+    fn9_3:'14 academic figures and 15 comparison tables covering timelines, anatomy and evidence.',
+    fn9_4:'20+ verifiable references with DOI and PMID, including Nature, Science and Cochrane.',
+    fn9_5:'Appendices with a quick-reference point guide, a four-step test and reader self-checks.'
+,
+    fn10_1:'Prologue + 12 chapters + epilogue + appendix, from bare fear to priced fear.',
+    fn10_2:'Core metaphor: fear compounds — death anxiety is the principal, capitalism the rate, insurance the calculator.',
+    fn10_3:'15 academic figures, including Halley’s real life table and 2025 Chinese insurance regulator data.',
+    fn10_4:'21 verifiable references covering terror management, prospect theory, actuarial history and Chinese insurance data.',
+    fn10_5:'Appendix with a three-question checklist, a seven-step policy audit and a bare-fear journal.',
+    fn11_1:'Password protected: the text is stored as ciphertext and decrypted locally; the password is not in the source.',
+    fn11_2:'A prologue and twelve chapters across personal, organizational and cultural perspectives.',
+    fn11_3:'Core concepts of bad assets and core assets, with stress testing as the universal criterion.',
+    fn11_4:'Thirteen academic figures, six comparison tables and twenty-four verifiable references.',
+    fn11_5:'An appendix with a balance sheet, twelve stress-test questions and a ninety-day plan.',
+    fn12_1:'Eight chapters: introduction → neural mechanisms → susceptibility and individual differences → clinical and daily-life applications (13 sections) → cases → safety, ethics and limits → future directions → conclusion.',
+    fn12_2:'Core mechanistic evidence: Faymonville\u2019s PET analgesia studies, Cojan\u2019s hypnotic paralysis fMRI in Neuron, Egner\u2019s ACC-DLPFC decoupling, alpha/theta EEG and vagal-tone modulation.',
+    fn12_3:'Clinical evidence spans 13 areas including pain, IBS, PTSD, depression, perioperative care and childbirth, with 3 Cochrane reviews and specific effect sizes.',
+    fn12_4:'A dedicated section contrasts hypnosis, placebo and suggestion; a further section covers daily-life uses: self-hypnosis, sleep, sport performance and hypnosis apps.',
+    fn12_5:'All 87 references were individually verified on PubMed with PMID and DOI; roughly 26% are top-tier journals (Lancet ×6, JAMA ×2, Neuron ×2).',
+    fn24_1:'Prologue + 18 chapters + epilogue + 2 appendices, built on scene, mechanism, boundary, prescription, self-check and key line.',
+    fn24_2:'Core thesis: a transmitter is defined by receptor subtype, circuit and timescale, not by its molecular name; slogans such as dopamine equals happiness omit the essential second half.',
+    fn24_3:'14 academic figures and 6 comparison tables covering the family map, five synaptic gates, cotransmission, glutamate receptors, excitotoxicity, inhibitory balance, monoamine pathways, dopamine, serotonin, acetylcholine, neuropeptides, non-classical messengers, clinical target map and the evidence ladder.',
+    fn24_4:'311 references verified through PubMed E-utilities, 305 with DOIs, sharing the verified reference base with the companion review.',
+    fn24_5:'Appendices include three checklists on reading neurotransmitter news, sleep and arousal, and when to seek medical evaluation, plus the evidence map for readers who want more than slogan science.',
+    fn23_1:'Prologue + 18 chapters + epilogue + 2 appendices, built on scene, mechanism, boundary, prescription, self-check and key line.',
+    fn23_2:'Core thesis: psychogenic cardiac pain is real, yet the label requires proper exclusion of emergencies and non-obstructive coronary disease; a normal resting ECG is never a blanket clearance.',
+    fn23_3:'14 academic figures and 6 comparison tables covering the three gates, evidence ladder, diagnostic history, pain gain, trigger stacking, cardiac anxiety loop, differential map, red-flag triage and a two-week decision tree.',
+    fn23_4:'268 references verified through PubMed E-utilities, 243 with DOIs, sharing the verified reference base with the companion review.',
+    fn23_5:'Appendices include red-flag, two-week repair and referral self-check lists plus the evidence map for readers with chest pain after overwork and poor sleep.',
+    fn22_1:'Prologue + 18 chapters + epilogue + 2 appendices, built on scene, mechanism, boundary, prescription, self-check and key line.',
+    fn22_2:'Core thesis: dreams cannot deliver unencoded abilities; sleep settles traces already written during the day, and dreaming is the visible stage of that settlement.',
+    fn22_3:'14 academic figures and 5 comparison tables covering the evidence ladder, four layers of dream language, sleep-stage division, lucid transfer, vocabulary null effects, incubation, emotional ledger, dream lag and a decision tree.',
+    fn22_4:'218 references verified through PubMed E-utilities with real PMIDs and DOIs, sharing the verified reference base with the companion review.',
+    fn22_5:'Appendices include three self-check lists and the evidence map for language learners, students, parents and general readers.',
+    fn21_1:'Prologue + 19 chapters + epilogue + 2 appendices, built on scene, mechanism, boundary, prescription, self-check and key line.',
+    fn21_2:'Core thesis: sleep is not a conveyor belt for pouring new knowledge into the brain, but a nightly settlement system turning daytime drafts into long-term assets; cues can only reactivate existing traces.',
+    fn21_3:'14 academic figures and 5 comparison tables covering the evidence ladder, encoding-consolidation split, sleep-stage division, cue channels, closed-loop gates, motor gains, emotional ledger, language schema and a decision tree.',
+    fn21_4:'202 references verified through PubMed E-utilities with real PMIDs and DOIs, sharing the verified reference base with the companion review.',
+    fn21_5:'Appendices include three self-check lists and the evidence map for students, parents, teachers and general readers.',
+    fn20_1:'Prologue + 14 chapters + epilogue + 3 appendices, built on scene, mechanism, boundary, prescription, self-check and key line.',
+    fn20_2:'Core thesis: insufficient sleep is not a failure of self-discipline but a developmental condition truncated by the institutional clock; remove interference before adding pressure.',
+    fn20_3:'14 academic figures and 5 comparison tables covering four dimensions of sleep, the two-process model, attention pathways, memory consolidation, affect circuits, delayed school start, weekend catch-up and a layered decision path.',
+    fn20_4:'143 references verified through PubMed E-utilities with real PMIDs and DOIs, sharing the verified reference base with the companion review.',
+    fn20_5:'Appendices include a five-step home and school checklist, a 12-question self-check and the evidence map for parents, teachers and school leaders.',
+    fn19_1:'Prologue + 14 chapters + epilogue + 3 appendices, built on scene, mechanism, boundary, prescription, self-check and key line.',
+    fn19_2:'Core thesis: what is cheap is not mood but the cost of outsourcing it, since the price tag records only the moment while the long ledger records tolerance, rebound, interactions and delayed care.',
+    fn19_3:'14 academic figures and 4 comparison tables covering the four-tier legal ladder, four short pathways, caffeine sleep debt, evidence ladder, botanical risk matrix and five-step decision flow.',
+    fn19_4:'112 references verified through PubMed E-utilities with real PMIDs and DOIs, each cited in the companion review.',
+    fn19_5:'Appendices include a five-step on-site checklist, a 12-question self-check and the evidence map, sharing the verified reference base with the companion review.',
+    fn18_1:'Prologue + 14 chapters + epilogue + 3 appendices, built on scene, mechanism, boundary, prescription, self-check and key line.',
+    fn18_2:'Core thesis: alcohol changes thresholds rather than character, amplifying immediate cues, lifting inhibition and blurring the ledger of consent and risk.',
+    fn18_3:'14 academic figures and 8 comparison tables covering alcohol myopia, the inverted-U dose curve, the HPG axis, condom event chains, four gates of consent and three-layer harm reduction.',
+    fn18_4:'91 references verified through PubMed E-utilities with real PMIDs and DOIs, each cited in the text.',
+    fn18_5:'Appendices include a five-step on-site checklist, a 12-question self-check, a glossary and the evidence map, sharing the verified reference base with the companion review.',
+    fn16_1:'Prologue + 18 chapters + epilogue + 4 appendices in five parts: foundations, mechanisms, why zero-sum wins, applications, and boundaries.',
+    fn16_2:'Core thesis: win-win is not concession, but the capacity to rewrite a zero-sum ledger into a positive-sum one, extending Volume I’s three echoes into a general model.',
+    fn16_3:'18 academic figures and 22 comparison tables covering repeated games, tit-for-tat, reciprocity, transaction costs, trust, institutional quadrants and the boundary matrix.',
+    fn16_4:'48 references verified against PubMed and Crossref with real PMIDs and DOIs, plus a citation to Volume I of the same series.',
+    fn16_5:'Appendices include a 12-question self-check, a mechanism glossary, five scenario prescriptions and references, with a five-step verification flow.',
+    fn17_1:'Prologue → Part I Foundations of measurement (3 chapters) → Part II The biological layer (3) → Part III Psychological, family and group (4) → Part IV Fusion and deployment (2) → epilogue + appendices A–D.',
+
+    fn17_2:'Core method: six steps turn a construct into an indicator, and every indicator must state its level, acquisition method, temporal resolution, cost and dominant failure mode — miss one and it is not usable.',
+
+    fn17_3:'The full library holds 389 indicators in 14 families: central and autonomic physiology, endocrine/immune/genetic, motor–oculomotor–vocal–facial behaviour, digital traces, self- and informant report, relationship and culture, sleep and circadian rhythm, stress capacity, space and environment, clinical utilisation, language and narrative, metabolism and fitness, and online platform behaviour.',
+
+    fn17_4:'An acquisition-device dimension — phone, wearable, platform, biosample, questionnaire, interview, laboratory, physical test, record and geospatial — lets readers look up indicators by the equipment they have; appendix D15 and figure 16 map devices against levels.',
+
+    fn17_5:'16 figures, 49 tables and 59 references; appendix B is a 22-item design checklist, appendix C covers ethics and compliance, and appendix D is the full library searchable by level, resolution, cost or device.',
+
+    fn15_1:'Prologue + 18 chapters + epilogue + 4 appendices, from the history of sleep ideas to personalised plans and ethics.',
+    fn15_2:'Core metaphor: the Republic of Day and Night — the SCN as parliament, light as executive, melatonin as night decree, adenosine as fiscal debt.',
+    fn15_3:'23 academic figures and 24 comparison tables covering 90-minute cycles, three damage pathways, recovery naps and layered evidence for light interventions.',
+    fn15_4:'68 PubMed-verified references with PMID and DOI; red light, 40 Hz flicker and dual-light techniques are carefully graded as exploratory.',
+    fn15_5:'Appendices include a 14-day sleep log, a two-hour wind-down checklist, red flags and a glossary, plus an evidence-grade quick reference.',
+    fn14_1:'Prologue + 11 chapters + epilogue + 4 appendices, from the protégé effect to the three-win flywheel.',
+    fn14_2:'Core metaphor: three echoes — one learning investment producing mastery, joy and connection.',
+    fn14_3:'12 academic figures and 16 comparison tables covering retrieval practice and interest development.',
+    fn14_4:'27 verifiable references, each with a DOI or PMID.',
+    fn14_5:'Appendices with a self-check, a Feynman-style script, a study-pair protocol and a 30-day tracker.',
+
+    fn13_1:'Prologue + 11 chapters + epilogue + appendix, from competence to the waiting zone.',
+    fn13_2:'Core metaphor: three concentric circles — competence, inversion checklist and waiting zone.',
+    fn13_3:'12 academic figures and 14 comparison tables covering prospect theory, delay discounting and personality.',
+    fn13_4:'26 verifiable references, each with a DOI link.',
+    fn13_5:'Appendix with an inversion checklist, a waiting-zone journal and a mental-accounting audit.',
+
+    g1:'Preface + 6 parts, 22 chapters + epilogue + references + index.',
+
+    g2:'Six parts: introduction / kinds of emotion / evolutionary sequence / social functions / development and differences / mental health and the future.',
+
+    g3:'Core question: why emotion deserves an evolutionary history, and how it shapes — and strains — modern mental life.'
+
+  }
+
+};
+
+</script>
+
+</head>
+
+<body>
+
+
+
+<nav class="nav"><div class="wrap nav-in">
+
+  <a class="logo" href="../index.html"><span class="logo-mark">脑</span><span>长脑子<small data-i18n="site_sub">ZHANGNAOZI · PERSONAL SITE</small></span></a>
+
+  <div class="nav-links"><a href="../index.html" data-i18n="nav_home">首页</a><a href="../knowledge/index.html" class="active" data-i18n="nav_knowledge">知识库</a><a href="../works/index.html" data-i18n="nav_works">作品</a><a href="../lab/index.html" data-i18n="nav_lab">实验室</a><a href="../insights/index.html" data-i18n="nav_insights">思考</a><a href="../about/index.html" data-i18n="nav_about">关于</a><a class="nav-kids" href="../brain/index.html"><span data-i18n="nav_kids">儿童乐园</span> ↗</a></div>
+
+  <div class="nav-tools"><a class="tool ic" href="../search/index.html" title="搜索 / Search" aria-label="搜索">⌕</a><a class="tool gh" href="https://github.com/zhangnaozi119" target="_blank" rel="noopener" title="GitHub">GitHub</a>
+
+    <button class="tool" data-theme-toggle>☾ 深色</button>
+
+    <button class="tool lang-toggle" data-lang-toggle aria-label="Switch to English"><span class="zh">EN</span><span class="en">中</span></button>
+
+    <button class="menu-btn" data-menu aria-label="menu">☰</button>
+
+  </div>
+
+</div></nav>
+
+
+
+<div class="page-head"><div class="wrap">
+  <p style="margin:0 0 10px;font-size:12.5px;opacity:.75">隶属 <a href="../knowledge/index.html" style="text-decoration:underline">知识库</a> · 综述 / 书库 / 读书笔记</p>
+
+  <span class="eyebrow" data-i18n="lib_eyebrow">知识库 · 私人书库</span>
+
+  <h1 data-i18n="lib_h">我的书架</h1>
+
+  <p data-i18n="lib_p">像 Kindle 一样：封面、书架、翻开来读。所有书都能在浏览器里直接读完。</p>
+
+</div></div>
+
+
+
+<section class="section library"><div class="wrap">
+
+  <div class="lib-bar">
+
+    <div><h2 data-i18n="lib_count">24 本已上架</h2><span class="muted" style="font-size:12px" data-i18n="lib_sort">最近添加</span></div>
+
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+
+      <span class="aa-pill">🅰️ <span data-i18n="aa">Aa 阅读外观</span>
+
+        <button class="tool" id="aa-white" style="padding:2px 7px;font-size:11px" data-i18n="aa_white">白</button>
+
+        <button class="tool" id="aa-sepia" style="padding:2px 7px;font-size:11px" data-i18n="aa_sepia">羊皮纸</button>
+
+        <button class="tool" id="aa-dark" style="padding:2px 7px;font-size:11px" data-i18n="aa_dark">夜</button>
+
+      </span>
+
+      <div class="view-switch">
+
+        <button id="view-grid" class="on" data-i18n="view_grid">网格</button>
+
+        <button id="view-list" data-i18n="view_list">列表</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="shelf-line"></div>
+
+  <div id="book-grid" class="book-grid">
+    <a class="book-card" href="neurotransmitters/index.html">
+      <div class="cover cover-art"><img src="neurotransmitters/cover.png" alt="神经递质集合 封面" loading="lazy"></div>
+      <h3 data-i18n="b24_title">神经递质集合</h3>
+      <div class="by" data-i18n="b24_author">伐檀 大模型 著</div>
+      <div class="meta-line" data-i18n="b24_meta">序章+十八章 · 14图6表 · 0.93万字</div>
+    </a>
+
+    <a class="book-card" href="heart-pain/index.html">
+      <div class="cover cover-art"><img src="heart-pain/cover.png" alt="心疼 封面" loading="lazy"></div>
+      <h3 data-i18n="b23_title">心疼</h3>
+      <div class="by" data-i18n="b23_author">伐檀 大模型 著</div>
+      <div class="meta-line" data-i18n="b23_meta">序章+十八章 · 14图6表 · 0.86万字</div>
+    </a>
+
+    <a class="book-card" href="dream-learning/index.html">
+      <div class="cover cover-art"><img src="dream-learning/cover.png" alt="梦中学 封面" loading="lazy"></div>
+      <h3 data-i18n="b22_title">梦中学</h3>
+      <div class="by" data-i18n="b22_author">伐檀 大模型 著</div>
+      <div class="meta-line" data-i18n="b22_meta">序章+十八章 · 14图5表 · 0.85万字</div>
+    </a>
+
+    <a class="book-card" href="sleep-learning/index.html">
+      <div class="cover cover-art"><img src="sleep-learning/cover.png" alt="睡觉就是学习 封面" loading="lazy"></div>
+      <h3 data-i18n="b21_title">睡觉就是学习</h3>
+      <div class="by" data-i18n="b21_author">伐檀 大模型 著</div>
+      <div class="meta-line" data-i18n="b21_meta">序章+十九章 · 14图5表 · 1.0万字</div>
+    </a>
+
+    <a class="book-card" href="quantifying-the-mind/index.html">
+      <div class="cover cover-art"><img src="quantifying-the-mind/cover.png" alt="人心的量化 封面" loading="lazy"></div>
+      <h3 data-i18n="b17_title">人心的量化</h3>
+      <div class="by" data-i18n="b17_author">伐檀 大模型 著</div>
+      <div class="meta-line" data-i18n="b17_meta">序章 + 四部分十二章 + 结语 + 四附录 · 16 图 49 表 · 389 项指标 · 5.8 万字</div>
+    </a>
+
+    <a class="book-card" href="student-sleep-experiment/index.html">
+      <div class="cover cover-art"><img src="student-sleep-experiment/cover.png" alt="中小学生的睡眠剥夺实验场 封面" loading="lazy"></div>
+      <h3 data-i18n="b20_title">中小学生的睡眠剥夺实验场</h3>
+      <div class="by" data-i18n="b20_author">伐檀 大模型 著</div>
+      <div class="meta-line" data-i18n="b20_meta">序章+十四章 · 14图5表 · 1.0万字</div>
+    </a>
+
+    <a class="book-card" href="cheap-mood-substances/index.html">
+      <div class="cover cover-art"><img src="cheap-mood-substances/cover.png" alt="情绪物质 封面" loading="lazy"></div>
+      <h3 data-i18n="b19_title">情绪物质</h3>
+      <div class="by" data-i18n="b19_author">伐檀 大模型 著</div>
+      <div class="meta-line" data-i18n="b19_meta">序章+十四章 · 14图4表 · 0.9万字</div>
+    </a>
+
+    <a class="book-card" href="alcohol-and-sex/index.html">
+      <div class="cover cover-art"><img src="alcohol-and-sex/cover.png" alt="酒与性 封面" loading="lazy"></div>
+      <h3 data-i18n="b18_title">酒与性</h3>
+      <div class="by" data-i18n="b18_author">伐檀 大模型 著</div>
+      <div class="meta-line" data-i18n="b18_meta">序章+十四章 · 14图8表 · 1.1万字</div>
+    </a>
+
+    <a class="book-card" href="win-win-theory/index.html">
+      <div class="cover cover-art"><img src="win-win-theory/cover.png" alt="双赢论 封面" loading="lazy"></div>
+      <h3 data-i18n="b16_title">双赢论</h3>
+      <div class="by" data-i18n="b16_author">伐檀 大模型 著</div>
+      <div class="meta-line" data-i18n="b16_meta">序章+十八章 · 18图22表 · 1.6万字</div>
+    </a>
+
+    <a class="book-card" href="sleep-science/index.html">
+      <div class="cover cover-art"><img src="sleep-science/cover.png" alt="睡眠科学 封面" loading="lazy"></div>
+      <h3 data-i18n="b15_title">睡眠科学</h3>
+      <div class="by" data-i18n="b15_author">伐檀 大模型 著</div>
+      <div class="meta-line" data-i18n="b15_meta">序章+十八章 · 23图24表 · 2.6万字</div>
+    </a>
+
+    <a class="book-card" href="win-win-learning/index.html">
+
+      <div class="cover cover-art"><img src="win-win-learning/cover.png" alt="双赢学习法 封面" loading="lazy"></div>
+
+      <h3 data-i18n="b14_title">双赢学习法</h3>
+
+      <div class="by" data-i18n="b14_author">伐檀 大模型 著</div>
+
+      <div class="meta-line" data-i18n="b14_meta">序章+十一章 · 12图 · 1.5万字</div>
+
+    </a>
+
+    <a class="book-card" href="psychology-is-a-way-of-life/index.html">
+
+      <div class="cover cover-art"><img src="psychology-is-a-way-of-life/cover.png" alt="心理学是一种生活方式 封面" loading="lazy"></div>
+
+      <h3 data-i18n="b1_title">心理学是一种生活方式</h3>
+
+      <div class="by" data-i18n="b1_author">伐檀 大模型 著</div>
+
+      <div class="meta-line" data-i18n="b1_meta">28 章 · 31 张图表 · 10.5 万字</div>
+
+    </a>
+
+    <a class="book-card" href="huiganjue/index.html">
+
+      <div class="cover cover-art"><img src="huiganjue/cover.png" alt="回到感觉 封面" loading="lazy"></div>
+
+      <h3 data-i18n="b2_title">回到感觉</h3>
+
+      <div class="by" data-i18n="b2_author">伐檀 大模型 著</div>
+
+      <div class="meta-line" data-i18n="b2_meta">序章 + 六部分 21 章 · 14 张图表 · 11.7 万字</div>
+
+    </a>
+
+    <a class="book-card" href="city-stories/index.html">
+
+      <div class="cover cover-art"><img src="city-stories/cover.png" alt="一座城 一个故事 封面" loading="lazy"></div>
+
+      <h3 data-i18n="b3_title">一座城 一个故事</h3>
+
+      <div class="by" data-i18n="b3_author">伐檀 大模型 著</div>
+
+      <div class="meta-line" data-i18n="b3_meta">序章 + 34 城 · 59.8 万字符源</div>
+
+    </a>
+
+    <a class="book-card" href="emotion-evolution/index.html">
+
+      <div class="cover cover-art"><img src="emotion-evolution/cover.png" alt="情绪的进化 封面" loading="lazy"></div>
+
+      <h3 data-i18n="b4_title">情绪的进化</h3>
+
+      <div class="by" data-i18n="b4_author">伐檀 大模型 著</div>
+
+      <div class="meta-line" data-i18n="b4_meta">22 章 · 14 张图表</div>
+
+    </a>
+
+    <a class="book-card" href="giving-and-getting/index.html">
+
+      <div class="cover cover-art"><img src="giving-and-getting/cover.png" alt="情绪收支 封面" loading="lazy"></div>
+
+      <h3 data-i18n="b5_title">情绪收支</h3>
+
+      <div class="by" data-i18n="b5_author">伐檀 大模型 著</div>
+
+      <div class="meta-line" data-i18n="b5_meta">十二章 · 九图 · 1.93万字</div>
+
+    </a>
+
+    <a class="book-card" href="zhutiguan/index.html">
+
+      <div class="cover cover-art"><img src="zhutiguan/cover.png" alt="主体观 封面" loading="lazy"></div>
+
+      <h3 data-i18n="b6_title">主体观</h3>
+
+      <div class="by" data-i18n="b6_author">伐檀 大模型 著</div>
+
+      <div class="meta-line" data-i18n="b6_meta">序论+六卷+两组深度专题 · 29幅图12张表 · 3.2万字</div>
+
+    </a>
+
+    <a class="book-card" href="active-tension/index.html">
+
+      <div class="cover cover-art"><img src="active-tension/cover.png" alt="主动紧张 封面" loading="lazy"></div>
+
+      <h3 data-i18n="b7_title">主动紧张</h3>
+
+      <div class="by" data-i18n="b7_author">伐檀 大模型 著</div>
+
+      <div class="meta-line" data-i18n="b7_meta">理念框架+五层模型+深度专题 · 16幅图17张表 · 全书稿</div>
+
+    </a>
+
+    <a class="book-card" href="emergency-psychology/index.html">
+
+      <div class="cover cover-art"><img src="emergency-psychology/cover.png" alt="应急心理学 封面" loading="lazy"></div>
+
+      <h3 data-i18n="b8_title">应急心理学</h3>
+
+      <div class="by" data-i18n="b8_author">伐檀 大模型 著</div>
+
+      <div class="meta-line" data-i18n="b8_meta">十九章 · 26 图 84 表 · 102 条文献 · 15.5 万字</div>
+
+    </a>
+
+    <a class="book-card" href="acupoint-discovery/index.html">
+      <div class="cover cover-art"><img src="acupoint-discovery/cover.png" alt="穴位的发现与现代的应用 封面" loading="lazy"></div>
+      <h3 data-i18n="b9_title">穴位的发现与现代的应用</h3>
+      <div class="by" data-i18n="b9_author">伐檀 大模型 著</div>
+      <div class="meta-line" data-i18n="b9_meta">序章+十二章+结语+三附录 · 14图15表 · 1.45万字</div>
+    </a>
+  </div>
+
+
+
+    <a class="book-card" href="compound-interest-of-fear/index.html">
+      <div class="cover cover-art"><img src="compound-interest-of-fear/cover.png" alt="恐惧的复利 封面" loading="lazy"></div>
+      <h3 data-i18n="b10_title">恐惧的复利</h3>
+      <div class="by" data-i18n="b10_author">伐檀 大模型 著</div>
+      <div class="meta-line" data-i18n="b10_meta">序章+十二章 · 15图 · 1.02万字</div>
+    </a>
+
+    <a class="book-card" href="crisis-as-clearance/index.html">
+      <div class="cover cover-art"><img src="crisis-as-clearance/cover.png" alt="危机，是来清理不良资产的 封面" loading="lazy"></div>
+      <h3 data-i18n="b11_title">危机，是来清理不良资产的</h3>
+      <div class="by" data-i18n="b11_author">伐檀 大模型 著</div>
+      <div class="meta-line" data-i18n="b11_meta">十二章 · 十三图 · 1.2万字 · 密码访问</div>
+    </a>
+
+    <a class="book-card" href="hypnosis-review/index.html">
+      <div class="cover cover-art"><img src="hypnosis-review/cover.png" alt="催眠的效果及生理机制 封面" loading="lazy"></div>
+      <h3 data-i18n="b12_title">催眠的效果及生理机制</h3>
+      <div class="by" data-i18n="b12_author">伐檀 大模型 著</div>
+      <div class="meta-line" data-i18n="b12_meta">八章十三节 · 3 张对比表 · 87 条文献 · 1.33 万字</div>
+    </a>
+    <a class="book-card" href="psychology-of-buffett/index.html">
+      <div class="cover cover-art"><img src="psychology-of-buffett/cover.png" alt="心理学家眼中的巴菲特 封面" loading="lazy"></div>
+      <h3 data-i18n="b13_title">心理学家眼中的巴菲特</h3>
+      <div class="by" data-i18n="b13_author">伐檀 大模型 著</div>
+      <div class="meta-line" data-i18n="b13_meta">序章+十一章 · 12图 · 1.4万字</div>
+    </a>
+  <div id="book-list" class="book-list" style="display:none">
+    <a class="book-row" href="neurotransmitters/index.html">
+      <div class="mini-cover mini-cover-art"><img src="neurotransmitters/cover.png" alt="" loading="lazy"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b24_title">神经递质集合</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b24_author">伐檀 大模型 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b24_meta">序章+十八章 · 14图6表 · 0.93万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+
+    <a class="book-row" href="heart-pain/index.html">
+      <div class="mini-cover mini-cover-art"><img src="heart-pain/cover.png" alt="" loading="lazy"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b23_title">心疼</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b23_author">伐檀 大模型 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b23_meta">序章+十八章 · 14图6表 · 0.86万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+
+    <a class="book-row" href="dream-learning/index.html">
+      <div class="mini-cover mini-cover-art"><img src="dream-learning/cover.png" alt="" loading="lazy"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b22_title">梦中学</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b22_author">伐檀 大模型 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b22_meta">序章+十八章 · 14图5表 · 0.85万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+
+    <a class="book-row" href="sleep-learning/index.html">
+      <div class="mini-cover mini-cover-art"><img src="sleep-learning/cover.png" alt="" loading="lazy"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b21_title">睡觉就是学习</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b21_author">伐檀 大模型 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b21_meta">序章+十九章 · 14图5表 · 1.0万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+
+    <a class="book-row" href="quantifying-the-mind/index.html">
+      <div class="mini-cover mini-cover-art"><img src="quantifying-the-mind/cover.png" alt="" loading="lazy"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b17_title">人心的量化</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b17_author">伐檀 大模型 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b17_meta">序章 + 四部分十二章 + 结语 + 四附录 · 16 图 49 表 · 389 项指标 · 5.8 万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+
+    <a class="book-row" href="student-sleep-experiment/index.html">
+      <div class="mini-cover mini-cover-art"><img src="student-sleep-experiment/cover.png" alt="" loading="lazy"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b20_title">中小学生的睡眠剥夺实验场</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b20_author">伐檀 大模型 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b20_meta">序章+十四章 · 14图5表 · 1.0万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+
+    <a class="book-row" href="cheap-mood-substances/index.html">
+      <div class="mini-cover mini-cover-art"><img src="cheap-mood-substances/cover.png" alt="" loading="lazy"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b19_title">情绪物质</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b19_author">伐檀 大模型 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b19_meta">序章+十四章 · 14图4表 · 0.9万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+
+    <a class="book-row" href="alcohol-and-sex/index.html">
+      <div class="mini-cover mini-cover-art"><img src="alcohol-and-sex/cover.png" alt="" loading="lazy"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b18_title">酒与性</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b18_author">伐檀 大模型 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b18_meta">序章+十四章 · 14图8表 · 1.1万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+
+    <a class="book-row" href="win-win-theory/index.html">
+      <div class="mini-cover mini-cover-art"><img src="win-win-theory/cover.png" alt="" loading="lazy"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b16_title">双赢论</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b16_author">伐檀 大模型 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b16_meta">序章+十八章 · 18图22表 · 1.6万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+
+    <a class="book-row" href="sleep-science/index.html">
+      <div class="mini-cover mini-cover-art"><img src="sleep-science/cover.png" alt="" loading="lazy"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b15_title">睡眠科学</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b15_author">伐檀 大模型 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b15_meta">序章+十八章 · 23图24表 · 2.6万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+
+    <a class="book-row" href="win-win-learning/index.html">
+
+      <div class="mini-cover mini-cover-art"><img src="win-win-learning/cover.png" alt="" loading="lazy"></div>
+
+      <div style="flex:1;min-width:0">
+
+        <h3 data-i18n="b14_title">双赢学习法</h3>
+
+        <div class="muted" style="font-size:12px" data-i18n="b14_author">伐檀 大模型 著</div>
+
+        <div class="muted" style="font-size:11.5px" data-i18n="b14_meta">序章+十一章 · 12图 · 1.5万字</div>
+
+      </div>
+
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+
+    </a>
+
+    <a class="book-row" href="psychology-is-a-way-of-life/index.html">
+
+      <div class="mini-cover mini-cover-art"><img src="psychology-is-a-way-of-life/cover.png" alt="" loading="lazy"></div>
+
+      <div style="flex:1;min-width:0">
+
+        <h3 data-i18n="b1_title">心理学是一种生活方式</h3>
+
+        <div class="muted" style="font-size:12px" data-i18n="b1_author">伐檀 大模型 著</div>
+
+        <div class="muted" style="font-size:11.5px" data-i18n="b1_meta">28 章 · 31 张图表 · 10.5 万字</div>
+
+      </div>
+
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+
+    </a>
+
+    <a class="book-row" href="huiganjue/index.html">
+
+      <div class="mini-cover mini-cover-art"><img src="huiganjue/cover.png" alt="" loading="lazy"></div>
+
+      <div style="flex:1;min-width:0">
+
+        <h3 data-i18n="b2_title">回到感觉</h3>
+
+        <div class="muted" style="font-size:12px" data-i18n="b2_author">伐檀 大模型 著</div>
+
+        <div class="muted" style="font-size:11.5px" data-i18n="b2_meta">序章 + 六部分 21 章 · 14 张图表 · 11.7 万字</div>
+
+      </div>
+
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+
+    </a>
+
+    <a class="book-row" href="city-stories/index.html">
+
+      <div class="mini-cover mini-cover-art"><img src="city-stories/cover.png" alt="" loading="lazy"></div>
+
+      <div style="flex:1;min-width:0">
+
+        <h3 data-i18n="b3_title">一座城 一个故事</h3>
+
+        <div class="muted" style="font-size:12px" data-i18n="b3_author">伐檀 大模型 著</div>
+
+        <div class="muted" style="font-size:11.5px" data-i18n="b3_meta">序章 + 34 城 · 59.8 万字符源</div>
+
+      </div>
+
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+
+    </a>
+
+    <a class="book-row" href="emotion-evolution/index.html">
+
+      <div class="mini-cover mini-cover-art"><img src="emotion-evolution/cover.png" alt="" loading="lazy"></div>
+
+      <div style="flex:1;min-width:0">
+
+        <h3 data-i18n="b4_title">情绪的进化</h3>
+
+        <div class="muted" style="font-size:12px" data-i18n="b4_author">伐檀 大模型 著</div>
+
+        <div class="muted" style="font-size:11.5px" data-i18n="b4_meta">22 章 · 14 张图表</div>
+
+      </div>
+
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+
+    </a>
+
+    <a class="book-row" href="giving-and-getting/index.html">
+
+      <div class="mini-cover mini-cover-art"><img src="giving-and-getting/cover.png" alt="" loading="lazy"></div>
+
+      <div style="flex:1;min-width:0">
+
+        <h3 data-i18n="b5_title">情绪收支</h3>
+
+        <div class="muted" style="font-size:12px" data-i18n="b5_author">伐檀 大模型 著</div>
+
+        <div class="muted" style="font-size:11.5px" data-i18n="b5_meta">十二章 · 九图 · 1.93万字</div>
+
+      </div>
+
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+
+    </a>
+
+    <a class="book-row" href="zhutiguan/index.html">
+
+      <div class="mini-cover mini-cover-art"><img src="zhutiguan/cover.png" alt="" loading="lazy"></div>
+
+      <div style="flex:1;min-width:0">
+
+        <h3 data-i18n="b6_title">主体观</h3>
+
+        <div class="muted" style="font-size:12px" data-i18n="b6_author">伐檀 大模型 著</div>
+
+        <div class="muted" style="font-size:11.5px" data-i18n="b6_meta">序论+六卷+两组深度专题 · 29幅图12张表 · 3.2万字</div>
+
+      </div>
+
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+
+    </a>
+
+    <a class="book-row" href="active-tension/index.html">
+
+      <div class="mini-cover mini-cover-art"><img src="active-tension/cover.png" alt="" loading="lazy"></div>
+
+      <div style="flex:1;min-width:0">
+
+        <h3 data-i18n="b7_title">主动紧张</h3>
+
+        <div class="muted" style="font-size:12px" data-i18n="b7_author">伐檀 大模型 著</div>
+
+        <div class="muted" style="font-size:11.5px" data-i18n="b7_meta">理念框架+五层模型+深度专题 · 16幅图17张表 · 全书稿</div>
+
+      </div>
+
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+
+    </a>
+
+    <a class="book-row" href="emergency-psychology/index.html">
+
+      <div class="mini-cover mini-cover-art"><img src="emergency-psychology/cover.png" alt="" loading="lazy"></div>
+
+      <div style="flex:1;min-width:0">
+
+        <h3 data-i18n="b8_title">应急心理学</h3>
+
+        <div class="muted" style="font-size:12px" data-i18n="b8_author">伐檀 大模型 著</div>
+
+        <div class="muted" style="font-size:11.5px" data-i18n="b8_meta">十九章 · 26 图 84 表 · 102 条文献 · 15.5 万字</div>
+
+      </div>
+
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+
+    </a>
+
+    <a class="book-row" href="acupoint-discovery/index.html">
+      <div class="mini-cover mini-cover-art"><img src="acupoint-discovery/cover.png" alt="" loading="lazy"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b9_title">穴位的发现与现代的应用</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b9_author">伐檀 大模型 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b9_meta">序章+十二章+结语+三附录 · 14图15表 · 1.45万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+  </div>
+
+
+
+    <a class="book-row" href="compound-interest-of-fear/index.html">
+      <div class="mini-cover mini-cover-art"><img src="compound-interest-of-fear/cover.png" alt="" loading="lazy"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b10_title">恐惧的复利</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b10_author">伐檀 大模型 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b10_meta">序章+十二章 · 15图 · 1.02万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+
+    <a class="book-row" href="crisis-as-clearance/index.html">
+      <div class="mini-cover mini-cover-art"><img src="crisis-as-clearance/cover.png" alt="" loading="lazy"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b11_title">危机，是来清理不良资产的</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b11_author">伐檀 大模型 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b11_meta">十二章 · 十三图 · 1.2万字 · 密码访问</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+
+    <a class="book-row" href="hypnosis-review/index.html">
+      <div class="mini-cover mini-cover-art"><img src="hypnosis-review/cover.png" alt="" loading="lazy"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b12_title">催眠的效果及生理机制</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b12_author">伐檀 大模型 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b12_meta">八章十三节 · 3 张对比表 · 87 条文献 · 1.33 万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+    <a class="book-row" href="psychology-of-buffett/index.html">
+      <div class="mini-cover mini-cover-art"><img src="psychology-of-buffett/cover.png" alt="" loading="lazy"></div>
+      <div style="flex:1;min-width:0">
+        <h3 data-i18n="b13_title">心理学家眼中的巴菲特</h3>
+        <div class="muted" style="font-size:12px" data-i18n="b13_author">伐檀 大模型 著</div>
+        <div class="muted" style="font-size:11.5px" data-i18n="b13_meta">序章+十一章 · 12图 · 1.4万字</div>
+      </div>
+      <span class="btn btn-primary" style="padding:8px 14px;font-size:12px" data-i18n="read">开始阅读 →</span>
+    </a>
+  <div class="reader-note"><span style="font-size:18px">🅰️</span><div><b data-i18n="note_title">阅读提示：</b> <span data-i18n="note">本书为单文件 HTML，31 张图表全部内嵌，可离线保存。正文包含可折叠目录、阅读进度条与章节内导航；手机与电脑都能读。</span></div></div>
+
+</div></section>
+
+
+
+<section class="section"><div class="wrap narrow">
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b17_title">人心的量化</h2><p data-i18n="b17_desc">人的心理状态可以细分到什么程度？本书从生物—心理—社会（含家庭、群体）—文化四个层级，把情绪、压力、创伤与关系拆成 14 组 389 项可观测指标，逐一给出采集方式、时间分辨率、成本量级与主要失效模式。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn17_1">序章 → 第一部分 测量的地基（三章）→ 第二部分 生物层：从神经到分子（三章）→ 第三部分 心理、家庭与群体（四章）→ 第四部分 融合与落地（两章）→ 结语 + 附录 A—D。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn17_2">核心方法：把构念变成指标要过六道工序；每一项指标必须写明层级、采集方式、时间分辨率、成本与失效模式——五项缺一，指标即不可用。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn17_3">指标全库 14 组 389 项：中枢与神经电、自主神经与心血管、内分泌免疫遗传、运动眼动语音表情、数字痕迹、自陈他评、关系群体文化、睡眠节律、应激容量、空间环境、临床功能、语言叙事、代谢体能、网络与平台行为。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn17_4">新增「采集设备」维度：手机、穿戴、平台、样本、问卷、访谈、实验、体测、档案、地理十类，可按「手上有什么设备」反查可用指标；附录 D15 与图 16 给出设备 × 层级的交叉覆盖。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn17_5">16 张图、49 张表、59 条文献；附录 B 给出 22 条研究设计检查清单，附录 C 覆盖伦理与合规要点，附录 D 是可按层级、分辨率、成本与设备四种方式检索的完整指标库。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="quantifying-the-mind/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b1_title">心理学是一种生活方式</h2><p data-i18n="b1_desc">心理学不是一门学问，而是一套可以过出来的生活方式。</p></div>
+
+  <div class="card">
+
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="d1">序章 + 六编 28 章 + 30 天心理生活实验 + 四个附录。</p></div>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d2">贯穿主线：看见 → 读懂 → 选择 → 行动。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d3">三位贯穿人物：阿岚、老周、小满，从第一编走到第六编。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d4">第四编集中呈现应激、创伤、哀伤、不确定性恐惧与危机现场心理急救。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="d5">第五编回到中国语境：关系中的自我、传统智慧、面子与人情、本土化研究路径。</p>
+
+    <div style="margin-top:24px"><a class="btn btn-primary" href="psychology-is-a-way-of-life/index.html" data-i18n="read">开始阅读 →</a></div>
+
+  </div>
+
+</div></section>
+
+
+
+<section class="section"><div class="wrap narrow">
+
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b2_title">回到感觉</h2><p data-i18n="b2_desc">人的抽象能力在增长，心理困扰也在增长——这两件事是同一件事的两面。</p></div>
+
+  <div class="card">
+
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="e1">序章 + 六部分 21 章 + 结语 + 三个附录。</p></div>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e2">贯穿框架：个体 → 家庭 → 群体 → 组织 → 文明 → 综合。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e3">一个贯穿人物：周远。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e4">第二十章专设一节「什么证据会推翻这个模型」。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e5">第二十一章四个案例全部来自一线现场。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="e6">附一节使用边界。</p>
+
+    <div style="margin-top:24px"><a class="btn btn-primary" href="huiganjue/index.html" data-i18n="read">开始阅读 →</a></div>
+
+  </div>
+
+</div></section>
+
+
+
+<section class="section"><div class="wrap narrow">
+
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b3_title">一座城 一个故事</h2><p data-i18n="b3_desc">以城市为单元，把一座城的名字、性格与来处讲成一个记得住的故事。</p></div>
+
+  <div class="card">
+
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="f1">序章 + 34 座城市 + 后记「三招记忆法」。</p></div>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="f2">每城三件套：地理小卡片、故事主菜、记忆钩子。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="f3">覆盖北京、宁夏、新疆、香港、澳门、台湾等地。</p>
+
+    <div style="margin-top:24px"><a class="btn btn-primary" href="city-stories/index.html" data-i18n="read">开始阅读 →</a></div>
+
+  </div>
+
+</div></section>
+
+
+
+<section class="section"><div class="wrap narrow">
+
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b4_title">情绪的进化</h2><p data-i18n="b4_desc">从演化视角梳理情绪的来处、分类、次序与现代代价。</p></div>
+
+  <div class="card">
+
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="g1">作者序 + 前言 + 六部分 22 章 + 结语 + 参考文献 + 主题索引。</p></div>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="g2">六部分：导论 / 情绪种类 / 进化序列 / 社会功能 / 发展与个体差异 / 心理健康与未来。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="g3">核心问题：情绪为何值得一部进化史，以及它如何塑造现代人。</p>
+
+    <div style="margin-top:24px"><a class="btn btn-primary" href="emotion-evolution/index.html" data-i18n="read">开始阅读 →</a></div>
+
+  </div>
+
+</div></section>
+
+
+
+<section class="section"><div class="wrap narrow">
+
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b5_title">情绪收支</h2><p data-i18n="b5_desc">心理健康的真谛是情绪收支的平衡；从亚里士多德的中道到韦伯的铁笼，追问压力与快乐的个人与时代根源。</p></div>
+
+  <div class="card">
+
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn5_1">十二章正文，从购物车到情绪经济与疗愈经济，追问压力、快乐与时代。</p></div>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn5_2">核心论点：输入与输出的动态平衡是心理健康的底层机制。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn5_3">新增「中道与自控」哲学章与「铁笼与附近」社会学章。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn5_4">九张白底学术风图表、32 条可核验文献，全部内嵌可离线阅读。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn5_5">每章配场景、边读边测与一句话小结，附一周能量账本，可复制使用。</p>
+
+    <div style="margin-top:24px"><a class="btn btn-primary" href="giving-and-getting/index.html" data-i18n="read">开始阅读 →</a></div>
+
+  </div>
+
+</div></section>
+
+
+
+<section class="section"><div class="wrap narrow">
+
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b6_title">主体观</h2><p data-i18n="b6_desc">主动不是性格特质，而是主体在因果链条中的位置——从主体性哲学、国家与政治到机会结构的五层实践框架。</p></div>
+
+  <div class="card">
+
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn6_1">全书 27 章：序论、六卷、两组深度专题与终论。</p></div>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn6_2">核心命题：主动不是性格特质，而是主体在因果链条中的位置。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn6_3">新增四章硬内容：预测加工、承认操作化、机会结构测量、行为遗传学；卷六扩展至国家与政治领域，第二组专题补齐政治层测量、行政负担与渠道比较。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn6_4">29 幅概念图与 12 张数据表，图表全部内嵌可离线阅读。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn6_5">223 条分层书目，含 32 条 DOI 与 12 条 PMID 可核验标识。</p>
+
+    <div style="margin-top:24px"><a class="btn btn-primary" href="zhutiguan/index.html" data-i18n="read">开始阅读 →</a></div>
+
+  </div>
+
+</div></section>
+
+
+
+<section class="section"><div class="wrap narrow">
+
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b7_title">主动紧张</h2><p data-i18n="b7_desc">问题不是压力太大，而是设定权、终止权与目的权的失落——一套有剂量、可终止、指向明确的张力应对框架。</p></div>
+
+  <div class="card">
+
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn7_1">三权诊断、五要素操作语法与五层递进模型。</p></div>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn7_2">核心命题：张力的问题不在强度，而在设定权、终止权与目的权的失落。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn7_3">第五部分深度专题：神经内分泌机制、剂量—反应、干预方案比较与案例剖析。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn7_4">16 幅概念图与 17 张表，覆盖身体到社会文化五个层级。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn7_5">183 条分层书目与四道伦理闸门，明确禁止把结构问题改写为个人责任。</p>
+
+    <div style="margin-top:24px"><a class="btn btn-primary" href="active-tension/index.html" data-i18n="read">开始阅读 →</a></div>
+
+  </div>
+
+</div></section>
+
+<section class="section"><div class="wrap narrow">
+
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b8_title">应急心理学</h2><p data-i18n="b8_desc">五编十九章加前言与六个附录：从学科定位、机制与病程，到评估分流、心理急救、危机干预、哀伤支持、沟通、儿童与脆弱群体、社区恢复与文化资源；再把管理与指挥作为独立一编，落在体制法制、指挥协调、队伍能力、演练质控，并以美、俄、日、英四国体制的国际比较收束，末编收于研究方法与伦理。</p></div>
+
+  <div class="card">
+
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn8_1">五编十九章：基础与机制、现场作业、人群与组织、管理与指挥、方法与伦理。管理与指挥独立成编，覆盖体制法制、现场指挥部、队伍能力、演练质控，并以一章国际比较收束，回答“什么能借、什么不能借”。</p></div>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn8_2">每章配学习目标、关键术语、章首案例、本章小结、思考与练习、延伸阅读；附录 E 给出 48 学时教学大纲、六项实践环节与 30/30/40 考核方案，可直接开课。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn8_3">26 幅白底学术图表与 84 张对比表，覆盖双通路、睡眠循环、反应谱系、分流决策、稳定化阶梯、双程模型、需求与投入错配、指挥结构、演练闭环与五国体制定位。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn8_4">102 条可核验文献与法规，含 WHO 心理急救指南与 mhGAP-HIG、IASC 指南、NICE NG116、ICD-11 与 DSM-5、美国《斯塔福德法》与 SAMHSA 危机咨询项目指南、日本 DPAT 活动要领导则，以及国内立法与政策文件。</p>
+
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn8_5">附录含筛查工具清单、心理急救现场操作卡、预案自查 20 项、术语表与 19 个案例索引；全书贯穿“不做诊断、不强制叙事、不强制疏导”三条红线。</p>
+
+    <div style="margin-top:24px"><a class="btn btn-primary" href="emergency-psychology/index.html" data-i18n="read">开始阅读 →</a></div>
+
+  </div>
+
+</div></section>
+
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b9_title">穴位的发现与现代的应用</h2><p data-i18n="b9_desc">穴位不是玄学的发明，而是经验的数据；本书从砭石、马王堆帛书走到神经科学与临床试验，为古老的身体地图补上现代坐标。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn9_1">序章 + 十二章 + 结语 + 三附录：从发现、机制到验证与应用的完整路径。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn9_2">核心概念对“经验坐标／现代坐标”，附全书通用判断标准。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn9_3">十四张白底学术配图与十五张对比表，覆盖时间轴、解剖层次、机制通路与证据矩阵。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn9_4">二十余条可核验文献，含 DOI 与 PMID，涵盖 Nature、Science、Cochrane 等来源。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn9_5">附录提供常用穴位速查、四步判断标准与读者自测，强调安全边界。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="acupoint-discovery/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+
+
+
+
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b10_title">恐惧的复利</h2><p data-i18n="b10_desc">死亡恐惧是本金，资本主义是利率，保险是复利计算器——一部死亡恐惧的资本化史。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn10_1">序章 + 十二章 + 结语 + 附录，从裸恐惧到定价恐惧层层递进。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn10_2">核心隐喻：恐惧的复利——死亡恐惧是本金，资本主义是利率，保险是复利计算器。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn10_3">15 张学术配图，含哈雷生命表真实数据与 2025 年中国保险监管数据。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn10_4">21 条真实参考文献，覆盖恐怖管理理论、前景理论、精算史与本土保险数据。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn10_5">附录附恐惧理财三问、保单体检七步法与裸恐惧观察日志。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="compound-interest-of-fear/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b11_title">危机，是来清理不良资产的</h2><p data-i18n="b11_desc">危机不制造亏损，只暴露亏损。从个人账目、组织损益到天地不仁的损益之道，把灾难重新理解为一次强制出清。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn11_1">加密阅读：正文以密文存储，输入四位密码后在本机解密，密码不写入源码。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn11_2">序章加十二章，从个人账目、组织损益到损益之道，三视角均衡推进。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn11_3">核心概念对「不良资产／核心资产」，全书判断标准：压力测试。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn11_4">十三张学术配图与六张对比表，二十四条真实可核验文献。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn11_5">附录含资产负债表、压力测试十二问与九十天重配计划。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="crisis-as-clearance/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b12_title">催眠的效果及生理机制</h2><p data-i18n="b12_desc">从 18 世纪的"动物磁气"走到现代神经科学：整合 PET/fMRI 脑成像、脑电生理、自主神经与 87 条 PubMed 逐条核验的文献，系统梳理催眠的神经机制、临床效果、与安慰剂的辨析及日常生活应用。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn12_1">八章结构：引言 → 神经生理机制 → 感受性与个体差异 → 临床与生活应用（13 节）→ 典型情境 → 安全伦理与局限 → 未来方向 → 结语。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn12_2">核心机制证据：Faymonville 的 PET 镇痛研究、Cojan 发表于 Neuron 的催眠瘫痪 fMRI、Egner 的 ACC-DLPFC 解耦、α/θ 脑电与迷走张力调节。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn12_3">临床证据覆盖疼痛、IBS、PTSD、抑郁、围术期、分娩等 13 个领域，含 3 篇 Cochrane 综述与具体效应量。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn12_4">专节辨析催眠、安慰剂与心理暗示的同与异；另设日常应用一节：自我催眠、睡眠、运动表现与数字化催眠 App。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn12_5">87 条参考文献全部经 PubMed 逐条核验，含 PMID 与 DOI；顶刊占比约 26%（Lancet ×6、JAMA ×2、Neuron ×2 等）。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="hypnosis-review/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+
+
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b13_title">心理学家眼中的巴菲特</h2><p data-i18n="b13_desc">后巴菲特时代的判断力解剖：能力圈、反推清单与等待区，重新理解耐心、偏误与财富。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn13_1">序章 + 十一章 + 结语 + 附录，从能力圈到等待区层层递进。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn13_2">核心隐喻：三层同心圆——能力圈、反推清单、等待区。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn13_3">12 张白底学术配图与 14 张对比表，覆盖前景理论、延迟折扣与人格特质。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn13_4">26 条真实可核验参考文献，全部含 DOI 链接。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn13_5">附录附决策反推清单、等待区日志与心理账户审计表。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="psychology-of-buffett/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b24_title">神经递质集合</h2><p data-i18n="b24_desc">不是快乐按钮，而是速度不同、管辖范围不同的化学消息。以「一座大脑城市的信使系统」贯通谷氨酸、GABA、单胺、乙酰胆碱、神经肽与非经典信使：从突触五关、共传递与兴奋毒性，到奖赏预测误差、睡眠压力、肠脑轴与因果证据阶梯，311 条文献全部经 PubMed 实测核验。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn24_1">序章 + 十八章 + 结语 + 两个附录：场景、机制、边界、处方、自测与金句的标准章法。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn24_2">核心命题：递质的作用由受体亚型、脑区与时标定义，而非由分子名定义；「多巴胺决定快乐」「血清素不够就抑郁」都省略了最关键的后半句。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn24_3">14 张白底学术配图与 6 张对照表，覆盖家族总览、突触五关、共传递、谷氨酸受体、兴奋毒性、抑制性平衡、单胺通路、多巴胺、5-羟色胺、乙酰胆碱、神经肽、非经典信使、临床靶点地图与因果证据阶梯。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn24_4">311 条经 PubMed E-utilities 实测核验的参考文献，305 条含 DOI，与配套学术综述共用同一核验文献库。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn24_5">附录含读懂递质新闻、睡眠与唤醒基础自查、何时寻求医疗评估三张清单与证据版图；适合希望理解神经化学而不满足于口号式科普的读者。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="neurotransmitters/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b23_title">心疼</h2><p data-i18n="b23_desc">疼痛是真的，只是警报被调得太灵敏。以「三道闸门」解释加班、熬夜与饮酒后持续胸痛：先守红旗与规范评估，再修睡眠节律与酒精暴露，最后处理心脏焦虑与不确定性回路，268 条文献全部经 PubMed 实测核验。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn23_1">序章 + 十八章 + 结语 + 两个附录：场景、机制、边界、处方、自测与金句的标准章法。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn23_2">核心命题：心因性心脏疼的痛是真的，但「心因性」必须以规范排除急症与非阻塞性冠脉病变为前提；静息心电图正常从来不是免责证书。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn23_3">14 张白底学术配图与 6 张对照表，覆盖三道闸门、证据阶梯、诊断史、痛觉增益、触发叠加、心脏焦虑回路、鉴别版图、红旗分诊与两周修复决策树。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn23_4">268 条经 PubMed E-utilities 实测核验的参考文献，243 条含 DOI，与配套学术综述共用同一核验文献库。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn23_5">附录含红旗症状自查、两周修复自查、转诊自查三张清单与证据版图；适合长期加班、睡眠不足、反复胸痛而检查阴性的读者。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="heart-pain/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b22_title">梦中学</h2><p data-i18n="b22_desc">梦不是课堂，是夜间结算的舞台。梦不能替你编码，却能结算、重组与演练白天已经写下的痕迹；从「梦里急了说英语」出发，贯通梦中语言、清醒梦排练、睡眠线索、定向孵化、情绪账本与临床边界，218 条文献全部经 PubMed 实测核验。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn22_1">序章 + 十八章 + 结语 + 两个附录：场景、机制、边界、处方、自测与金句的标准章法。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn22_2">核心命题：梦不能凭空交付从未编码过的新能力；睡眠结算的是白天已经写下的痕迹，梦是这一结算在主观层面的可见舞台。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn22_3">14 张白底学术配图与 5 张对照表，覆盖证据阶梯、梦中语言四层拆解、睡眠分期分工、清醒梦迁移、词汇零效应、定向孵化、情绪账本、延迟融入与决策树。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn22_4">218 条经 PubMed E-utilities 实测核验的参考文献，含真实 PMID 与 DOI，与配套学术综述共用同一核验文献库。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn22_5">附录含三张自测清单与证据版图；适合外语学习者、学生、家长与对睡眠与梦境科学感兴趣的普通读者。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="dream-learning/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b21_title">睡觉就是学习</h2><p data-i18n="b21_desc">睡眠不是把知识塞进脑子，而是把白天写下的草稿结算成长期资产。以「夜间账本」为主隐喻，贯通编码与巩固、靶向记忆再激活、气味与声音线索、闭环慢波刺激、技能与情绪加工、失败与边界，202 条文献全部经 PubMed 实测核验。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn21_1">序章 + 十九章 + 结语 + 两个附录：场景、机制、边界、处方、自测与金句的标准章法。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn21_2">核心命题：睡眠不是把新知识塞进脑子的传送带，而是把白天已经留下的临时草稿转成长期资产的夜间结算系统；能被线索定向唤醒的是已有痕迹。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn21_3">14 张白底学术配图与 5 张对照表，覆盖证据阶梯、编码与巩固分离、三阶段分工、线索通道、闭环门槛、技能增益、情绪账本、语言图式与决策树。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn21_4">202 条经 PubMed E-utilities 实测核验的参考文献，含真实 PMID 与 DOI，与配套学术综述共用同一核验文献库。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn21_5">附录含三张自测清单与证据版图；适合学生、家长、教师与对睡眠科学感兴趣的普通读者。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="sleep-learning/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b20_title">中小学生的睡眠剥夺实验场</h2><p data-i18n="b20_desc">睡不够不是自律的失败，而是发育条件被制度时钟截断之后，由孩子在白天替全体大人支付的账单。以「一间教室里的未登记实验场」为主隐喻，贯通时长与规律性、注意与记忆、情绪双向循环、学校作息与干预阶梯，143 条文献全部经 PubMed 实测核验。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn20_1">序章 + 十四章 + 结语 + 三个附录：场景、机制、边界、处方、自测与金句的标准章法。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn20_2">核心命题：睡不够不是自律的失败，而是发育条件被制度时钟截断之后，由孩子在白天替全体大人支付的账单；优先去除干扰，而不是继续加码。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn20_3">14 张白底学术配图与 5 张对照表，覆盖四维睡眠尺度、双过程模型、注意路径、记忆封存、情绪回路、学校延迟开学、周末补觉与分层决策路径。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn20_4">143 条经 PubMed E-utilities 实测核验的参考文献，含真实 PMID 与 DOI，与配套学术综述共用同一核验文献库。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn20_5">附录含家庭与学校五步核对清单、十二问自检与证据版图；适合家长、教师与学校管理者共读。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="student-sleep-experiment/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b19_title">情绪物质</h2><p data-i18n="b19_desc">便宜的不是情绪，而是把情绪临时外包出去的成本。以「短路径、窄窗口、长账本」为主隐喻，贯通咖啡因、茶氨酸、微量营养素、植物制剂、期待与价格效应、相互作用与监管边界，112 条文献全部经 PubMed 实测核验。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn19_1">序章 + 十四章 + 结语 + 三个附录：场景、机制、边界、处方、自测与金句的标准章法。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn19_2">核心命题：便宜的不是情绪，而是把情绪临时外包出去的成本——价格标签只写当下，长账本记录耐受、反弹、相互作用与延误诊疗。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn19_3">14 张白底学术配图与 4 张对照表，覆盖四层合规阶梯、四条短路径、咖啡因睡眠债、证据阶梯、植物风险矩阵与五步选择流程。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn19_4">112 条经 PubMed E-utilities 实测核验的参考文献，含真实 PMID 与 DOI，文内引文一一对应。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn19_5">附录含现场五步核对清单、十二问自检与证据版图；与配套学术综述《情绪物质：合法廉价情绪调节物质的循证综述》共用同一核验文献库。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="cheap-mood-substances/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b18_title">酒与性</h2><p data-i18n="b18_desc">酒不制造欲望，它拆掉刹车并把账本的字迹泡糊。以「两道闸门与一张模糊的账」为主隐喻，贯通剂量曲线、性功能、保护行为、同意与黑蒙、三层减害，91 条文献全部经 PubMed 实测核验。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn18_1">序章 + 十四章 + 结语 + 三个附录：场景、机制、边界、处方、自测与金句的标准章法。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn18_2">核心命题：酒改动的是门槛而非人格——放大即刻奖赏线索、抬高抑制闸门、模糊同意与风险的账本。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn18_3">14 张白底学术配图与 8 张对照表，覆盖酒精近视、倒 U 形剂量曲线、性腺轴、安全套事件链、同意四门槛与三层减害。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn18_4">91 条经 PubMed E-utilities 实测核验的参考文献，含真实 PMID 与 DOI，文内引文一一对应。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn18_5">附录含现场五步判断清单、十二问自检、核心词表与证据版图；与配套学术综述《酒精与性》共用同一核验文献库。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="alcohol-and-sex/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b16_title">双赢论</h2><p data-i18n="b16_desc">双赢不是礼让，而是把零和账本改写成正和账本的能力。作为《双赢学习法》成套升级专著·卷二，从三声回声抽象出一般正和理论，贯通重复博弈、分工声誉、公平与排名、制度与边界。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn16_1">序章 + 十八章 + 结语 + 四个附录，五篇结构：概念地基、发生机制、零和为何胜出、关系落地、边界与伦理。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn16_2">核心命题：双赢不是礼让，而是把零和账本改写成正和账本的能力；卷一《双赢学习法》的三声回声在此升级为正和生成模型。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn16_3">18 张白底学术配图、22 张对比表，覆盖重复博弈、以牙还牙、互惠利他、分工与交易成本、信任声誉、制度四象限与边界矩阵。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn16_4">48 条经 PubMed 与 Crossref 实测核验的参考文献，含真实 PMID 与 DOI，另附丛书卷一自引。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn16_5">附录含十二问双赢自检表、核心机制词典、五类场景处方单与参考文献；五步流程可直接用于复核任何一笔合作。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="win-win-theory/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b15_title">睡眠科学</h2><p data-i18n="b15_desc">睡眠不是意识关机，而是身体最繁忙的夜班。以「昼夜共和国」为主隐喻，贯通节律机制、三类损伤通路、补觉与午睡、光干预边界到慢性失眠的循证应对。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn15_1">序章 + 十八章 + 结语 + 四个附录，从睡眠认知溯源到个性化方案与伦理提醒。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn15_2">核心隐喻：昼夜共和国——视交叉上核是中枢议会，光是执政官，褪黑素是夜间法令，腺苷是财政欠单。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn15_3">23 张白底学术配图、24 张对比表，覆盖 90 分钟周期、三类损伤通路、补觉与午睡参数、光干预证据分层。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn15_4">68 条 PubMed 逐条核验的参考文献，全部含 PMID 与 DOI；红光、40Hz 与双光技术按探索性证据降调处理。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn15_5">附录含十四天睡眠观察日志、睡前两小时降级清单、就医红旗与术语速查、证据等级与技术边界速查。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="sleep-science/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow" data-i18n="details">书籍详情</span><h2 data-i18n="b14_title">双赢学习法</h2><p data-i18n="b14_desc">从教与学的双赢走到任务、乐趣与关系的三赢：同一份学习投入，同时收获学会、乐学与人同行。</p></div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:17px" data-i18n="detail_structure">结构</h3>
+    <div class="idea"><h4 data-i18n="detail_toc">目录速览</h4><p data-i18n="fn14_1">序章 + 十一章 + 结语 + 四个附录，从替学生效应到三赢飞轮层层递进。</p></div>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn14_2">核心隐喻：三声回声——一次学习投入，同时激起掌握、愉悦与联结三重回报。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn14_3">12 张白底学术配图、16 张对比表，覆盖提取练习、兴趣四阶段与同伴网络。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn14_4">27 条真实可核验参考文献，全部含 DOI 或 PMID。</p>
+    <p style="font-size:13.5px;color:var(--ink-2)" data-i18n="fn14_5">附录附三赢自评表、费曼式讲解清单、学习对子协议与 30 天打卡表。</p>
+    <div style="margin-top:24px"><a class="btn btn-primary" href="win-win-learning/index.html" data-i18n="read">开始阅读 →</a></div>
+  </div>
+</div></section>
+<footer><div class="wrap">
+
+  <div class="foot-grid">
+
+    <div><h4>📚 <span data-i18n="nav_books">书库</span></h4><p style="opacity:.7;margin:0" data-i18n="footer_slogan">把想法做成东西，把日子过成作品。</p></div>
+
+    <div><h4 data-i18n="footer_modules">站点模块</h4><ul>
+
+      <li><a href="../brain/index.html" data-i18n="nav_kids">儿童乐园</a></li>
+
+      <li><a href="../works/index.html" data-i18n="nav_works">作品</a></li><li><a href="../lab/index.html" data-i18n="nav_lab">实验室</a></li>
+
+      <li><a href="../insights/index.html" data-i18n="nav_insights">思考</a></li>
+      <li><a href="../about/index.html" data-i18n="nav_about">关于</a></li></ul></div>
+
+    <div><h4 data-i18n="footer_elsewhere">Elsewhere</h4><ul><li><a href="https://github.com/zhangnaozi119">GitHub</a></li><li><a href="mailto:284530777@qq.com">Email</a></li></ul></div>
+
+  </div>
+
+  <div class="foot-bottom"><span>© 2026 <span data-i18n="foot_made">伐檀 · 与 AI 合著</span></span><span data-i18n="foot_rights">保留所有权利</span></div>
+
+</div></footer>
+
+
+
+<script src="../_assets/site.js"></script>
+
+<script>
+
+function ready(fn){ document.readyState==='loading' ? document.addEventListener('DOMContentLoaded',fn) : fn(); }
+
+ready(function(){
+
+  var grid=document.getElementById('book-grid'), list=document.getElementById('book-list');
+
+  var gb=document.getElementById('view-grid'), lb=document.getElementById('view-list');
+
+  function setView(v){
+
+    grid.style.display = v==='grid'?'grid':'none';
+
+    list.style.display = v==='list'?'flex':'none';
+
+    gb.classList.toggle('on', v==='grid'); lb.classList.toggle('on', v==='list');
+
+  }
+
+  gb.onclick=function(){setView('grid')}; lb.onclick=function(){setView('list')};
+
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+
+    function upd(d){ var v=d[el.getAttribute('data-i18n-html')]; if(v!==undefined) el.innerHTML=v; }
+
+    upd(window.ZN.dict(window.ZN.lang()));
+
+    document.addEventListener('langchange',function(e){upd(e.detail.dict)});
+
+  });
+
+  function theme(t){ document.documentElement.setAttribute('data-theme',t); localStorage.setItem('zn-theme',t); }
+
+  document.getElementById('aa-white').onclick=function(){theme('light')};
+
+  document.getElementById('aa-sepia').onclick=function(){theme('light');document.documentElement.style.setProperty('--bg','#F4ECD8')};
+
+  document.getElementById('aa-dark').onclick=function(){theme('dark');document.documentElement.style.removeProperty('--bg')};
+
+});
+
+</script>
+
+<script>
+
+(function () {
+
+  var TITLES = {
+    'psychology-of-buffett': ['心理学家眼中的巴菲特', 'The Psychology of Buffett'],
+    'hypnosis-review': ['催眠的效果及生理机制', 'Hypnosis: Effects and Neural Mechanisms'],
+    'crisis-as-clearance': ['危机，是来清理不良资产的', 'Crisis as Clearance'],
+    'compound-interest-of-fear': ['恐惧的复利', 'The Compound Interest of Fear'],
+    'acupoint-discovery': ['穴位的发现与现代的应用', 'The Discovery of Acupuncture Points'],
+
+    'active-tension': ['主动紧张', 'Active Tension'],
+
+    'zhutiguan': ['主体观', 'On Agency'],
+
+    'giving-and-getting': ['情绪收支', 'The Emotional Ledger'],
+
+    'huiganjue': ['回到感觉', 'Back to Feeling'],
+
+    'city-stories': ['一座城 一个故事', 'A City, A Story'],
+
+    'emotion-evolution': ['情绪的进化', 'The Evolution of Emotion'],
+
+    'psychology-is-a-way-of-life': ['心理学是一种生活方式', 'Psychology Is a Way of Life']
+
+  };
+
+  function en() { try { return window.ZN && window.ZN.lang && window.ZN.lang() === 'en'; } catch (e) { return false; } }
+
+  function getPos(slug) { try { return JSON.parse(localStorage.getItem('zn:pos:' + slug) || 'null'); } catch (e) { return null; } }
+
+  function noteCount(slug) { try { var a = JSON.parse(localStorage.getItem('zn:notes:' + slug) || '[]'); return a && a.length ? a.length : 0; } catch (e) { return 0; } }
+
+  function ago(ts) {
+
+    var m = Math.round((Date.now() - ts) / 60000);
+
+    if (en()) return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago';
+
+    return m < 1 ? '刚刚' : m < 60 ? m + ' 分钟前' : m < 1440 ? Math.round(m / 60) + ' 小时前' : Math.round(m / 1440) + ' 天前';
+
+  }
+
+  function slugOf(href) { for (var k in TITLES) { if (href.indexOf(k) > -1) return k; } return ''; }
+
+  function track(p, small) {
+
+    var wrap = document.createElement('div');
+
+    wrap.className = 'zn-prog';
+
+    wrap.style.cssText = 'margin-top:' + (small ? '6px' : '9px');
+
+    var t = document.createElement('div');
+
+    t.style.cssText = 'height:4px;border-radius:2px;overflow:hidden;background:rgba(128,128,128,.22)';
+
+    var f = document.createElement('i');
+
+    f.style.cssText = 'display:block;height:100%;width:' + p + '%;background:var(--accent,#8B2635)';
+
+    t.appendChild(f);
+
+    var lab = document.createElement('div');
+
+    lab.style.cssText = 'font-size:11px;line-height:1.7;color:var(--ink-2,#8B7A6A);margin-top:4px';
+
+    lab.textContent = en() ? p + '% read' : '读到 ' + p + '%';
+
+    wrap.appendChild(t);
+
+    wrap.appendChild(lab);
+
+    return wrap;
+
+  }
+
+  function paintStrip(latest) {
+
+    var old = document.getElementById('zn-continue');
+
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+
+    if (!latest) return;
+
+    var t = TITLES[latest.slug] || ['', ''];
+
+    var strip = document.createElement('div');
+
+    strip.id = 'zn-continue';
+
+    strip.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;' +
+
+      'border:1px solid var(--line,rgba(139,38,53,.18));border-radius:12px;padding:14px 18px;margin:0 0 18px;' +
+
+      'background:rgba(139,38,53,.05)';
+
+    var left = document.createElement('div');
+
+    var eye = document.createElement('div');
+
+    eye.style.cssText = 'font-size:11px;letter-spacing:.14em;color:var(--ink-2,#8B7A6A)';
+
+    eye.textContent = en() ? 'CONTINUE READING' : '继 续 阅 读';
+
+    var name = document.createElement('div');
+
+    name.style.cssText = 'font-size:15px;font-weight:700;margin-top:4px';
+
+    name.textContent = en() ? t[1] : t[0];
+
+    var meta = document.createElement('div');
+
+    meta.style.cssText = 'font-size:12px;color:var(--ink-2,#8B7A6A);margin-top:3px';
+
+    meta.textContent = (en() ? latest.p + '% · ' : '已读 ' + latest.p + '% · ') + ago(latest.t);
+
+    left.appendChild(eye);
+
+    left.appendChild(name);
+
+    left.appendChild(meta);
+
+    var go = document.createElement('a');
+
+    go.className = 'btn btn-primary';
+
+    go.href = latest.slug + '/index.html';
+
+    go.style.cssText = 'padding:9px 16px;font-size:12.5px;white-space:nowrap';
+
+    go.textContent = en() ? 'Pick up →' : '接着读 →';
+
+    strip.appendChild(left);
+
+    strip.appendChild(go);
+
+    var anchor = document.querySelector('.shelf-line') || document.getElementById('book-grid');
+
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(strip, anchor);
+
+  }
+
+  function render() {
+
+    var latest = null;
+
+    var cards = document.querySelectorAll('a.book-card, a.book-row');
+
+    for (var i = 0; i < cards.length; i++) {
+
+      var a = cards[i];
+
+      var slug = slugOf(a.getAttribute('href') || '');
+
+      if (!slug) continue;
+
+      var old = a.querySelector('.zn-prog');
+
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+
+      var oldNote = a.querySelector('.zn-notes');
+
+      if (oldNote && oldNote.parentNode) oldNote.parentNode.removeChild(oldNote);
+
+      var host = a.classList.contains('book-row') ? a.querySelector('div') : a;
+
+      var nn = noteCount(slug);
+
+      if (nn > 0 && host) {
+
+        var nb = document.createElement('div');
+
+        nb.className = 'zn-notes';
+
+        nb.style.cssText = 'margin-top:6px;font-size:11px;color:var(--ink-2,#8B7A6A);' +
+
+          'display:inline-block;padding:2px 8px;border:1px solid var(--line,rgba(139,38,53,.18));' +
+
+          'border-radius:10px;background:rgba(139,38,53,.05)';
+
+        nb.textContent = en() ? nn + ' notes' : nn + ' 条笔记';
+
+        host.appendChild(nb);
+
+      }
+
+      var pos = getPos(slug);
+
+      var btn = a.querySelector('.btn-primary');
+
+      if (!pos || !(pos.p > 2)) {
+
+        if (btn) btn.textContent = en() ? 'Start reading →' : '开始阅读 →';
+
+        continue;
+
+      }
+
+      if (host) host.appendChild(track(pos.p, a.classList.contains('book-row')));
+
+      if (btn) btn.textContent = en() ? 'Continue →' : '继续阅读 →';
+
+      if (!latest || pos.t > latest.t) latest = { slug: slug, p: pos.p, t: pos.t };
+
+    }
+
+    paintStrip(latest);
+
+  }
+
+  function boot() {
+
+    render();
+
+    document.addEventListener('langchange', render);
+
+    window.addEventListener('storage', render);
+
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+
+  else boot();
+
+})();
+
+</script>
+
+</body>
+
+</html>
+

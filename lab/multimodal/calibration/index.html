@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- zn-site-gate-v1 -->
+<style id="zn-gate-style">
+html.zn-gate-locked body > *{visibility:hidden!important}
+html.zn-gate-locked #zn-gate{visibility:visible!important}
+#zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
+#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
+#zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
+#zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
+#zn-gate .zn-row{display:flex;gap:10px}
+#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
+#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
+#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+#zn-gate button:hover{background:#6f1e2a}
+#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
+#zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
+</style>
+<script id="zn-gate-script">
+(function(){
+  var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  function rotr(x,y){return (x>>>y)|(x<<(32-y));}
+  function sha256s(s){
+    var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
+    var bytes=[],i,c,n=s.length;
+    for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
+    bytes.push(128);
+    while(bytes.length%64!==56)bytes.push(0);
+    bytes.push(0,0,0,0,0,0,0,n*8);
+    for(var p=0;p<bytes.length;p+=64){
+      var w=[];
+      for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
+      for(i=16;i<64;i++){
+        var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+        var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
+        w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
+      }
+      var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
+      for(i=0;i<64;i++){
+        var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
+        var ch=(E&F)^(~E&G);
+        var t1=(H+S1+ch+K[i]+w[i])>>>0;
+        var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
+        var maj=(A&B)^(A&C)^(B&C);
+        var t2=(S0+maj)>>>0;
+        H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
+      }
+      h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
+      h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
+    }
+    var out='';
+    for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
+    return out;
+  }
+  function store(){
+    try{return window.localStorage;}catch(e){}
+    try{return window.sessionStorage;}catch(e){}
+    return null;
+  }
+  var st=store();
+  var forced=/[?&]lock=1(?:&|$)/.test(location.search);
+  if(!forced && st && st.getItem(KEY)===PASS)return;
+  var root=document.documentElement;
+  root.classList.add('zn-gate-locked');
+  function unlock(){
+    if(st){try{st.setItem(KEY,PASS);}catch(e){}}
+    root.classList.remove('zn-gate-locked');
+    var g=document.getElementById('zn-gate');
+    if(g)g.parentNode.removeChild(g);
+  }
+  function mount(){
+    if(document.getElementById('zn-gate'))return;
+    var g=document.createElement('div');
+    g.id='zn-gate';
+    g.innerHTML='<div class="zn-card">'+
+      '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
+      '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
+      '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
+      '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
+      '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
+      '<button type="submit">\u8fdb\u5165</button></form>'+
+      '<div class="zn-msg" id="zn-gate-msg"></div>'+
+      '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
+      '</div>';
+    (document.body||document.documentElement).appendChild(g);
+    var form=document.getElementById('zn-gate-form');
+    var inp=document.getElementById('zn-gate-input');
+    var msg=document.getElementById('zn-gate-msg');
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(sha256s(inp.value)===PASS){unlock();}
+      else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
+    });
+    try{inp.focus();}catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
+  else mount();
+})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>八向轴校准实验 · 实验室 · 长脑子</title>
+<meta name="description" content="M5 Air Mouse 八向轴校准实验记录：测试条件、世界坐标系投影方法、误差与改进过程。">
+<meta name="theme-color" content="#002FA7">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23002FA7'/><text x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'>脑</text></svg>">
+<link rel="stylesheet" href="../../../_assets/site.css">
+<script>
+window.PAGE_DICT = {
+ "zh": {
+  "page_title": "八向轴校准实验 · 实验室 · 长脑子",
+  "crumb1": "实验室",
+  "crumb2": "多模态交互",
+  "crumb3": "八向轴校准实验",
+  "eyebrow": "实验室 · 多模态交互",
+  "h1": "八向轴校准实验",
+  "p": "记录测试条件、世界坐标系投影方法、八向轴校准的误差与改进过程。",
+  "go_work": "关联作品 → M5 Air Mouse",
+  "go_lab": "返回实验室",
+  "s1": "测试条件",
+  "s2": "方法",
+  "s2_p": "从一次静止采样开始，到把角速度变成屏幕上的位移。",
+  "s3": "误差与改进",
+  "s3_p": "下表只记录观察到的现象、原因判断与对应改动（定性记录）。",
+  "s4": "关联",
+  "m1": "① 零偏测量",
+  "m1_d": "开机后静止约 1 秒，采样陀螺零偏并保存；每次上电都重新测量。",
+  "m2": "② 世界坐标系投影",
+  "m2_d": "用姿态角把设备坐标系的角速度投影到世界坐标系的水平面，得到指针位移，移动方向不随手腕朝向漂移。",
+  "m3": "③ 八向轴校准",
+  "m3_d": "沿上、下、左、右与四个对角共八个方向各采样一次，求每个方向的零点与比例，写回校准参数。",
+  "m4": "④ 轴锁",
+  "m4_d": "检测到某一主轴运动时抑制其余轴的噪声，斜向移动不再抖动。",
+  "m5": "⑤ 触控板惯性滚动",
+  "m5_d": "拇指在圆形屏上滑动后，按衰减系数继续滚动一段距离。",
+  "m6": "⑥ 屏幕诊断",
+  "m6_d": "圆形屏实时显示姿态、零偏与方向，方便现场排查。",
+  "c1": "设备",
+  "c1v": "M5Stack StopWatch Dev Kit（ESP32-S3R8 · 1.75 英寸圆形 AMOLED 466×466 · BMI270 六轴 · CST820B 触控）",
+  "c2": "固件",
+  "c2v": "v0.2.4（PlatformIO）",
+  "c3": "连接",
+  "c3v": "BLE HID，主机为电脑 / 平板 / 手机",
+  "c4": "校准时机",
+  "c4v": "每次上电，静止约 1 秒",
+  "e1": "零偏随温度与上电时间漂移",
+  "e1c": "陀螺零偏随温度变化",
+  "e1f": "每次开机重新静止测量，不做一次性标定",
+  "e2": "斜向移动时轴向抖动",
+  "e2c": "单轴阈值判断互相干扰",
+  "e2f": "八向轴校准 + 轴锁",
+  "e3": "抬手后指针过冲",
+  "e3c": "触控板惯性衰减过快或过慢",
+  "e3f": "调整衰减系数与死区",
+  "e4": "圆形屏边缘显示被裁切",
+  "e4c": "矩形布局放到圆形屏",
+  "e4f": "屏幕诊断改为圆形布局",
+  "th1": "现象",
+  "th2": "原因判断",
+  "th3": "改进",
+  "s4_p": "算法与误差的细节在本页；固件版本、下载与使用说明统一由作品页提供。",
+  "st_shipped": "已上线",
+  "st_developing": "开发中",
+  "st_prototype": "原型",
+  "st_experiment": "实验",
+  "st_archived": "已归档",
+  "st_published": "已发布"
+ },
+ "en": {
+  "page_title": "Eight-way axis calibration · Lab",
+  "crumb1": "Lab",
+  "crumb2": "Multimodal",
+  "crumb3": "Eight-way calibration",
+  "eyebrow": "LAB · MULTIMODAL",
+  "h1": "Eight-way axis calibration",
+  "p": "Test conditions, world-frame projection, and the error-and-fix trail of eight-way calibration.",
+  "go_work": "Linked work → M5 Air Mouse",
+  "go_lab": "Back to lab",
+  "s1": "Test conditions",
+  "s2": "Method",
+  "s2_p": "From one still sample to screen displacement.",
+  "s3": "Error and fixes",
+  "s3_p": "Observed symptom, suspected cause and the change made (qualitative log).",
+  "s4": "Links",
+  "m1": "① Bias measurement",
+  "m1_d": "Keep still for ~1 second after power-on to sample gyro bias; re-measured on every boot.",
+  "m2": "② World-frame projection",
+  "m2_d": "Attitude angles project device-frame angular velocity onto the world horizontal plane, so direction does not drift with wrist orientation.",
+  "m3": "③ Eight-way calibration",
+  "m3_d": "Sample up, down, left, right and four diagonals once each; solve zero and scale per direction and store them.",
+  "m4": "④ Axis lock",
+  "m4_d": "While the main axis moves, suppress noise on the others so diagonals stop jittering.",
+  "m5": "⑤ Inertial touchpad",
+  "m5_d": "After a thumb swipe on the round screen, keep scrolling with a decay factor.",
+  "m6": "⑥ On-screen diagnostics",
+  "m6_d": "Attitude, bias and direction shown live on the round screen.",
+  "c1": "Device",
+  "c1v": "M5Stack StopWatch Dev Kit (ESP32-S3R8 · 1.75\" round AMOLED 466×466 · BMI270 · CST820B touch)",
+  "c2": "Firmware",
+  "c2v": "v0.2.4 (PlatformIO)",
+  "c3": "Link",
+  "c3v": "BLE HID to computers, tablets, phones",
+  "c4": "When",
+  "c4v": "Every power-on, ~1 second still",
+  "e1": "Bias drifts with temperature and warm-up",
+  "e1c": "Gyro bias is temperature-dependent",
+  "e1f": "Re-measure at each boot instead of one-time calibration",
+  "e2": "Axis jitter on diagonals",
+  "e2c": "Per-axis thresholds interfere",
+  "e2f": "Eight-way calibration + axis lock",
+  "e3": "Pointer overshoots after lifting",
+  "e3c": "Inertial decay too fast or slow",
+  "e3f": "Tune decay factor and dead zone",
+  "e4": "Round screen clips the layout",
+  "e4c": "Rectangular layout on a round display",
+  "e4f": "Circular layout for diagnostics",
+  "th1": "Symptom",
+  "th2": "Cause",
+  "th3": "Fix",
+  "s4_p": "Algorithm and error details live here; firmware versions, downloads and usage live on the work page.",
+  "st_shipped": "Shipped",
+  "st_developing": "Developing",
+  "st_prototype": "Prototype",
+  "st_experiment": "Experiment",
+  "st_archived": "Archived",
+  "st_published": "Published"
+ }
+};
+</script>
+
+</head>
+<body>
+
+<nav class="nav"><div class="wrap nav-in">
+  <a class="logo" href="../../../index.html"><span class="logo-mark">脑</span><span>长脑子<small data-i18n="site_sub">ZHANGNAOZI · PERSONAL SITE</small></span></a>
+  <div class="nav-links">
+    <a href="../../../index.html" data-i18n="nav_home">首页</a>
+    <a href="../../../knowledge/index.html" data-i18n="nav_knowledge">知识库</a>
+    <a href="../../../works/index.html" data-i18n="nav_works">作品</a>
+    <a href="../../../lab/index.html" class="active" data-i18n="nav_lab">实验室</a>
+    <a href="../../../insights/index.html" data-i18n="nav_insights">思考</a>
+    <a href="../../../about/index.html" data-i18n="nav_about">关于</a>
+    <a class="nav-kids" href="../../../brain/index.html"><span data-i18n="nav_kids">儿童乐园</span> ↗</a>
+  </div>
+  <div class="nav-tools">
+    <a class="tool ic" href="../../../search/index.html" title="搜索 / Search" aria-label="搜索">⌕</a>
+    <a class="tool gh" href="https://github.com/zhangnaozi119" target="_blank" rel="noopener" title="GitHub">GitHub</a>
+    <button class="tool" data-theme-toggle title="切换主题 / Theme">☾ 深色</button>
+    <button class="tool lang-toggle" data-lang-toggle aria-label="Switch to English"><span class="zh">EN</span><span class="en">中</span></button>
+    <button class="menu-btn" data-menu aria-label="menu">☰</button>
+  </div>
+</div></nav>
+
+<header class="page-head"><div class="wrap">
+  <p class="crumb"><a href="../../../lab/index.html" data-i18n="crumb1">实验室</a><span>/</span><a href="../../../lab/index.html#g2" data-i18n="crumb2">多模态交互</a><span>/</span><span data-i18n="crumb3">八向轴校准实验</span></p>
+  <span class="eyebrow" data-i18n="eyebrow">实验室 · 多模态交互</span>
+  <h1 data-i18n="h1">八向轴校准实验</h1>
+  <p data-i18n="p">记录测试条件、世界坐标系投影方法、八向轴校准的误差与改进过程。</p>
+  <div class="badge-line">
+    <span class="status experiment" data-i18n="st_experiment">实验</span>
+    <span class="tag">BMI270</span><span class="tag">ESP32-S3</span><span class="tag">BLE HID</span>
+  </div>
+  <div class="cta-row" style="margin-top:22px">
+    <a class="btn btn-primary" href="../../../works/m5-air-mouse/" data-i18n="go_work">关联作品 → M5 Air Mouse</a>
+    <a class="btn btn-ghost" href="../../../lab/index.html" data-i18n="go_lab">返回实验室</a>
+  </div>
+</div></header>
+
+<main>
+<section class="section"><div class="wrap">
+  <div class="split">
+    <div class="panel">
+      <h3 data-i18n="s1">测试条件</h3>
+      <table class="spec">
+        <tr><td data-i18n="c1">设备</td><td data-i18n="c1v">M5Stack StopWatch Dev Kit（ESP32-S3R8 · 1.75 英寸圆形 AMOLED 466×466 · BMI270 六轴 · CST820B 触控）</td></tr>
+        <tr><td data-i18n="c2">固件</td><td data-i18n="c2v">v0.2.4（PlatformIO）</td></tr>
+        <tr><td data-i18n="c3">连接</td><td data-i18n="c3v">BLE HID，主机为电脑 / 平板 / 手机</td></tr>
+        <tr><td data-i18n="c4">校准时机</td><td data-i18n="c4v">每次上电，静止约 1 秒</td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="s4">关联</h3>
+      <p data-i18n="s4_p">算法与误差的细节在本页；固件版本、下载与使用说明统一由作品页提供。</p>
+      <a class="btn btn-ghost" href="../../../works/m5-air-mouse/" data-i18n="go_work">关联作品 → M5 Air Mouse</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" style="background:var(--paper);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="section-head"><h2 data-i18n="s2">方法</h2><p data-i18n="s2_p">从一次静止采样开始，到把角速度变成屏幕上的位移。</p></div>
+  <div class="steps">
+      <div class="step"><h3 data-i18n="m1">① 零偏测量</h3><p data-i18n="m1_d">开机后静止约 1 秒，采样陀螺零偏并保存；每次上电都重新测量。</p></div>
+      <div class="step"><h3 data-i18n="m2">② 世界坐标系投影</h3><p data-i18n="m2_d">用姿态角把设备坐标系的角速度投影到世界坐标系的水平面，得到指针位移，移动方向不随手腕朝向漂移。</p></div>
+      <div class="step"><h3 data-i18n="m3">③ 八向轴校准</h3><p data-i18n="m3_d">沿上、下、左、右与四个对角共八个方向各采样一次，求每个方向的零点与比例，写回校准参数。</p></div>
+      <div class="step"><h3 data-i18n="m4">④ 轴锁</h3><p data-i18n="m4_d">检测到某一主轴运动时抑制其余轴的噪声，斜向移动不再抖动。</p></div>
+      <div class="step"><h3 data-i18n="m5">⑤ 触控板惯性滚动</h3><p data-i18n="m5_d">拇指在圆形屏上滑动后，按衰减系数继续滚动一段距离。</p></div>
+      <div class="step"><h3 data-i18n="m6">⑥ 屏幕诊断</h3><p data-i18n="m6_d">圆形屏实时显示姿态、零偏与方向，方便现场排查。</p></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2 data-i18n="s3">误差与改进</h2><p data-i18n="s3_p">下表只记录观察到的现象、原因判断与对应改动（定性记录）。</p></div>
+  <div class="panel" style="overflow:auto">
+    <table class="spec">
+      <tr><td data-i18n="th1" style="width:30%">现象</td><td data-i18n="th2" style="width:30%">原因判断</td><td data-i18n="th3">改进</td></tr>
+        <tr><td data-i18n="e1">零偏随温度与上电时间漂移</td><td data-i18n="e1c">陀螺零偏随温度变化</td><td data-i18n="e1f">每次开机重新静止测量，不做一次性标定</td></tr>
+        <tr><td data-i18n="e2">斜向移动时轴向抖动</td><td data-i18n="e2c">单轴阈值判断互相干扰</td><td data-i18n="e2f">八向轴校准 + 轴锁</td></tr>
+        <tr><td data-i18n="e3">抬手后指针过冲</td><td data-i18n="e3c">触控板惯性衰减过快或过慢</td><td data-i18n="e3f">调整衰减系数与死区</td></tr>
+        <tr><td data-i18n="e4">圆形屏边缘显示被裁切</td><td data-i18n="e4c">矩形布局放到圆形屏</td><td data-i18n="e4f">屏幕诊断改为圆形布局</td></tr>
+    </table>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>🧠 长脑子</h4><p style="opacity:.7;margin:0" data-i18n="footer_slogan">把想法做成东西，把日子过成作品。</p></div>
+    <div><h4 data-i18n="footer_modules">站点栏目</h4><ul>
+      <li><a href="../../../knowledge/index.html" data-i18n="nav_knowledge">知识库</a></li>
+      <li><a href="../../../works/index.html" data-i18n="nav_works">作品</a></li>
+      <li><a href="../../../lab/index.html" data-i18n="nav_lab">实验室</a></li>
+      <li><a href="../../../insights/index.html" data-i18n="nav_insights">思考</a></li>
+      <li><a href="../../../about/index.html" data-i18n="nav_about">关于</a></li>
+      <li><a href="../../../brain/index.html" data-i18n="nav_kids">儿童乐园</a></li>
+    </ul></div>
+    <div><h4>Elsewhere</h4><ul>
+      <li><a href="https://github.com/zhangnaozi119" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="../../../search/index.html" data-i18n="nav_search">搜索</a></li>
+      <li><a href="mailto:284530777@qq.com">Email</a></li>
+    </ul></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 <span data-i18n="foot_made">伐檀 · hy4flash 合著</span></span><span data-i18n="foot_rights">保留所有权利</span></div>
+</div></footer>
+
+<script src="../../../_assets/site.js"></script>
+<script>
+// data-i18n-html：允许词条里带 <br> / <em> 等标签
+(function(){
+  function applyHtml(dict){
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var v = dict[el.getAttribute('data-i18n-html')];
+      if (v !== undefined) el.innerHTML = v;
+    });
+  }
+  document.addEventListener('langchange', function(e){ applyHtml(e.detail.dict); });
+  document.addEventListener('DOMContentLoaded', function(){
+    var d = window.ZN && window.ZN.dict(window.ZN.lang());
+    if (d) applyHtml(d);
+  });
+})();
+</script>
+</body>
+</html>

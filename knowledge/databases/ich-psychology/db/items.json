@@ -1,0 +1,80 @@
+[
+  {
+    "id": "item-001",
+    "name": "中国剪纸",
+    "en_name": "Chinese paper cutting",
+    "category": "传统美术",
+    "unesco_id": "chinese-paper-cutting-00219",
+    "unesco_url": "https://ich.unesco.org/en/RL/chinese-paper-cutting-00219",
+    "icon_path": "M12 12C-4 7 4-4 12 9C20-4 28 7 12 12C28 17 20 28 12 15C4 28-4 17 12 12ZM3 12L12 3L21 12L12 21ZM8 12L12 8L16 12L12 16Z",
+    "region": null,
+    "ethnic_group": null,
+    "heritage_level": null,
+    "notes": null
+  },
+  {
+    "id": "item-002",
+    "name": "古琴艺术",
+    "en_name": "guqin",
+    "category": "传统音乐",
+    "unesco_id": "guqin-and-its-music-00061",
+    "unesco_url": "https://ich.unesco.org/en/RL/guqin-and-its-music-00061",
+    "icon_path": "M2 17L5 20L21 5L18 2ZM5 16L18 4M7 18L20 5M5 14L9 18M15 5L19 9M4 19L2 22M6 20L5 23",
+    "region": null,
+    "ethnic_group": null,
+    "heritage_level": null,
+    "notes": null
+  },
+  {
+    "id": "item-003",
+    "name": "太极拳",
+    "en_name": "Tai Chi",
+    "category": "传统体育",
+    "unesco_id": "taijiquan-00424",
+    "unesco_url": "https://ich.unesco.org/en/RL/taijiquan-00424",
+    "icon_path": "M14 2a2 2 0 1 0 .1 0M3 8Q8 6 12 8L17 11L22 8M13 8L10 14L5 16L2 21H5M10 14L16 15L20 21H23M6 10L11 11M9 16L15 17",
+    "region": null,
+    "ethnic_group": null,
+    "heritage_level": null,
+    "notes": null
+  },
+  {
+    "id": "item-004",
+    "name": "中国书法",
+    "en_name": "Chinese calligraphy",
+    "category": "传统美术",
+    "unesco_id": "chinese-calligraphy-00216",
+    "unesco_url": "https://ich.unesco.org/en/RL/chinese-calligraphy-00216",
+    "icon_path": "M6 15L18 2Q22 0 21 5L10 18ZM6 15Q2 15 2 22Q9 22 10 18M13 8L16 11M5 19L2 22M12 21Q16 18 22 21",
+    "region": null,
+    "ethnic_group": null,
+    "heritage_level": null,
+    "notes": null
+  },
+  {
+    "id": "item-005",
+    "name": "侗族大歌",
+    "en_name": "Dong grand song",
+    "category": "传统音乐",
+    "unesco_id": "grand-song-of-the-dong-ethnic-group-00202",
+    "unesco_url": "https://ich.unesco.org/en/RL/grand-song-of-the-dong-ethnic-group-00202",
+    "icon_path": "M7 17V6L21 2V15M7 10L21 6M7 17C7 13 0 17 2 20S8 20 7 17M21 15C21 11 14 15 16 18S22 18 21 15M11 11V20",
+    "region": null,
+    "ethnic_group": null,
+    "heritage_level": null,
+    "notes": null
+  },
+  {
+    "id": "item-006",
+    "name": "中国皮影戏",
+    "en_name": "Chinese shadow puppetry",
+    "category": "传统戏剧",
+    "unesco_id": "chinese-shadow-puppetry-00421",
+    "unesco_url": "https://ich.unesco.org/en/RL/chinese-shadow-puppetry-00421",
+    "icon_path": "M6 3L15 2L18 6L14 7L15 10L10 12L7 7ZM10 12L5 16L8 21L16 18L14 12L20 15L22 11M10 20L9 23M15 19L19 23M6 16L2 20M8 6L16 4",
+    "region": null,
+    "ethnic_group": null,
+    "heritage_level": null,
+    "notes": null
+  }
+]

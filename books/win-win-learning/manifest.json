@@ -1,0 +1,12 @@
+{
+  "name": "双赢学习法",
+  "short_name": "双赢学习法",
+  "description": "一次投入，三份回报——学会、乐学、与人同行",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#8B2635",
+  "lang": "zh-CN"
+}

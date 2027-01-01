@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- zn-site-gate-v1 -->
+<style id="zn-gate-style">
+html.zn-gate-locked body > *{visibility:hidden!important}
+html.zn-gate-locked #zn-gate{visibility:visible!important}
+#zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
+#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
+#zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
+#zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
+#zn-gate .zn-row{display:flex;gap:10px}
+#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
+#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
+#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+#zn-gate button:hover{background:#6f1e2a}
+#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
+#zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
+</style>
+<script id="zn-gate-script">
+(function(){
+  var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  function rotr(x,y){return (x>>>y)|(x<<(32-y));}
+  function sha256s(s){
+    var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
+    var bytes=[],i,c,n=s.length;
+    for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
+    bytes.push(128);
+    while(bytes.length%64!==56)bytes.push(0);
+    bytes.push(0,0,0,0,0,0,0,n*8);
+    for(var p=0;p<bytes.length;p+=64){
+      var w=[];
+      for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
+      for(i=16;i<64;i++){
+        var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+        var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
+        w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
+      }
+      var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
+      for(i=0;i<64;i++){
+        var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
+        var ch=(E&F)^(~E&G);
+        var t1=(H+S1+ch+K[i]+w[i])>>>0;
+        var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
+        var maj=(A&B)^(A&C)^(B&C);
+        var t2=(S0+maj)>>>0;
+        H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
+      }
+      h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
+      h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
+    }
+    var out='';
+    for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
+    return out;
+  }
+  function store(){
+    try{return window.localStorage;}catch(e){}
+    try{return window.sessionStorage;}catch(e){}
+    return null;
+  }
+  var st=store();
+  var forced=/[?&]lock=1(?:&|$)/.test(location.search);
+  if(!forced && st && st.getItem(KEY)===PASS)return;
+  var root=document.documentElement;
+  root.classList.add('zn-gate-locked');
+  function unlock(){
+    if(st){try{st.setItem(KEY,PASS);}catch(e){}}
+    root.classList.remove('zn-gate-locked');
+    var g=document.getElementById('zn-gate');
+    if(g)g.parentNode.removeChild(g);
+  }
+  function mount(){
+    if(document.getElementById('zn-gate'))return;
+    var g=document.createElement('div');
+    g.id='zn-gate';
+    g.innerHTML='<div class="zn-card">'+
+      '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
+      '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
+      '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
+      '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
+      '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
+      '<button type="submit">\u8fdb\u5165</button></form>'+
+      '<div class="zn-msg" id="zn-gate-msg"></div>'+
+      '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
+      '</div>';
+    (document.body||document.documentElement).appendChild(g);
+    var form=document.getElementById('zn-gate-form');
+    var inp=document.getElementById('zn-gate-input');
+    var msg=document.getElementById('zn-gate-msg');
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(sha256s(inp.value)===PASS){unlock();}
+      else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
+    });
+    try{inp.focus();}catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
+  else mount();
+})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>思考 · 长脑子</title>
+<meta name="description" content="长脑子思考：商业构想、产品笔记、实践复盘与文章随笔——心理服务工具化、儿童产品、内容出海、个人自动化。">
+<meta name="theme-color" content="#002FA7">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23002FA7'/><text x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'>脑</text></svg>">
+<link rel="stylesheet" href="../_assets/site.css">
+<script>
+window.PAGE_DICT = {
+ "zh": {
+  "page_title": "思考 · 长脑子",
+  "eyebrow": "思考 · INSIGHTS",
+  "h1": "把判断写下来",
+  "p": "文章随笔、商业构想、产品笔记与实践复盘——不追求结论正确，追求判断过程可复查。",
+  "f_all": "全部",
+  "f_business": "商业构想",
+  "f_note": "产品笔记",
+  "f_review": "实践复盘",
+  "f_essay": "文章随笔",
+  "pr_t": "三条原则",
+  "p1": "先跑通，再谈规模",
+  "p1_d": "任何想法先在真实场景里验证一次。",
+  "p2": "专业不打折",
+  "p2_d": "宁可慢，不做伪科学。",
+  "p3": "小而可续",
+  "p3_d": "做能长期维护的小产品。",
+  "coop_t": "聊聊合作",
+  "coop_p": "如果这个站点上的某个方向让您想到什么，欢迎来信。",
+  "coop_go": "合作与联系 →",
+  "mail": "发邮件",
+  "x1_t": "心理服务工具化",
+  "x1_d": "把专业积累沉淀成评估工具、培训体系和同伴支持流程。关键判断：靠「工具 + 培训 + 督导」三层结构。",
+  "x2_t": "儿童社会情感产品",
+  "x2_d": "从英语听力、阅读理解、校园笑话这些真实在做的儿童内容出发。关键判断：付费方是家长，使用者是孩子。",
+  "x3_t": "内容出海与 IP 改编",
+  "x3_d": "Fox Ease / Cat Ping'an 的英文音频复刻：中文 IP → 英文故事 → 音频 + 双语 HTML。关键判断：不是翻译，是重写。",
+  "x4_t": "个人工具与自动化",
+  "x4_d": "把跑通的多智能体集群、每日内容管线做成可复制的工具。关键判断：先自用，再产品化。",
+  "x5_t": "为什么把排版工具做成纯浏览器端",
+  "x5_d": "文件只在本地处理，代价是只支持 .docx 与核心排版，换来的是隐私与零部署——用户不用注册、文件不出浏览器。",
+  "x6_t": "把「智能体」拆成作品与实验室",
+  "x6_d": "按访客能获得的内容分栏：能用的是作品，能理解实现的是实验室，再用「智能体」「多模态」等标签跨栏检索。",
+  "x7_t": "心理援助平台的部署取舍",
+  "x7_d": "全栈 FastAPI + SQLite 无法放 GitHub Pages，GitHub Free 也不支持私有仓库 Pages。结论：源码私有仓库 + 独立服务器（Docker + Nginx Basic Auth）。",
+  "x8_t": "在线工具的错误提示复盘",
+  "x8_d": "「Can't find end of central directory」的根因是上传的不是有效 docx。现在上传前先看文件头，分 5 类给出中文提示。",
+  "x9_t": "一次站点重构：从七个入口到四个栏目",
+  "x9_d": "首页负责引路：知识库、作品、实验室、思考四个内容栏目，加上关于；儿童乐园保留独立入口。旧栏目留导览页。",
+  "st_shipped": "已上线",
+  "st_developing": "开发中",
+  "st_prototype": "原型",
+  "st_experiment": "实验",
+  "st_archived": "已归档",
+  "st_published": "已发布"
+ },
+ "en": {
+  "page_title": "Insights · Zhang Naozi",
+  "eyebrow": "INSIGHTS",
+  "h1": "Writing down the judgement",
+  "p": "Essays, business ideas, product notes and postmortems — less about being right, more about a reviewable trail of reasoning.",
+  "f_all": "All",
+  "f_business": "Business ideas",
+  "f_note": "Product notes",
+  "f_review": "Postmortems",
+  "f_essay": "Essays",
+  "pr_t": "Three principles",
+  "p1": "Make it run first",
+  "p1_d": "Validate every idea once in a real setting.",
+  "p2": "No shortcuts on rigour",
+  "p2_d": "Slower is fine; pseudo-science is not.",
+  "p3": "Small and sustainable",
+  "p3_d": "Build small products that can be maintained.",
+  "coop_t": "Let's work together",
+  "coop_p": "If any direction on this site resonates, write to me.",
+  "coop_go": "Work with me →",
+  "mail": "Email",
+  "x1_t": "Turning psychological services into tools",
+  "x1_d": "把专业积累沉淀成评估工具、培训体系和同伴支持流程。关键判断：靠「工具 + 培训 + 督导」三层结构。",
+  "x2_t": "Social-emotional products for kids",
+  "x2_d": "从英语听力、阅读理解、校园笑话这些真实在做的儿童内容出发。关键判断：付费方是家长，使用者是孩子。",
+  "x3_t": "Content going global and IP adaptation",
+  "x3_d": "Fox Ease / Cat Ping'an 的英文音频复刻：中文 IP → 英文故事 → 音频 + 双语 HTML。关键判断：不是翻译，是重写。",
+  "x4_t": "Personal tools and automation",
+  "x4_d": "把跑通的多智能体集群、每日内容管线做成可复制的工具。关键判断：先自用，再产品化。",
+  "x5_t": "Why the typeset tool runs entirely in the browser",
+  "x5_d": "文件只在本地处理，代价是只支持 .docx 与核心排版，换来的是隐私与零部署——用户不用注册、文件不出浏览器。",
+  "x6_t": "Splitting “Agents” into Works and Lab",
+  "x6_d": "按访客能获得的内容分栏：能用的是作品，能理解实现的是实验室，再用「智能体」「多模态」等标签跨栏检索。",
+  "x7_t": "Deployment trade-offs for the survey platform",
+  "x7_d": "全栈 FastAPI + SQLite 无法放 GitHub Pages，GitHub Free 也不支持私有仓库 Pages。结论：源码私有仓库 + 独立服务器（Docker + Nginx Basic Auth）。",
+  "x8_t": "A postmortem on the typeset tool's error messages",
+  "x8_d": "「Can't find end of central directory」的根因是上传的不是有效 docx。现在上传前先看文件头，分 5 类给出中文提示。",
+  "x9_t": "A site refactor: from seven entries to four columns",
+  "x9_d": "首页负责引路：知识库、作品、实验室、思考四个内容栏目，加上关于；儿童乐园保留独立入口。旧栏目留导览页。",
+  "st_shipped": "Shipped",
+  "st_developing": "Developing",
+  "st_prototype": "Prototype",
+  "st_experiment": "Experiment",
+  "st_archived": "Archived",
+  "st_published": "Published"
+ }
+};
+</script>
+
+</head>
+<body>
+
+<nav class="nav"><div class="wrap nav-in">
+  <a class="logo" href="../index.html"><span class="logo-mark">脑</span><span>长脑子<small data-i18n="site_sub">ZHANGNAOZI · PERSONAL SITE</small></span></a>
+  <div class="nav-links">
+    <a href="../index.html" data-i18n="nav_home">首页</a>
+    <a href="../knowledge/index.html" data-i18n="nav_knowledge">知识库</a>
+    <a href="../works/index.html" data-i18n="nav_works">作品</a>
+    <a href="../lab/index.html" data-i18n="nav_lab">实验室</a>
+    <a href="../insights/index.html" class="active" data-i18n="nav_insights">思考</a>
+    <a href="../about/index.html" data-i18n="nav_about">关于</a>
+    <a class="nav-kids" href="../brain/index.html"><span data-i18n="nav_kids">儿童乐园</span> ↗</a>
+  </div>
+  <div class="nav-tools">
+    <a class="tool ic" href="../search/index.html" title="搜索 / Search" aria-label="搜索">⌕</a>
+    <a class="tool gh" href="https://github.com/zhangnaozi119" target="_blank" rel="noopener" title="GitHub">GitHub</a>
+    <button class="tool" data-theme-toggle title="切换主题 / Theme">☾ 深色</button>
+    <button class="tool lang-toggle" data-lang-toggle aria-label="Switch to English"><span class="zh">EN</span><span class="en">中</span></button>
+    <button class="menu-btn" data-menu aria-label="menu">☰</button>
+  </div>
+</div></nav>
+
+<header class="page-head"><div class="wrap">
+  <span class="eyebrow" data-i18n="eyebrow">思考 · INSIGHTS</span>
+  <h1 data-i18n="h1">把判断写下来</h1>
+  <p data-i18n="p">文章随笔、商业构想、产品笔记与实践复盘——不追求结论正确，追求判断过程可复查。</p>
+</div></header>
+<main>
+<section class="section"><div class="wrap">
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter on" data-filter="all" data-i18n="f_all">全部<span class="n">9</span></button>
+    <button class="filter" data-filter="business" data-i18n="f_business">商业构想<span class="n">4</span></button>
+    <button class="filter" data-filter="note" data-i18n="f_note">产品笔记<span class="n">2</span></button>
+    <button class="filter" data-filter="review" data-i18n="f_review">实践复盘<span class="n">2</span></button>
+    <button class="filter" data-filter="essay" data-i18n="f_essay">文章随笔<span class="n">1</span></button>
+  </div>
+  <div class="items" id="list">
+    <div class="item" id="insight-psych-tools" data-cat="business">
+      <div class="body">
+        <h3><span data-i18n="x1_t">心理服务工具化</span></h3>
+        <div class="sub">2026-12-20 · 商业构想</div>
+        <p data-i18n="x1_d">把专业积累沉淀成评估工具、培训体系和同伴支持流程。关键判断：靠「工具 + 培训 + 督导」三层结构。</p>
+      </div>
+    </div>
+    <div class="item" id="insight-kids-product" data-cat="business">
+      <div class="body">
+        <h3><span data-i18n="x2_t">儿童社会情感产品</span></h3>
+        <div class="sub">2026-12-18 · 商业构想</div>
+        <p data-i18n="x2_d">从英语听力、阅读理解、校园笑话这些真实在做的儿童内容出发。关键判断：付费方是家长，使用者是孩子。</p>
+      </div>
+    </div>
+    <div class="item" id="insight-content-global" data-cat="business">
+      <div class="body">
+        <h3><span data-i18n="x3_t">内容出海与 IP 改编</span></h3>
+        <div class="sub">2026-12-15 · 商业构想</div>
+        <p data-i18n="x3_d">Fox Ease / Cat Ping'an 的英文音频复刻：中文 IP → 英文故事 → 音频 + 双语 HTML。关键判断：不是翻译，是重写。</p>
+      </div>
+    </div>
+    <div class="item" id="insight-tools-saas" data-cat="business">
+      <div class="body">
+        <h3><span data-i18n="x4_t">个人工具与自动化</span></h3>
+        <div class="sub">2026-12-12 · 商业构想</div>
+        <p data-i18n="x4_d">把跑通的多智能体集群、每日内容管线做成可复制的工具。关键判断：先自用，再产品化。</p>
+      </div>
+    </div>
+    <div class="item" id="insight-browser-first" data-cat="note">
+      <div class="body">
+        <h3><span data-i18n="x5_t">为什么把排版工具做成纯浏览器端</span></h3>
+        <div class="sub">2026-12-22 · 产品笔记</div>
+        <p data-i18n="x5_d">文件只在本地处理，代价是只支持 .docx 与核心排版，换来的是隐私与零部署——用户不用注册、文件不出浏览器。</p>
+      </div>
+    </div>
+    <div class="item" id="insight-split-agents" data-cat="note">
+      <div class="body">
+        <h3><span data-i18n="x6_t">把「智能体」拆成作品与实验室</span></h3>
+        <div class="sub">2026-12-31 · 产品笔记</div>
+        <p data-i18n="x6_d">按访客能获得的内容分栏：能用的是作品，能理解实现的是实验室，再用「智能体」「多模态」等标签跨栏检索。</p>
+      </div>
+    </div>
+    <div class="item" id="insight-deploy-tradeoff" data-cat="review">
+      <div class="body">
+        <h3><span data-i18n="x7_t">心理援助平台的部署取舍</span></h3>
+        <div class="sub">2026-12-28 · 实践复盘</div>
+        <p data-i18n="x7_d">全栈 FastAPI + SQLite 无法放 GitHub Pages，GitHub Free 也不支持私有仓库 Pages。结论：源码私有仓库 + 独立服务器（Docker + Nginx Basic Auth）。</p>
+      </div>
+    </div>
+    <div class="item" id="insight-typeset-error" data-cat="review">
+      <div class="body">
+        <h3><span data-i18n="x8_t">在线工具的错误提示复盘</span></h3>
+        <div class="sub">2026-12-23 · 实践复盘</div>
+        <p data-i18n="x8_d">「Can't find end of central directory」的根因是上传的不是有效 docx。现在上传前先看文件头，分 5 类给出中文提示。</p>
+      </div>
+    </div>
+    <div class="item" id="insight-refactor" data-cat="essay">
+      <div class="body">
+        <h3><span data-i18n="x9_t">一次站点重构：从七个入口到四个栏目</span></h3>
+        <div class="sub">2026-12-31 · 文章随笔</div>
+        <p data-i18n="x9_d">首页负责引路：知识库、作品、实验室、思考四个内容栏目，加上关于；儿童乐园保留独立入口。旧栏目留导览页。</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section" style="background:var(--paper);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="split">
+    <div>
+      <h2 style="font-size:26px;margin:0 0 18px" data-i18n="pr_t">三条原则</h2>
+      <div class="idea"><h4 data-i18n="p1">先跑通，再谈规模</h4><p data-i18n="p1_d">任何想法先在真实场景里验证一次。</p></div>
+      <div class="idea"><h4 data-i18n="p2">专业不打折</h4><p data-i18n="p2_d">宁可慢，不做伪科学。</p></div>
+      <div class="idea"><h4 data-i18n="p3">小而可续</h4><p data-i18n="p3_d">做能长期维护的小产品。</p></div>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="coop_t">聊聊合作</h3>
+      <p data-i18n="coop_p">如果这个站点上的某个方向让您想到什么，欢迎来信。</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../about/index.html#contact" data-i18n="coop_go">合作与联系 →</a>
+        <a class="btn btn-ghost" href="mailto:284530777@qq.com" data-i18n="mail">发邮件</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+</main>
+<script>
+(function(){
+  var bar=document.getElementById('filter-bar'), list=document.getElementById('list');
+  if(!bar||!list) return;
+  bar.addEventListener('click', function(e){
+    var b=e.target.closest('.filter'); if(!b) return;
+    bar.querySelectorAll('.filter').forEach(function(x){x.classList.remove('on');});
+    b.classList.add('on');
+    var f=b.getAttribute('data-filter');
+    list.querySelectorAll('.item').forEach(function(w){
+      w.style.display=(f==='all'||w.getAttribute('data-cat')===f)?'':'none';
+    });
+  });
+})();
+</script>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>🧠 长脑子</h4><p style="opacity:.7;margin:0" data-i18n="footer_slogan">把想法做成东西，把日子过成作品。</p></div>
+    <div><h4 data-i18n="footer_modules">站点栏目</h4><ul>
+      <li><a href="../knowledge/index.html" data-i18n="nav_knowledge">知识库</a></li>
+      <li><a href="../works/index.html" data-i18n="nav_works">作品</a></li>
+      <li><a href="../lab/index.html" data-i18n="nav_lab">实验室</a></li>
+      <li><a href="../insights/index.html" data-i18n="nav_insights">思考</a></li>
+      <li><a href="../about/index.html" data-i18n="nav_about">关于</a></li>
+      <li><a href="../brain/index.html" data-i18n="nav_kids">儿童乐园</a></li>
+    </ul></div>
+    <div><h4>Elsewhere</h4><ul>
+      <li><a href="https://github.com/zhangnaozi119" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="../search/index.html" data-i18n="nav_search">搜索</a></li>
+      <li><a href="mailto:284530777@qq.com">Email</a></li>
+    </ul></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 <span data-i18n="foot_made">伐檀 · hy4flash 合著</span></span><span data-i18n="foot_rights">保留所有权利</span></div>
+</div></footer>
+
+<script src="../_assets/site.js"></script>
+<script>
+// data-i18n-html：允许词条里带 <br> / <em> 等标签
+(function(){
+  function applyHtml(dict){
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var v = dict[el.getAttribute('data-i18n-html')];
+      if (v !== undefined) el.innerHTML = v;
+    });
+  }
+  document.addEventListener('langchange', function(e){ applyHtml(e.detail.dict); });
+  document.addEventListener('DOMContentLoaded', function(){
+    var d = window.ZN && window.ZN.dict(window.ZN.lang());
+    if (d) applyHtml(d);
+  });
+})();
+</script>
+</body>
+</html>

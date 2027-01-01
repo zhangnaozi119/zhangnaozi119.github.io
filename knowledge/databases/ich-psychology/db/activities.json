@@ -1,0 +1,68 @@
+[
+  {
+    "id": "act-001",
+    "item_id": "item-001",
+    "intervention": "沿线剪出对称窗花",
+    "control": "等时长的几何图形描摹",
+    "confounders": "剪刀使用经验",
+    "duration_min": null,
+    "format": null,
+    "instructor_role": null,
+    "notes": null
+  },
+  {
+    "id": "act-002",
+    "item_id": "item-002",
+    "intervention": "聆听同一段古琴现场演奏",
+    "control": "等时长聆听自然声",
+    "confounders": "曲目熟悉度",
+    "duration_min": null,
+    "format": null,
+    "instructor_role": null,
+    "notes": null
+  },
+  {
+    "id": "act-003",
+    "item_id": "item-003",
+    "intervention": "跟随教师练习云手",
+    "control": "等时长低强度伸展",
+    "confounders": "既往运动习惯",
+    "duration_min": null,
+    "format": null,
+    "instructor_role": null,
+    "notes": null
+  },
+  {
+    "id": "act-004",
+    "item_id": "item-004",
+    "intervention": "毛笔临写同一组汉字",
+    "control": "等时长硬笔抄写相同内容",
+    "confounders": "书写熟练度",
+    "duration_min": null,
+    "format": null,
+    "instructor_role": null,
+    "notes": null
+  },
+  {
+    "id": "act-005",
+    "item_id": "item-005",
+    "intervention": "在传承人指导下分声部合唱",
+    "control": "同组成员齐声朗读歌词",
+    "confounders": "成员原有的熟悉程度",
+    "duration_min": null,
+    "format": null,
+    "instructor_role": null,
+    "notes": null
+  },
+  {
+    "id": "act-006",
+    "item_id": "item-006",
+    "intervention": "小组合作操演一段皮影故事",
+    "control": "同组分角色朗读同一剧本",
+    "confounders": "表演经验",
+    "duration_min": null,
+    "format": null,
+    "instructor_role": null,
+    "notes": null
+  }
+]

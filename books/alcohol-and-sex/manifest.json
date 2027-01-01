@@ -1,0 +1,12 @@
+{
+  "name": "酒与性：清醒之前的故事",
+  "short_name": "酒与性",
+  "description": "酒不制造欲望，它拆掉刹车并把账本的字迹泡糊——两道闸门与一张模糊的账，91 条实测核验文献的大众科学读物。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#8B2635",
+  "lang": "zh-CN"
+}

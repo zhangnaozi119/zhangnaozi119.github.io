@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<!-- zn-site-gate-v1 -->
+<style id="zn-gate-style">
+html.zn-gate-locked body > *{visibility:hidden!important}
+html.zn-gate-locked #zn-gate{visibility:visible!important}
+#zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
+#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
+#zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
+#zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
+#zn-gate .zn-row{display:flex;gap:10px}
+#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
+#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
+#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+#zn-gate button:hover{background:#6f1e2a}
+#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
+#zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
+</style>
+<script id="zn-gate-script">
+(function(){
+  var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  function rotr(x,y){return (x>>>y)|(x<<(32-y));}
+  function sha256s(s){
+    var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
+    var bytes=[],i,c,n=s.length;
+    for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
+    bytes.push(128);
+    while(bytes.length%64!==56)bytes.push(0);
+    bytes.push(0,0,0,0,0,0,0,n*8);
+    for(var p=0;p<bytes.length;p+=64){
+      var w=[];
+      for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
+      for(i=16;i<64;i++){
+        var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+        var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
+        w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
+      }
+      var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
+      for(i=0;i<64;i++){
+        var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
+        var ch=(E&F)^(~E&G);
+        var t1=(H+S1+ch+K[i]+w[i])>>>0;
+        var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
+        var maj=(A&B)^(A&C)^(B&C);
+        var t2=(S0+maj)>>>0;
+        H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
+      }
+      h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
+      h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
+    }
+    var out='';
+    for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
+    return out;
+  }
+  function store(){
+    try{return window.localStorage;}catch(e){}
+    try{return window.sessionStorage;}catch(e){}
+    return null;
+  }
+  var st=store();
+  var forced=/[?&]lock=1(?:&|$)/.test(location.search);
+  if(!forced && st && st.getItem(KEY)===PASS)return;
+  var root=document.documentElement;
+  root.classList.add('zn-gate-locked');
+  function unlock(){
+    if(st){try{st.setItem(KEY,PASS);}catch(e){}}
+    root.classList.remove('zn-gate-locked');
+    var g=document.getElementById('zn-gate');
+    if(g)g.parentNode.removeChild(g);
+  }
+  function mount(){
+    if(document.getElementById('zn-gate'))return;
+    var g=document.createElement('div');
+    g.id='zn-gate';
+    g.innerHTML='<div class="zn-card">'+
+      '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
+      '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
+      '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
+      '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
+      '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
+      '<button type="submit">\u8fdb\u5165</button></form>'+
+      '<div class="zn-msg" id="zn-gate-msg"></div>'+
+      '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
+      '</div>';
+    (document.body||document.documentElement).appendChild(g);
+    var form=document.getElementById('zn-gate-form');
+    var inp=document.getElementById('zn-gate-input');
+    var msg=document.getElementById('zn-gate-msg');
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(sha256s(inp.value)===PASS){unlock();}
+      else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
+    });
+    try{inp.focus();}catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
+  else mount();
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>🔒 加密文档 · 长脑子知识库</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F5F7FF;color:#20242B;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif}
+.lock{max-width:520px;margin:14vh auto;background:#fff;border:1px solid #DFE5F7;border-radius:16px;padding:40px;box-shadow:0 20px 60px rgba(20,40,90,.10)}
+.badge{display:inline-block;background:#FBEFF1;color:#8B2635;font-size:12px;font-weight:700;padding:5px 13px;border-radius:20px;letter-spacing:.08em}
+h1{font-size:26px;margin:20px 0 10px}p{color:#6B7280;font-size:13.5px;line-height:1.8}
+input{width:100%;padding:14px 16px;border:1px solid #DFE5F7;border-radius:10px;font-size:15px;margin:18px 0 10px;outline:none}
+input:focus{border-color:#8B2635}button{width:100%;padding:13px;background:#8B2635;color:#fff;border:0;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer}
+button:hover{background:#75202e}.err{color:#B42318;font-size:13px;min-height:20px;margin-top:8px}
+.tip{font-size:11.5px;color:#98A2B3;margin-top:20px;border-top:1px solid #DFE5F7;padding-top:16px}
+#content{display:none;max-width:980px;margin:34px auto;padding:0 24px 80px}
+#toolbar{max-width:980px;margin:0 auto;padding:16px 24px 0;display:none}
+#toolbar a{color:#2E5A88;font-size:13px;text-decoration:none}
+@media(max-width:700px){.lock{margin:8vh 16px;padding:28px}}
+</style></head><body>
+<div class="lock" id="lock"><span class="badge">🔒 仅本人可见</span>
+<h1>加密文档</h1>
+<p style="font-size:13px;color:#98A2B3;margin:-14px 0 20px">文档标题与正文均在解锁后显示</p>
+<p>本文档已加密存储。请输入访问密码以在浏览器中解密阅读；密码不会发送到任何服务器。</p>
+<input type="password" id="pass" placeholder="访问密码" autocomplete="current-password">
+<button id="go">解锁阅读</button><div class="err" id="err"></div>
+<div class="tip">密码由站点主人持有。同一浏览器标签页内解锁一次后，访问其他加密文档无需重复输入。</div></div>
+<div id="content"></div><script>
+const D={"salt": "RcFNctSqOtzM37IxQ+cIdw==", "iv": "eK4/8qhCHoOQ7Zta", "ct": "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", "title": "军事 · 公安 · 潜水心理综述专区"};
+function b64dec(s){const b=atob(s);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+async function derive(pass,salt){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64dec(salt),iterations:120000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);}
+async function unlock(pass){
+ try{
+  const key=await derive(pass,D.salt);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64dec(D.iv)},key,b64dec(D.ct));
+  const data=JSON.parse(new TextDecoder().decode(plain));
+  if(data.style){const st=document.createElement('style');st.textContent=data.style;document.head.appendChild(st);}
+  document.getElementById('content').innerHTML=data.body;
+  document.title=data.title+' · 长脑子知识库';
+  document.getElementById('lock').style.display='none';
+  document.getElementById('content').style.display='block';
+  const tb=document.getElementById('toolbar');if(tb)tb.style.display='block';
+  sessionStorage.setItem('kz_private_pass',pass);
+  return true;
+ }catch(e){return false;}
+}
+document.getElementById('go').addEventListener('click',async()=>{
+ const p=document.getElementById('pass').value;
+ if(!p){document.getElementById('err').textContent='请输入访问密码';return;}
+ document.getElementById('err').textContent='正在验证…';
+ if(await unlock(p)){document.getElementById('err').textContent='';}
+ else{document.getElementById('err').textContent='密码错误，或内容已损坏';}
+});
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('go').click();});
+(function(){const p=sessionStorage.getItem('kz_private_pass');if(p)unlock(p);})();
+</script></body></html>

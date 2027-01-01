@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zhangnaozi119.github.io/books/knowledge/databases/schema/entity-schema.json",
+  "title": "非遗与心理疗愈关系数据体系 · 实体字段契约 v1",
+  "description": "唯一事实源为 ich-psychology/db/*.json；前端 data/ 目录为派生视图缓存，由 _tools/build_views.py 生成。",
+  "$defs": {
+    "HeritageItem": {
+      "type": "object",
+      "required": ["id", "name", "en_name", "category", "unesco_id", "unesco_url", "icon_path"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^item-\\d{3}$"},
+        "name": {"type": "string"},
+        "en_name": {"type": "string"},
+        "category": {"$ref": "#/$defs/Category"},
+        "unesco_id": {"type": "string"},
+        "unesco_url": {"type": "string", "format": "uri"},
+        "icon_path": {"type": "string"},
+        "region": {"type": ["string", "null"]},
+        "ethnic_group": {"type": ["string", "null"]},
+        "heritage_level": {"type": ["string", "null"]},
+        "notes": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "Activity": {
+      "type": "object",
+      "required": ["id", "item_id", "intervention", "control", "confounders"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^act-\\d{3}$"},
+        "item_id": {"type": "string", "pattern": "^item-\\d{3}$"},
+        "intervention": {"type": "string", "description": "活动形式（做了什么）"},
+        "control": {"type": "string", "description": "建议对照活动（等时长/等强度）"},
+        "confounders": {"type": "string", "description": "需核查的混淆变量"},
+        "duration_min": {"type": ["integer", "null"]},
+        "format": {"type": ["string", "null"], "description": "个体/小组/群体，线上/线下"},
+        "instructor_role": {"type": ["string", "null"], "description": "传承人或教师参与程度"},
+        "notes": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "PsychDimension": {
+      "type": "object",
+      "required": ["id", "name", "theory", "theory_desc", "candidate_indicator", "en_keywords", "icon_path"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^dim-\\d{2}$"},
+        "name": {"type": "string"},
+        "theory": {"type": "string"},
+        "theory_desc": {"type": "string"},
+        "candidate_indicator": {"type": "string"},
+        "en_keywords": {"type": "string"},
+        "cn_keywords": {"type": ["string", "null"]},
+        "icon_path": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "Reference": {
+      "type": "object",
+      "required": ["id", "authors_year", "title", "identifier", "url", "source_type", "scope_note"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^ref-\\d{3}$"},
+        "authors_year": {"type": "string"},
+        "title": {"type": "string"},
+        "identifier": {"type": "string", "description": "PMID 或规范 URL"},
+        "url": {"type": "string", "format": "uri"},
+        "source_type": {"$ref": "#/$defs/SourceType"},
+        "scope_note": {"type": "string", "description": "适用范围与不可外推边界"},
+        "retrieval_date": {"type": ["string", "null"], "format": "date"},
+        "inclusion_reason": {"type": ["string", "null"]},
+        "doi": {"type": ["string", "null"]},
+        "language": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "Evidence": {
+      "type": "object",
+      "required": ["id", "ref_id", "verified", "extraction_level", "note"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^ev-\\d{4}$"},
+        "ref_id": {"type": "string", "pattern": "^ref-\\d{3}$"},
+        "relation_id": {"type": ["string", "null"], "pattern": "^rel-\\d{3}$"},
+        "study_type": {"type": ["string", "null"], "enum": ["rct", "quasi_experimental", "pre_post", "cross_sectional", "qualitative", "systematic_review", "meta_analysis", "scoping_review", null]},
+        "sample_n": {"type": ["integer", "null"]},
+        "population": {"type": ["string", "null"]},
+        "design": {"type": ["string", "null"]},
+        "outcome": {"type": ["string", "null"]},
+        "effect_size": {"type": ["string", "null"]},
+        "direction": {"type": ["string", "null"], "enum": ["positive", "negative", "null_effect", "mixed", "not_reported", null]},
+        "risk_of_bias": {"type": ["string", "null"], "enum": ["low", "some_concerns", "high", "not_assessed", null]},
+        "follow_up": {"type": ["string", "null"]},
+        "extraction_date": {"type": ["string", "null"], "format": "date"},
+        "extractor": {"type": ["string", "null"]},
+        "extraction_level": {"type": "string", "enum": ["bibliographic", "abstract", "full_text"], "description": "核对深度：书目 / PubMed 摘要 / 全文"},
+        "verified": {"type": "boolean", "description": "true 表示已完成题录与摘要级核对，关键数值可追溯至来源"},
+        "note": {"type": "string", "description": "提取状态或边界说明"}
+      },
+      "additionalProperties": false
+    },
+    "Relation": {
+      "type": "object",
+      "description": "核心表：一行代表「某项非遗活动 × 某个心理维度」的一条可审计关系",
+      "required": ["id", "item_id", "activity_id", "dimension_id", "level", "observation", "evidence_ids", "background_ref_ids", "caveat", "created_at", "updated_at", "version"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^rel-\\d{3}$"},
+        "item_id": {"type": "string", "pattern": "^item-\\d{3}$"},
+        "activity_id": {"type": "string", "pattern": "^act-\\d{3}$"},
+        "dimension_id": {"type": "string", "pattern": "^dim-\\d{2}$"},
+        "level": {"$ref": "#/$defs/EvidenceLevel"},
+        "observation": {"type": "string", "description": "从哪里观察：具体、可记录的行为或体验切口"},
+        "evidence_ids": {"type": "array", "items": {"type": "string", "pattern": "^ev-\\d{4}$"}},
+        "background_ref_ids": {"type": "array", "items": {"type": "string", "pattern": "^ref-\\d{3}$"}, "description": "背景阅读，不计入实证证据"},
+        "caveat": {"type": "string", "description": "解释边界，随等级自动给出底线文案"},
+        "hypothesis_note": {"type": ["string", "null"], "description": "c 级假设的理论推导来源"},
+        "reviewed_by": {"type": ["string", "null"]},
+        "created_at": {"type": "string", "format": "date-time"},
+        "updated_at": {"type": "string", "format": "date-time"},
+        "version": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "LabTool": {
+      "type": "object",
+      "required": ["id", "name", "type", "status", "binds_to", "url"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^tool-\\d{2}$"},
+        "name": {"type": "string"},
+        "type": {"type": "string"},
+        "status": {"type": "string", "enum": ["active", "planned"]},
+        "binds_to": {"type": "array", "items": {"type": "string"}},
+        "url": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "Category": {
+      "type": "string",
+      "enum": ["传统美术", "传统音乐", "传统体育", "传统戏剧", "传统技艺", "传统医药", "民俗", "民间文学", "曲艺"]
+    },
+    "SourceType": {
+      "type": "string",
+      "enum": ["journal_article", "systematic_review", "meta_analysis", "scoping_review", "who_report", "unesco_record", "book_chapter", "other"]
+    },
+    "EvidenceLevel": {
+      "type": "string",
+      "enum": ["a", "b", "c", "-"],
+      "description": "a=项目相关研究, b=同类活动研究, c=待验证假设, -=暂未收录（不等于无证据）"
+    }
+  }
+}

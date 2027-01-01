@@ -1,0 +1,12 @@
+{
+  "name": "双赢论",
+  "short_name": "双赢论",
+  "description": "双赢不是礼让，而是把零和账本改写成正和账本的能力——《双赢学习法》成套升级专著·卷二",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#8B2635",
+  "lang": "zh-CN"
+}

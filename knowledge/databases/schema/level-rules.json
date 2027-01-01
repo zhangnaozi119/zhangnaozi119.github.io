@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "updated_at": "2027-01-01T13:00:00+08:00",
+  "principle": "等级表示「所收录资料与选题的关系」，不代表疗效强弱；圆点仅用于科研构思。",
+  "levels": {
+    "a": {
+      "label": "项目相关研究",
+      "internal_name": "direct",
+      "rule": "存在针对该非遗项目本身或高度等价活动，且与该心理维度及指标相匹配的实证文献。",
+      "evidence_constraint": "evidence_ids 至少 1 条；extraction_level=abstract 及以上时可作为研究线索引用，作为定论引用须补全文提取",
+      "display_note": "文献涉及该实践与相关指标，具体机制仍需验证。",
+      "color": "#408675"
+    },
+    "b": {
+      "label": "同类活动研究",
+      "internal_name": "analogous",
+      "rule": "无该项目的直接研究，但存在同类活动（如音乐、书写、运动、合唱）与该维度的实证研究，可迁移设计。",
+      "evidence_constraint": "evidence_ids 至少 1 条，且 caveats 必须注明不可直接外推到该项目",
+      "display_note": "可借用研究方法，具体项目的效果仍需检验。",
+      "color": "#d49848"
+    },
+    "c": {
+      "label": "待验证假设",
+      "internal_name": "hypothesis",
+      "rule": "尚无对应实证研究，基于理论机制与文化实践推导出可检验的观察切口。",
+      "evidence_constraint": "evidence_ids 必须为空；背景阅读放入 background_ref_ids，不得充当实证",
+      "display_note": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。",
+      "color": "transparent"
+    },
+    "-": {
+      "label": "暂未收录",
+      "internal_name": "not_collected",
+      "rule": "尚未录入或该组合暂不适用；与「已检索但无证据」严格区分。",
+      "evidence_constraint": "evidence_ids 必须为空，observation 为空字符串",
+      "display_note": "圆点表示所收录资料与选题的关系，不代表疗效强弱。短横线表示暂未收录。",
+      "color": "none"
+    }
+  },
+  "upgrade_rules": [
+    {"from": "-", "to": "c", "requires": "补全 observation 与 hypothesis_note，并经人工复核"},
+    {"from": "c", "to": "b", "requires": "新增同类活动实证 evidence，且 scope_note 说明外推边界"},
+    {"from": "b", "to": "a", "requires": "新增针对该非遗项目的直接实证 evidence，并完成全文数据提取与 verified=true"}
+  ],
+  "decision_boundaries": [
+    "不将唾液皮质醇等生理指标等同于主观压力体验。",
+    "不将短期体验、单次会议的观察结果解释为临床疗效。",
+    "系统综述与元分析须注明覆盖的活动范围，不得假定适用于某一具体非遗项目。",
+    "传统文化叙事与仪式语境须与传承人共同确认，并取得记录授权。"
+  ]
+}

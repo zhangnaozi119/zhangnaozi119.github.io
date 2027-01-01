@@ -1,0 +1,12 @@
+{
+  "name": "睡觉就是学习",
+  "short_name": "睡觉就是学习",
+  "description": "睡眠不是把知识塞进脑子，而是把白天学过的东西结算成长期资产。以「夜间账本」为主隐喻，202 条 PubMed 实测核验文献的大众科学读物。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#8B2635",
+  "lang": "zh-CN"
+}

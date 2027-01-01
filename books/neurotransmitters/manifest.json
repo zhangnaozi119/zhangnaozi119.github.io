@@ -1,0 +1,12 @@
+{
+  "name": "神经递质集合",
+  "short_name": "神经递质集合",
+  "description": "不是快乐按钮，而是速度不同、管辖范围不同的化学消息。以「一座大脑城市的信使系统」贯通谷氨酸、GABA、单胺、乙酰胆碱、神经肽与非经典信使；311 条 PubMed 实测核验文献的大众科学读物。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#8B2635",
+  "lang": "zh-CN"
+}

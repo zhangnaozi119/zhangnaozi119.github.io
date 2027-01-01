@@ -1,0 +1,12 @@
+{
+  "name": "梦中学",
+  "short_name": "梦中学",
+  "description": "梦不是课堂，是夜间结算的舞台。梦不能替你编码，却能结算、重组与演练白天已经写下的痕迹；218 条 PubMed 实测核验文献的大众科学读物。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#8B2635",
+  "lang": "zh-CN"
+}

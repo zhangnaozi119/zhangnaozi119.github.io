@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- zn-site-gate-v1 -->
+<style id="zn-gate-style">
+html.zn-gate-locked body > *{visibility:hidden!important}
+html.zn-gate-locked #zn-gate{visibility:visible!important}
+#zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
+#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
+#zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
+#zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
+#zn-gate .zn-row{display:flex;gap:10px}
+#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
+#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
+#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+#zn-gate button:hover{background:#6f1e2a}
+#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
+#zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
+</style>
+<script id="zn-gate-script">
+(function(){
+  var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  function rotr(x,y){return (x>>>y)|(x<<(32-y));}
+  function sha256s(s){
+    var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
+    var bytes=[],i,c,n=s.length;
+    for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
+    bytes.push(128);
+    while(bytes.length%64!==56)bytes.push(0);
+    bytes.push(0,0,0,0,0,0,0,n*8);
+    for(var p=0;p<bytes.length;p+=64){
+      var w=[];
+      for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
+      for(i=16;i<64;i++){
+        var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+        var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
+        w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
+      }
+      var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
+      for(i=0;i<64;i++){
+        var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
+        var ch=(E&F)^(~E&G);
+        var t1=(H+S1+ch+K[i]+w[i])>>>0;
+        var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
+        var maj=(A&B)^(A&C)^(B&C);
+        var t2=(S0+maj)>>>0;
+        H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
+      }
+      h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
+      h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
+    }
+    var out='';
+    for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
+    return out;
+  }
+  function store(){
+    try{return window.localStorage;}catch(e){}
+    try{return window.sessionStorage;}catch(e){}
+    return null;
+  }
+  var st=store();
+  var forced=/[?&]lock=1(?:&|$)/.test(location.search);
+  if(!forced && st && st.getItem(KEY)===PASS)return;
+  var root=document.documentElement;
+  root.classList.add('zn-gate-locked');
+  function unlock(){
+    if(st){try{st.setItem(KEY,PASS);}catch(e){}}
+    root.classList.remove('zn-gate-locked');
+    var g=document.getElementById('zn-gate');
+    if(g)g.parentNode.removeChild(g);
+  }
+  function mount(){
+    if(document.getElementById('zn-gate'))return;
+    var g=document.createElement('div');
+    g.id='zn-gate';
+    g.innerHTML='<div class="zn-card">'+
+      '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
+      '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
+      '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
+      '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
+      '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
+      '<button type="submit">\u8fdb\u5165</button></form>'+
+      '<div class="zn-msg" id="zn-gate-msg"></div>'+
+      '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
+      '</div>';
+    (document.body||document.documentElement).appendChild(g);
+    var form=document.getElementById('zn-gate-form');
+    var inp=document.getElementById('zn-gate-input');
+    var msg=document.getElementById('zn-gate-msg');
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(sha256s(inp.value)===PASS){unlock();}
+      else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
+    });
+    try{inp.focus();}catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
+  else mount();
+})();
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M5 Air Mouse · 作品 · 长脑子</title>
+<meta name="description" content="M5 Air Mouse：把 M5Stack 圆形 AMOLED 手表变成双模无线指针设备，ESP32-S3 + BLE HID + BMI270，v0.2.4。">
+<meta name="theme-color" content="#002FA7">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23002FA7'/><text x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'>脑</text></svg>">
+<link rel="stylesheet" href="../../_assets/site.css">
+<script>
+window.PAGE_DICT = {
+ "zh": {
+  "page_title": "M5 Air Mouse · 作品 · 长脑子",
+  "crumb1": "作品",
+  "crumb2": "M5 Air Mouse",
+  "eyebrow": "作品 · 硬件作品",
+  "h1": "M5 Air Mouse",
+  "p": "把圆形 AMOLED 手表变成双模无线指针设备：世界坐标系投影、八向轴校准、拇指触控板、五键鼠标与语音输入。",
+  "go_repo": "查看开源仓库 →",
+  "go_cal": "延伸阅读：八向轴校准实验 →",
+  "s1": "能做什么",
+  "s1_p": "七项核心特性，都是为「小设备当鼠标用」服务的。",
+  "s2": "支持设备",
+  "s2_p": "任何支持蓝牙 HID 的主机：电脑、平板、手机。开机后静止约 1 秒完成零偏测量，再在系统蓝牙设置里配对。",
+  "s3": "上手三步",
+  "s4": "固件版本",
+  "s4_p": "v0.2.4：世界坐标系投影、八向轴校准、触控板惯性滚动；PlatformIO 固件持续迭代。",
+  "s5": "硬件规格",
+  "s6": "构建与烧录",
+  "s6_p": "需要 PlatformIO。",
+  "s7": "状态与后续",
+  "s7_p": "状态：开发中。v0.2.4 已能日常使用；后续继续打磨校准精度、触控板手感与语音输入。",
+  "s9": "还在做的",
+  "s9_p": "把小设备做成好用工具。",
+  "s8": "延伸阅读",
+  "s8_p": "想理解算法与误差，从这里进入实验记录；版本下载统一在本页提供。",
+  "k1": "双模指向",
+  "k1_d": "空中指向与拇指触控板两种模式，长按 A+B 切换。",
+  "k2": "世界坐标系投影",
+  "k2_d": "把设备姿态投影到世界坐标系，移动方向不随手腕朝向漂移。",
+  "k3": "八向轴校准",
+  "k3_d": "上下左右与四个对角各采样一次，修正每个方向的零点与比例。",
+  "k4": "拇指触控板",
+  "k4_d": "圆形屏当触控板，滑动带惯性滚动。",
+  "k5": "五键鼠标 + 语音输入",
+  "k5_d": "A / B / 电源键组成五键鼠标操作，支持语音输入。",
+  "k6": "轴锁",
+  "k6_d": "检测到主轴运动时抑制其余轴噪声，斜向不抖。",
+  "k7": "屏幕诊断",
+  "k7_d": "圆形屏实时显示姿态、零偏与方向，方便现场排查。",
+  "st1": "开机后静止约 1 秒，测量陀螺零偏。",
+  "st2": "电脑上：蓝牙 → 添加设备 → M5 AirMouse。",
+  "st3": "配对成功后长按 A+B 切换模式。",
+  "spec1": "开发板",
+  "spec1v": "M5Stack StopWatch Dev Kit（SKU C152）",
+  "spec2": "SoC",
+  "spec2v": "ESP32-S3R8，16 MB Flash，8 MB PSRAM",
+  "spec3": "屏幕",
+  "spec3v": "1.75 英寸圆形 AMOLED，466×466",
+  "spec4": "触控",
+  "spec4v": "CST820B 电容触控",
+  "spec5": "IMU",
+  "spec5v": "BMI270 六轴",
+  "spec6": "按键 / 音频",
+  "spec6v": "A、B + 电源键；ES8311 编解码",
+  "spec7": "其他",
+  "spec7v": "振动马达；USB-Serial/JTAG",
+  "ver": "当前版本 v0.2.4 · 开发中",
+  "st_shipped": "已上线",
+  "st_developing": "开发中",
+  "st_prototype": "原型",
+  "st_experiment": "实验",
+  "st_archived": "已归档",
+  "st_published": "已发布"
+ },
+ "en": {
+  "page_title": "M5 Air Mouse · Works",
+  "crumb1": "Works",
+  "crumb2": "M5 Air Mouse",
+  "eyebrow": "WORKS · HARDWARE",
+  "h1": "M5 Air Mouse",
+  "p": "A round AMOLED watch turned into a dual-mode wireless pointer: world-frame projection, eight-way axis calibration, thumb touchpad, five-button mouse and voice input.",
+  "go_repo": "View repository →",
+  "go_cal": "Further reading: eight-way calibration →",
+  "s1": "What it does",
+  "s1_p": "Seven core features, all in service of using a tiny device as a mouse.",
+  "s2": "Supported devices",
+  "s2_p": "Any Bluetooth HID host: computers, tablets, phones. Keep still for about a second after power-on to measure gyro bias, then pair in system Bluetooth settings.",
+  "s3": "Get started in three steps",
+  "s4": "Firmware",
+  "s4_p": "v0.2.4: world-frame projection, eight-way calibration, inertial touchpad scrolling; PlatformIO firmware keeps iterating.",
+  "s5": "Hardware specs",
+  "s6": "Build and flash",
+  "s6_p": "PlatformIO required.",
+  "s7": "Status and next",
+  "s7_p": "Status: developing. v0.2.4 is usable daily; next: calibration accuracy, touchpad feel and voice input.",
+  "s9": "Still working on",
+  "s9_p": "Turning small devices into tools that are pleasant to use.",
+  "s8": "Further reading",
+  "s8_p": "For the algorithm and error analysis, read the experiment log; firmware downloads are provided on this page.",
+  "k1": "Dual-mode pointing",
+  "k1_d": "Air pointing and thumb touchpad; long-press A+B to switch.",
+  "k2": "World-frame projection",
+  "k2_d": "Device attitude is projected into the world frame so movement does not drift with wrist orientation.",
+  "k3": "Eight-way calibration",
+  "k3_d": "Sample the four axes and four diagonals once each to fix zero and scale per direction.",
+  "k4": "Thumb touchpad",
+  "k4_d": "The round screen doubles as a touchpad with inertial scrolling.",
+  "k5": "Five-button mouse + voice",
+  "k5_d": "A / B / power form a five-button mouse; voice input supported.",
+  "k6": "Axis lock",
+  "k6_d": "Suppresses other axes while the main axis moves, so diagonals do not jitter.",
+  "k7": "On-screen diagnostics",
+  "k7_d": "Attitude, bias and direction live on the round screen for field debugging.",
+  "st1": "Keep still for ~1 second after power-on to measure gyro bias.",
+  "st2": "On your computer: Bluetooth → Add device → M5 AirMouse.",
+  "st3": "Once paired, long-press A+B to switch modes.",
+  "spec1": "Board",
+  "spec1v": "M5Stack StopWatch Dev Kit (SKU C152)",
+  "spec2": "SoC",
+  "spec2v": "ESP32-S3R8, 16 MB Flash, 8 MB PSRAM",
+  "spec3": "Display",
+  "spec3v": "1.75-inch round AMOLED, 466×466",
+  "spec4": "Touch",
+  "spec4v": "CST820B capacitive touch",
+  "spec5": "IMU",
+  "spec5v": "BMI270 6-axis",
+  "spec6": "Keys / audio",
+  "spec6v": "A, B + power; ES8311 codec",
+  "spec7": "Other",
+  "spec7v": "Vibration motor; USB-Serial/JTAG",
+  "ver": "Current v0.2.4 · developing",
+  "st_shipped": "Shipped",
+  "st_developing": "Developing",
+  "st_prototype": "Prototype",
+  "st_experiment": "Experiment",
+  "st_archived": "Archived",
+  "st_published": "Published"
+ }
+};
+</script>
+
+</head>
+<body>
+
+<nav class="nav"><div class="wrap nav-in">
+  <a class="logo" href="../../index.html"><span class="logo-mark">脑</span><span>长脑子<small data-i18n="site_sub">ZHANGNAOZI · PERSONAL SITE</small></span></a>
+  <div class="nav-links">
+    <a href="../../index.html" data-i18n="nav_home">首页</a>
+    <a href="../../knowledge/index.html" data-i18n="nav_knowledge">知识库</a>
+    <a href="../../works/index.html" class="active" data-i18n="nav_works">作品</a>
+    <a href="../../lab/index.html" data-i18n="nav_lab">实验室</a>
+    <a href="../../insights/index.html" data-i18n="nav_insights">思考</a>
+    <a href="../../about/index.html" data-i18n="nav_about">关于</a>
+    <a class="nav-kids" href="../../brain/index.html"><span data-i18n="nav_kids">儿童乐园</span> ↗</a>
+  </div>
+  <div class="nav-tools">
+    <a class="tool ic" href="../../search/index.html" title="搜索 / Search" aria-label="搜索">⌕</a>
+    <a class="tool gh" href="https://github.com/zhangnaozi119" target="_blank" rel="noopener" title="GitHub">GitHub</a>
+    <button class="tool" data-theme-toggle title="切换主题 / Theme">☾ 深色</button>
+    <button class="tool lang-toggle" data-lang-toggle aria-label="Switch to English"><span class="zh">EN</span><span class="en">中</span></button>
+    <button class="menu-btn" data-menu aria-label="menu">☰</button>
+  </div>
+</div></nav>
+
+<header class="page-head"><div class="wrap">
+  <p class="crumb"><a href="../../works/index.html" data-i18n="crumb1">作品</a><span>/</span><span data-i18n="crumb2">M5 Air Mouse</span></p>
+  <span class="eyebrow" data-i18n="eyebrow">作品 · 硬件作品</span>
+  <h1 data-i18n="h1">M5 Air Mouse</h1>
+  <p data-i18n="p">把圆形 AMOLED 手表变成双模无线指针设备：世界坐标系投影、八向轴校准、拇指触控板、五键鼠标与语音输入。</p>
+  <div class="badge-line">
+    <span class="status developing" data-i18n="st_developing">开发中</span>
+    <span class="tag">v0.2.4</span><span class="tag">ESP32-S3</span><span class="tag">BLE HID</span><span class="tag">MIT</span>
+  </div>
+  <div class="cta-row" style="margin-top:22px">
+    <a class="btn btn-primary" href="https://github.com/zhangnaozi119/m5stack-stopwatch-airmouse" target="_blank" rel="noopener" data-i18n="go_repo">查看开源仓库 →</a>
+    <a class="btn btn-ghost" href="../../lab/multimodal/calibration/" data-i18n="go_cal">延伸阅读：八向轴校准实验 →</a>
+  </div>
+</div></header>
+
+<main>
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2 data-i18n="s1">能做什么</h2><p data-i18n="s1_p">七项核心特性，都是为「小设备当鼠标用」服务的。</p></div>
+  <div class="g3" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">
+    <div class="card"><h3 style="margin:0 0 6px;font-size:15px">🎯 <span data-i18n="k1">双模指向</span></h3><p class="muted" style="font-size:13px;margin:0" data-i18n="k1_d">空中指向与拇指触控板两种模式，长按 A+B 切换。</p></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:15px">🌐 <span data-i18n="k2">世界坐标系投影</span></h3><p class="muted" style="font-size:13px;margin:0" data-i18n="k2_d">把设备姿态投影到世界坐标系，移动方向不随手腕朝向漂移。</p></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:15px">🧭 <span data-i18n="k3">八向轴校准</span></h3><p class="muted" style="font-size:13px;margin:0" data-i18n="k3_d">上下左右与四个对角各采样一次，修正每个方向的零点与比例。</p></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:15px">👍 <span data-i18n="k4">拇指触控板</span></h3><p class="muted" style="font-size:13px;margin:0" data-i18n="k4_d">圆形屏当触控板，滑动带惯性滚动。</p></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:15px">🖱️ <span data-i18n="k5">五键鼠标 + 语音输入</span></h3><p class="muted" style="font-size:13px;margin:0" data-i18n="k5_d">A / B / 电源键组成五键鼠标操作，支持语音输入。</p></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:15px">🔒 <span data-i18n="k6">轴锁</span></h3><p class="muted" style="font-size:13px;margin:0" data-i18n="k6_d">检测到主轴运动时抑制其余轴噪声，斜向不抖。</p></div>
+    <div class="card"><h3 style="margin:0 0 6px;font-size:15px">📟 <span data-i18n="k7">屏幕诊断</span></h3><p class="muted" style="font-size:13px;margin:0" data-i18n="k7_d">圆形屏实时显示姿态、零偏与方向，方便现场排查。</p></div>
+  </div>
+</div></section>
+
+<section class="section" style="background:var(--paper);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="split">
+    <div>
+      <h2 style="font-size:26px;margin:0 0 10px" data-i18n="s3">上手三步</h2>
+      <div class="steps">
+        <div class="step"><p data-i18n="st1" style="margin:0">开机后静止约 1 秒，测量陀螺零偏。</p></div>
+        <div class="step"><p data-i18n="st2" style="margin:0">电脑上：蓝牙 → 添加设备 → M5 AirMouse。</p></div>
+        <div class="step"><p data-i18n="st3" style="margin:0">配对成功后长按 A+B 切换模式。</p></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="s2">支持设备</h3>
+      <p data-i18n="s2_p">任何支持蓝牙 HID 的主机：电脑、平板、手机。开机后静止约 1 秒完成零偏测量，再在系统蓝牙设置里配对。</p>
+      <h3 style="margin-top:22px" data-i18n="s4">固件版本</h3>
+      <p data-i18n="s4_p">v0.2.4：世界坐标系投影、八向轴校准、触控板惯性滚动；PlatformIO 固件持续迭代。</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="split">
+    <div class="panel">
+      <h3 data-i18n="s5">硬件规格</h3>
+      <table class="spec">
+        <tr><td data-i18n="spec1">开发板</td><td data-i18n="spec1v">M5Stack StopWatch Dev Kit（SKU C152）</td></tr>
+        <tr><td data-i18n="spec2">SoC</td><td data-i18n="spec2v">ESP32-S3R8，16 MB Flash，8 MB PSRAM</td></tr>
+        <tr><td data-i18n="spec3">屏幕</td><td data-i18n="spec3v">1.75 英寸圆形 AMOLED，466×466</td></tr>
+        <tr><td data-i18n="spec4">触控</td><td data-i18n="spec4v">CST820B 电容触控</td></tr>
+        <tr><td data-i18n="spec5">IMU</td><td data-i18n="spec5v">BMI270 六轴</td></tr>
+        <tr><td data-i18n="spec6">按键 / 音频</td><td data-i18n="spec6v">A、B + 电源键；ES8311 编解码</td></tr>
+        <tr><td data-i18n="spec7">其他</td><td data-i18n="spec7v">振动马达；USB-Serial/JTAG</td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h3 data-i18n="s6">构建与烧录</h3>
+      <p data-i18n="s6_p">需要 PlatformIO。</p>
+      <pre style="background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.7">git clone https://github.com/zhangnaozi119/m5stack-stopwatch-airmouse.git
+cd m5stack-stopwatch-airmouse
+pio run
+pio run -t upload</pre>
+      <h3 style="margin-top:22px" data-i18n="s7">状态与后续</h3>
+      <p data-i18n="s7_p">状态：开发中。v0.2.4 已能日常使用；后续继续打磨校准精度、触控板手感与语音输入。</p>
+      <h3 style="margin-top:22px" data-i18n="s9">还在做的</h3>
+      <p data-i18n="s9_p">把小设备做成好用工具。</p>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:24px">
+    <h3 data-i18n="s8">延伸阅读</h3>
+    <p data-i18n="s8_p">想理解算法与误差，从这里进入实验记录；版本下载统一在本页提供。</p>
+    <a class="btn btn-ghost" href="../../lab/multimodal/calibration/" data-i18n="go_cal">延伸阅读：八向轴校准实验 →</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div><h4>🧠 长脑子</h4><p style="opacity:.7;margin:0" data-i18n="footer_slogan">把想法做成东西，把日子过成作品。</p></div>
+    <div><h4 data-i18n="footer_modules">站点栏目</h4><ul>
+      <li><a href="../../knowledge/index.html" data-i18n="nav_knowledge">知识库</a></li>
+      <li><a href="../../works/index.html" data-i18n="nav_works">作品</a></li>
+      <li><a href="../../lab/index.html" data-i18n="nav_lab">实验室</a></li>
+      <li><a href="../../insights/index.html" data-i18n="nav_insights">思考</a></li>
+      <li><a href="../../about/index.html" data-i18n="nav_about">关于</a></li>
+      <li><a href="../../brain/index.html" data-i18n="nav_kids">儿童乐园</a></li>
+    </ul></div>
+    <div><h4>Elsewhere</h4><ul>
+      <li><a href="https://github.com/zhangnaozi119" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="../../search/index.html" data-i18n="nav_search">搜索</a></li>
+      <li><a href="mailto:284530777@qq.com">Email</a></li>
+    </ul></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 <span data-i18n="foot_made">伐檀 · hy4flash 合著</span></span><span data-i18n="foot_rights">保留所有权利</span></div>
+</div></footer>
+
+<script src="../../_assets/site.js"></script>
+<script>
+// data-i18n-html：允许词条里带 <br> / <em> 等标签
+(function(){
+  function applyHtml(dict){
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var v = dict[el.getAttribute('data-i18n-html')];
+      if (v !== undefined) el.innerHTML = v;
+    });
+  }
+  document.addEventListener('langchange', function(e){ applyHtml(e.detail.dict); });
+  document.addEventListener('DOMContentLoaded', function(){
+    var d = window.ZN && window.ZN.dict(window.ZN.lang());
+    if (d) applyHtml(d);
+  });
+})();
+</script>
+</body>
+</html>

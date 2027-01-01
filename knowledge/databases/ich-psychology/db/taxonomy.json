@@ -1,0 +1,93 @@
+{
+  "version": "1.0",
+  "categories": [
+    "传统体育",
+    "传统戏剧",
+    "传统美术",
+    "传统音乐"
+  ],
+  "dimension_ids": [
+    "dim-01",
+    "dim-02",
+    "dim-03",
+    "dim-04",
+    "dim-05",
+    "dim-06"
+  ],
+  "populations": [
+    "社区成年居民",
+    "在校学生",
+    "老年人",
+    "医护人员与急救人员",
+    "传承人及学徒"
+  ],
+  "study_types": [
+    "rct",
+    "quasi_experimental",
+    "pre_post",
+    "cross_sectional",
+    "qualitative",
+    "systematic_review",
+    "meta_analysis",
+    "scoping_review",
+    "other"
+  ],
+  "synonyms": {
+    "剪纸": [
+      "窗花",
+      "铰花",
+      "传统美术"
+    ],
+    "古琴": [
+      "琴",
+      "古琴艺术",
+      "七弦琴"
+    ],
+    "太极拳": [
+      "太极",
+      " Tai Chi",
+      "Tai Chi Chuan"
+    ],
+    "中国书法": [
+      "书法",
+      "毛笔字",
+      "写字"
+    ],
+    "侗族大歌": [
+      "大歌",
+      "侗歌",
+      "合唱"
+    ],
+    "中国皮影戏": [
+      "皮影",
+      "影子戏",
+      "灯影戏"
+    ]
+  },
+  "dimension_keywords": {
+    "dim-01": [
+      "压力缓解",
+      "stress"
+    ],
+    "dim-02": [
+      "情绪调节",
+      "emotion regulation"
+    ],
+    "dim-03": [
+      "专注投入",
+      "flow attention"
+    ],
+    "dim-04": [
+      "自我效能",
+      "self efficacy"
+    ],
+    "dim-05": [
+      "社会联结",
+      "social bonding"
+    ],
+    "dim-06": [
+      "文化认同",
+      "cultural identity"
+    ]
+  }
+}

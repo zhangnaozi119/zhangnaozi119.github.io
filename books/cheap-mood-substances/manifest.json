@@ -1,0 +1,12 @@
+{
+  "name": "情绪物质——便宜的情绪价值物",
+  "short_name": "情绪物质",
+  "description": "便宜的不是情绪，而是把情绪临时外包出去的成本。以「短路径、窄窗口、长账本」为主隐喻，112 条 PubMed 实测核验文献的大众科学读物。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#8B2635",
+  "lang": "zh-CN"
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "ref-001",
+    "authors_year": "Kaimal 等 · 2016",
+    "title": "Reduction of Cortisol Levels and Participants’ Responses Following Art Making",
+    "identifier": "27695158",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27695158/",
+    "source_type": "journal_article",
+    "scope_note": "39 名健康成人的视觉艺术创作前后研究。考察唾液皮质醇，不能把它等同于主观压力，也没有单独检验剪纸。",
+    "retrieval_date": "2027-01-01",
+    "inclusion_reason": "视觉艺术创作与皮质醇的准实验，作为同类艺术活动压力生理指标的方法参考",
+    "doi": "10.1080/07421656.2016.1166832",
+    "language": "en"
+  },
+  {
+    "id": "ref-002",
+    "authors_year": "de Witte 等 · 2020",
+    "title": "Effects of music interventions on stress-related outcomes: a systematic review and two meta-analyses",
+    "identifier": "31167611",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31167611/",
+    "source_type": "systematic_review",
+    "scope_note": "综述多种音乐干预与压力指标，不能区分古琴音色、乐曲偏好与安静休息的作用。",
+    "retrieval_date": "2027-01-01",
+    "inclusion_reason": "音乐干预与压力结局的系统综述与元分析，用于同类音乐活动的效应量与方法参考",
+    "doi": "10.1080/17437199.2019.1627897",
+    "language": "en"
+  },
+  {
+    "id": "ref-003",
+    "authors_year": "Wang 等 · 2010",
+    "title": "Tai Chi on psychological well-being: systematic review and meta-analysis",
+    "identifier": "20492638",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20492638/",
+    "source_type": "systematic_review",
+    "scope_note": "综述太极拳与压力、情绪等结局。不同研究的练习方式和质量有差异，不能据此预测个体效果。",
+    "retrieval_date": "2027-01-01",
+    "inclusion_reason": "太极拳与心理健康的系统综述与元分析，直接覆盖太极拳项目及压力、情绪结局",
+    "doi": "10.1186/1472-6882-10-23",
+    "language": "en"
+  },
+  {
+    "id": "ref-004",
+    "authors_year": "Yang 等 · 2010",
+    "title": "The effects of Chinese calligraphy handwriting and relaxation training in Chinese Nasopharyngeal Carcinoma patients: a randomized controlled trial",
+    "identifier": "19945106",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19945106/",
+    "source_type": "journal_article",
+    "scope_note": "研究涉及鼻咽癌患者的书法练习、注意集中和心境。心境变化不能直接证明调节能力提升，结果也需在其他人群复核。",
+    "retrieval_date": "2027-01-01",
+    "inclusion_reason": "中国书法与放松训练在鼻咽癌患者中的 RCT，直接覆盖书法项目及心境、专注结局",
+    "doi": null,
+    "language": "en"
+  },
+  {
+    "id": "ref-005",
+    "authors_year": "Pearce 等 · 2015",
+    "title": "The ice-breaker effect: singing mediates fast social bonding",
+    "identifier": "26587241",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26587241/",
+    "source_type": "journal_article",
+    "scope_note": "比较成人歌唱班与其他课程中人际亲近感的变化，可借鉴追踪设计。研究对象没有限定为侗族大歌。",
+    "retrieval_date": "2027-01-01",
+    "inclusion_reason": "歌唱班社会联结形成的纵向对照研究，用于同类合唱活动亲近感测量的设计参考",
+    "doi": "10.1098/rsos.150221",
+    "language": "en"
+  },
+  {
+    "id": "ref-006",
+    "authors_year": "Fancourt & Finn · 2019",
+    "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+    "identifier": "https://www.who.int/europe/publications/i/item/9789289054553",
+    "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+    "source_type": "who_report",
+    "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。",
+    "retrieval_date": "2027-01-01",
+    "inclusion_reason": "WHO 欧洲区域艺术与健康综述，仅作 c 级假设的背景阅读，不计入实证证据",
+    "doi": null,
+    "language": "en"
+  }
+]

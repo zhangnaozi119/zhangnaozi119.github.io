@@ -1,0 +1,156 @@
+<!doctype html><html lang="zh-CN"><head>
+<!-- zn-site-gate-v1 -->
+<style id="zn-gate-style">
+html.zn-gate-locked body > *{visibility:hidden!important}
+html.zn-gate-locked #zn-gate{visibility:visible!important}
+#zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
+#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
+#zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
+#zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
+#zn-gate .zn-row{display:flex;gap:10px}
+#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
+#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
+#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+#zn-gate button:hover{background:#6f1e2a}
+#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
+#zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
+</style>
+<script id="zn-gate-script">
+(function(){
+  var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  function rotr(x,y){return (x>>>y)|(x<<(32-y));}
+  function sha256s(s){
+    var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
+    var bytes=[],i,c,n=s.length;
+    for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
+    bytes.push(128);
+    while(bytes.length%64!==56)bytes.push(0);
+    bytes.push(0,0,0,0,0,0,0,n*8);
+    for(var p=0;p<bytes.length;p+=64){
+      var w=[];
+      for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
+      for(i=16;i<64;i++){
+        var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+        var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
+        w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
+      }
+      var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
+      for(i=0;i<64;i++){
+        var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
+        var ch=(E&F)^(~E&G);
+        var t1=(H+S1+ch+K[i]+w[i])>>>0;
+        var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
+        var maj=(A&B)^(A&C)^(B&C);
+        var t2=(S0+maj)>>>0;
+        H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
+      }
+      h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
+      h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
+    }
+    var out='';
+    for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
+    return out;
+  }
+  function store(){
+    try{return window.localStorage;}catch(e){}
+    try{return window.sessionStorage;}catch(e){}
+    return null;
+  }
+  var st=store();
+  var forced=/[?&]lock=1(?:&|$)/.test(location.search);
+  if(!forced && st && st.getItem(KEY)===PASS)return;
+  var root=document.documentElement;
+  root.classList.add('zn-gate-locked');
+  function unlock(){
+    if(st){try{st.setItem(KEY,PASS);}catch(e){}}
+    root.classList.remove('zn-gate-locked');
+    var g=document.getElementById('zn-gate');
+    if(g)g.parentNode.removeChild(g);
+  }
+  function mount(){
+    if(document.getElementById('zn-gate'))return;
+    var g=document.createElement('div');
+    g.id='zn-gate';
+    g.innerHTML='<div class="zn-card">'+
+      '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
+      '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
+      '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
+      '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
+      '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
+      '<button type="submit">\u8fdb\u5165</button></form>'+
+      '<div class="zn-msg" id="zn-gate-msg"></div>'+
+      '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
+      '</div>';
+    (document.body||document.documentElement).appendChild(g);
+    var form=document.getElementById('zn-gate-form');
+    var inp=document.getElementById('zn-gate-input');
+    var msg=document.getElementById('zn-gate-msg');
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(sha256s(inp.value)===PASS){unlock();}
+      else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
+    });
+    try{inp.focus();}catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
+  else mount();
+})();
+</script>
+<meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>专题数据库 · 长脑子</title>
+<link rel="stylesheet" href="ich-psychology/_assets/theme.css"></head><body>
+<header><div class="wrap bar"><button class="brand" onclick="location.href='../index.html'"><svg viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="10" fill="currentColor"/><g stroke="white"><path d="M20 32Q6 26 8 14Q18 16 20 29Q22 16 32 14Q34 26 20 32ZM20 23Q12 14 20 7Q28 14 20 23ZM7 27L13 31M33 27L27 31"/></g></svg>长脑子</button><nav><button class="active">专题数据库</button><button onclick="location.href='ich-psychology/index.html'">非遗与心理疗愈</button><button onclick="location.hash='tools'">实验室工具</button></nav><a class="outline" href="../index.html">← 知识库</a></div></header>
+<section class="hero"><div class="wrap intro"><h1>专题数据库</h1><p>以结构化数据组织研究线索：项目 × 心理维度 × 证据来源，按专题逐步建设，并可按需配套实验室工具</p><form class="search" onsubmit="event.preventDefault();filterDb(q.value)"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" aria-label="搜索专题" placeholder="搜索专题名称、研究对象或关键词"><button class="solid">搜索</button></form><div class="hot">热门专题 <button>非遗与心理疗愈</button><button>传统文化心理学</button><button>自然疗愈</button></div></div></section>
+<main class="wrap">
+<div class="flex"><h2>特色专题</h2><div class="legend"><span><i class="dot a"></i>已上线</span><span><i class="dot c"></i>待建</span><small>共 4 个专题 · 1 已上线 / 3 待建</small></div></div>
+<div class="db-grid" id="cards">
+<a class="db-card" href="ich-psychology/index.html" data-k="非遗与心理疗愈 传统美术 传统音乐 剪纸 古琴 太极拳 书法 侗族大歌 皮影戏 心理疗愈">
+<div class="top"><h3><svg viewBox="0 0 24 24"><path d="M12 12C-4 7 4-4 12 9C20-4 28 7 12 12C28 17 20 28 12 15C4 28-4 17 12 12ZM3 12L12 3L21 12L12 21Z"/></svg>非遗与心理疗愈</h3><span class="badge on">已上线 · 特色专题</span></div>
+<p>从中国非物质文化遗产出发，探索压力缓解、情绪调节、专注投入、自我效能、社会联结与文化认同六条心理机制线索，按 a/b/c 三级证据标注研究依据与待验证假设。</p>
+<div class="db-stats"><span><b>6</b> 项非遗</span><span><b>6</b> 心理维度</span><span><b>6</b> 条文献</span><span><b>UNESCO</b> 溯源</span></div>
+<div class="foot"><span>配套实验室工具：选题工作台、线索收藏</span><span>进入图谱 →</span></div>
+</a>
+<div class="db-card pending" data-k="传统文化心理学 儒释道 心性 概念词典 传统文化">
+<div class="top"><h3><svg viewBox="0 0 24 24"><path d="M3 4Q9 3 12 6Q15 3 21 4V20Q15 19 12 22Q9 19 3 20ZM12 6V22"/></svg>传统文化心理学</h3><span class="badge wait">待建</span></div>
+<p>以传统文化中的心性、修养与人伦概念为入口，梳理本土心理学构念与现代实证指标的对应关系，拟与概念词典数据互通。</p>
+<div class="db-stats"><span>拟设：概念 × 构念 × 量表</span></div>
+<div class="foot"><span>拟配工具：概念对照检索</span><span>筹备中</span></div>
+</div>
+<div class="db-card pending" data-k="文旅心理学 旅游体验 地方记忆 文化认同 文旅">
+<div class="top"><h3><svg viewBox="0 0 24 24"><path d="M12 21C4 21 2 15 2 9Q12 10 12 21Q12 10 22 9Q22 21 12 21M8 10L12 3L16 10"/></svg>文旅心理学</h3><span class="badge wait">待建</span></div>
+<p>围绕文化旅游场景中的地方依恋、文化认同、沉浸体验与行为意向，构建场景 × 心理维度 × 实证研究的结构化索引。</p>
+<div class="db-stats"><span>拟设：场景 × 体验维度 × 证据</span></div>
+<div class="foot"><span>拟配工具：访谈提纲生成器</span><span>筹备中</span></div>
+</div>
+<div class="db-card pending" data-k="自然疗愈 森林浴 园艺 自然联结 恢复性环境">
+<div class="top"><h3><svg viewBox="0 0 24 24"><path d="M12 21L3 12C-1 4 8 1 12 7C16 1 25 4 21 12Z"/></svg>自然疗愈</h3><span class="badge wait">待建</span></div>
+<p>汇总自然接触、森林环境与园艺活动对压力、情绪与注意恢复的实证证据，标注暴露时长、对照条件与效应边界。</p>
+<div class="db-stats"><span>拟设：环境 × 暴露方式 × 结局</span></div>
+<div class="foot"><span>拟配工具：证据矩阵与效应量对照</span><span>筹备中</span></div>
+</div>
+</div>
+<div class="empty" id="empty" hidden>未找到匹配专题。<button class="soft" onclick="filterDb('')">显示全部</button></div>
+<h2 id="tools" style="margin-top:48px">配套实验室工具</h2>
+<p class="muted">每个专题数据库可按研究需要挂接工具；已上线工具随所属专题开放，其余随专题建设同步推进。</p>
+<div class="tools-list">
+<article><h3>选题工作台 <i class="dot a"></i></h3><p>随「非遗与心理疗愈」上线：组合项目、心理维度、对象与方法，实时生成可编辑研究提纲与检索式，支持导出 .txt。</p><p style="margin-top:10px"><a href="ich-psychology/index.html#v=3">打开工作台 →</a></p></article>
+<article><h3>检索式生成器 <span class="badge wait">待建</span></h3><p>按专题的中英文术语表批量生成 PubMed / CNKI / Web of Science 检索式，并保留检索日期与命中记录。</p></article>
+<article><h3>证据导出与引用 <span class="badge wait">待建</span></h3><p>导出 GB/T 7714、APA 7 与 BibTeX 格式，附纳入排除理由与 PRISMA 流程记录，便于写入综述与开题材料。</p></article>
+</div>
+<footer style="margin-top:48px;border-top:1px solid var(--line);padding-top:18px">圆点状态仅表示专题建设进度，不代表疗效强弱。各专题的证据分级、术语口径与免责声明以专题页为准；本站内容仅用于科研构思。</footer>
+</main>
+<script>
+function filterDb(v){let t=v.trim().toLowerCase(),n=0;document.querySelectorAll('.db-card').forEach(c=>{let hit=!t||(c.dataset.k+' '+c.innerText).toLowerCase().includes(t);c.hidden=!hit;if(hit)n++});document.getElementById('empty').hidden=n>0}
+document.querySelectorAll('.hot button').forEach(b=>b.onclick=()=>{q.value=b.innerText;filterDb(b.innerText)});
+q.oninput=()=>filterDb(q.value);
+if(location.hash==='#tools')document.getElementById('tools').scrollIntoView();
+</script></html>

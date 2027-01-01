@@ -1,0 +1,26 @@
+{
+  "version": "1.1",
+  "updated_at": "2027-01-01T13:30:00+08:00",
+  "changes": [
+    {
+      "date": "2027-01-01",
+      "type": "evidence_enrichment",
+      "scope": "8 条 a/b 证据摘要级核实，6 条文献补 DOI 与检索日期",
+      "verified_by": "Claw"
+    },
+    {
+      "date": "2027-01-01",
+      "type": "level_downgrade",
+      "target": "rel-025",
+      "from": "b",
+      "to": "c",
+      "reason": "Pearce 2015 未测压力特异性结局；ev-0007 转为审计记录并解除关联"
+    },
+    {
+      "date": "2027-01-01",
+      "type": "hypothesis_enrichment",
+      "scope": "24 条 c 级关系补 hypothesis_note（含 rel-025）",
+      "verified_by": "Claw"
+    }
+  ]
+}

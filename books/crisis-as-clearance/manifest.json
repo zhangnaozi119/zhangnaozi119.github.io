@@ -1,0 +1,10 @@
+{
+  "name": "危机，是来清理不良资产的",
+  "short_name": "危机与清算",
+  "description": "一场关于损失、出清与重配的通识课",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#8B2635",
+  "icons": []
+}

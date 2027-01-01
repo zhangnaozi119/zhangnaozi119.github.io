@@ -1,0 +1,39 @@
+.editions{display:flex;align-items:center;justify-content:space-between;padding-top:17px;font-size:14px}
+.editions div{background:#e0eaf6;border-radius:9px;padding:3px;display:flex}
+.editions button,.editions a{font-weight:650;color:#15538e;padding:7px 14px;border-radius:7px;text-decoration:none}
+.editions [aria-pressed=true]{color:white;background:#115eaa;box-shadow:0 2px 6px #18428125}
+.editions #comic[aria-pressed=true]{background:#ff98bd;color:#181632}
+.editions a{padding-right:0}
+.editions+#app,body #app{padding-top:18px}
+body:has(.stage) .editions{display:none}
+html.fusion{--ink:#112e50;--edge:1px solid #d3e0ee;--blue:#0d60b7;--shade:0 6px 22px #1239600b;background:#eef4fa;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.fusion body{background:linear-gradient(180deg,#e6f1fc,transparent 620px)}
+.fusion header{background:#fff;border-top:4px solid #125ca9}
+.fusion #brand,.fusion .sectionTitle,.fusion .tile strong,.fusion .hero h1{letter-spacing:.02em;-webkit-text-stroke:0;font-weight:700}
+.fusion #brand{color:#094e93}
+.fusion #brand svg,.fusion .tile .art,.fusion .stageTop .art{filter:grayscale(1) sepia(1) saturate(3) hue-rotate(165deg)}
+.fusion #atlas,.fusion #history,.fusion .round,.fusion .secondary{color:#14558e;background:#edf5fc;border:1px solid #d3e5f4;box-shadow:none}
+.fusion .hero,.fusion .report .cap{background:radial-gradient(ellipse at 76% 52%,#113e63,transparent 46%),linear-gradient(120deg,#071629,#081833 60%,#040f21);border:0;box-shadow:0 12px 34px #0b36521c;border-radius:18px}
+.fusion .hero:before{background:linear-gradient(#66dbff0c 1px,transparent 1px),linear-gradient(90deg,#66dbff0c 1px,transparent 1px);background-size:30px 30px;mask-image:none}
+.fusion .field{opacity:.32}
+.fusion .hero h1{text-shadow:none}
+.fusion .hero h1 span,.fusion .hero .how:hover{color:#72f3e0}
+.fusion .hero .label{color:#78ffea;border:1px solid #4dfbe059;background:#0a3546;box-shadow:none;transform:none}
+.fusion .hero .primary{background:#60f4df;border:0;border-radius:10px;box-shadow:0 0 24px #2aeccf31;color:#063548}
+.fusion .hero .ageStart{background:#102944;border:1px solid #7396b4;border-radius:10px;box-shadow:none}
+.fusion .hero .primary:hover{background:#acfff2}
+.fusion .hero .ageStart:hover{background:#1e486e}
+.fusion .hero .brainMap img{visibility:hidden}
+.fusion .hero .brainMap:before{content:"";position:absolute;inset:0;background:url(feature1.webp) 97% center/203% auto no-repeat;mix-blend-mode:screen;mask-image:radial-gradient(ellipse,#000 57%,transparent 74%);filter:hue-rotate(-27deg) saturate(.84)}
+.fusion .hero .brainMap svg{opacity:.6;mix-blend-mode:screen}
+.fusion .hero .firing svg{opacity:1}
+.fusion .progressCard,.fusion .tile,.fusion .stage,.fusion .panel,.fusion .report,.fusion .ageStrip,.fusion #popup{border:var(--edge);border-radius:15px;box-shadow:var(--shade);background:white}
+.fusion .tile{background:linear-gradient(118deg,#eff7ff,#fff 70%);min-height:115px}
+.fusion .tile:hover,.fusion .option:hover:not(:disabled){border-color:#248fda;box-shadow:0 8px 23px #1556891f}
+.fusion .go{border:0;background:#e0f0fc;color:#1264ae}
+.fusion .stageTop,.fusion .totals{background:#09223e;color:#f6fbff}
+.fusion .option{border-radius:12px}
+.fusion .report .cap{border-radius:0}
+.fusion .sectionTitle,.fusion .random{color:#124e8a}
+.fusion .week b.done{background:#b3f1e6;box-shadow:none}
+@media(max-width:680px){.editions{font-size:13px;padding-top:11px}.editions button{padding:7px 10px}.fusion .tile{min-height:120px}.fusion .hero .brainMap{max-width:177px}body #app{padding-top:12px}}

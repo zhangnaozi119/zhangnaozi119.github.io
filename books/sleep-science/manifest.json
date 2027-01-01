@@ -1,0 +1,12 @@
+{
+  "name": "睡眠科学：夜的秩序",
+  "short_name": "睡眠科学",
+  "description": "睡眠不是意识关机，而是身体最繁忙的夜班——从昼夜节律到损伤修复的大众科学读物",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#8B2635",
+  "lang": "zh-CN"
+}

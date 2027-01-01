@@ -1,0 +1,607 @@
+{
+  "rel-001": {
+    "level": "b",
+    "evidence": [
+      {
+        "id": "ev-0001",
+        "ref_id": "ref-001",
+        "relation_id": "rel-001",
+        "study_type": "quasi_experimental",
+        "sample_n": 39,
+        "population": "39 名健康成人",
+        "design": "单组前后测，45 分钟视觉艺术创作（黏土、拼贴、马克笔），无对照组",
+        "outcome": "唾液皮质醇前后变化；活动后书面反馈（放松、愉悦、心流、从挣扎到解决等主题）",
+        "effect_size": null,
+        "direction": "positive",
+        "risk_of_bias": "high",
+        "follow_up": null,
+        "extraction_date": "2027-01-01",
+        "extractor": "Claw · PubMed 摘要核对",
+        "verified": true,
+        "note": "依据 PubMed 摘要（PMID 27695158）核对。皮质醇显著下降，但单组前后测无对照，不能排除昼夜节律、时间效应与期望效应；不能把皮质醇等同于主观压力，且未单独检验剪纸。",
+        "extraction_level": "abstract",
+        "ref_authors_year": "Kaimal 等 · 2016",
+        "ref_title": "Reduction of Cortisol Levels and Participants’ Responses Following Art Making",
+        "ref_url": "https://pubmed.ncbi.nlm.nih.gov/27695158/"
+      }
+    ],
+    "background_refs": [],
+    "hypothesis_note": null,
+    "caveat": "可借用研究方法，具体项目的效果仍需检验。"
+  },
+  "rel-002": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "情绪调节过程模型区分情境选择、注意分配与认知改变。自主选择纹样属于借符号外化并重新解释当下情绪的表达性策略，预测选择自由度高于几何描摹时负性情绪强度下降更明显；需排除单纯偏好效应。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-003": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "心流理论要求挑战与技能匹配、目标与反馈清晰。沿轮廓连续转动纸张提供细粒度动作挑战与即时视觉反馈，预测沉浸度高于等时长几何描摹；剪纸经验差异须作为调节变量测量。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-004": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "自我效能理论将掌握经验视为最直接的效能来源。展开对称完整作品提供可见且可判定的成功反馈，预测独立完成同类任务的信心提升高于描摹对照；需匹配作品难度。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-005": {
+    "level": "-",
+    "evidence": [],
+    "background_refs": [],
+    "hypothesis_note": null,
+    "caveat": "圆点表示所收录资料与选题的关系，不代表疗效强弱。短横线表示暂未收录。"
+  },
+  "rel-006": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "叙事认同理论认为个人经历借文化脚本获得连续性。窗花与过节贴饰的家庭记忆被激活后，预测自传叙述中家乡与代际记忆片段增加；参与者原有民俗熟悉度须作基线控制。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-007": {
+    "level": "b",
+    "evidence": [
+      {
+        "id": "ev-0002",
+        "ref_id": "ref-002",
+        "relation_id": "rel-007",
+        "study_type": "meta_analysis",
+        "sample_n": 9617,
+        "population": "104 项 RCT 共 9617 名参与者，含 327 个效应量",
+        "design": "系统综述与两项多层元分析，合并多种音乐干预",
+        "outcome": "生理压力指标（心率、血压、激素）与心理压力指标",
+        "effect_size": "生理 d=0.380；心理 d=0.545；心率 d=0.456；血压 d=0.343；激素 d=0.349",
+        "direction": "positive",
+        "risk_of_bias": "not_assessed",
+        "follow_up": null,
+        "extraction_date": "2027-01-01",
+        "extractor": "Claw · PubMed 摘要核对",
+        "verified": true,
+        "note": "依据 PubMed 摘要（PMID 31167611）核对。综述合并多种音乐干预，无法区分古琴音色、曲目偏好与安静休息的作用；样本数为纳入 RCT 总数，非单一古琴研究。",
+        "extraction_level": "abstract",
+        "ref_authors_year": "de Witte 等 · 2020",
+        "ref_title": "Effects of music interventions on stress-related outcomes: a systematic review and two meta-analyses",
+        "ref_url": "https://pubmed.ncbi.nlm.nih.gov/31167611/"
+      }
+    ],
+    "background_refs": [],
+    "hypothesis_note": null,
+    "caveat": "可借用研究方法，具体项目的效果仍需检验。"
+  },
+  "rel-008": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "情绪调节过程模型中的认知改变可由音乐联想触发。古琴乐句的留白与余音衰减为情感投射提供空间，预测较自然声更能引发可言语化的情绪重评；曲目熟悉度与偏好需匹配。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-009": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "心流依赖低干扰、渐变且可追踪的注意对象。古琴余音衰减提供连续温和的听觉线索，预测追踪余音时自报走神次数低于自然声条件；须排除安静休息本身的恢复作用。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-010": {
+    "level": "-",
+    "evidence": [],
+    "background_refs": [],
+    "hypothesis_note": null,
+    "caveat": "圆点表示所收录资料与选题的关系，不代表疗效强弱。短横线表示暂未收录。"
+  },
+  "rel-011": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "社会认同理论指出共同情感体验与自我表露促进群体归属。现场共听后分享主观感受可形成共享情绪框架，预测成员亲近感提升；需与自然声分享组对照以分离音乐与分享环节的作用。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-012": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "文化身份与叙事认同理论认为曲目典故与文人传统可作为身份资源。琴曲触发的文化故事回忆预测地方与代际认同表达增加；需先核查参与者既有文史知识水平。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-013": {
+    "level": "a",
+    "evidence": [
+      {
+        "id": "ev-0003",
+        "ref_id": "ref-003",
+        "relation_id": "rel-013",
+        "study_type": "meta_analysis",
+        "sample_n": 3817,
+        "population": "40 项研究共 3817 名受试者（社区健康成人及慢性疾病患者）",
+        "design": "系统综述与元分析（8 个英文 + 3 个中文数据库，检索至 2009 年 3 月；纳入 RCT、非随机对照与观察研究）",
+        "outcome": "压力、焦虑、抑郁、心境紊乱、自尊",
+        "effect_size": "压力 ES=0.66 (95% CI 0.23–1.09)；焦虑 0.66 (0.29–1.03)；抑郁 0.56 (0.31–0.80)；心境 0.45 (0.20–0.69)",
+        "direction": "positive",
+        "risk_of_bias": "some_concerns",
+        "follow_up": null,
+        "extraction_date": "2027-01-01",
+        "extractor": "Claw · PubMed 摘要核对",
+        "verified": true,
+        "note": "依据 PubMed 摘要（PMID 20492638）核对。33 项试验中 21 项报告 1 小时至 1 年规律练习有改善；作者指出设计异质、对照不足、结局指标不统一，且检索截止 2009 年 3 月。",
+        "extraction_level": "abstract",
+        "ref_authors_year": "Wang 等 · 2010",
+        "ref_title": "Tai Chi on psychological well-being: systematic review and meta-analysis",
+        "ref_url": "https://pubmed.ncbi.nlm.nih.gov/20492638/"
+      }
+    ],
+    "background_refs": [],
+    "hypothesis_note": null,
+    "caveat": "文献涉及该实践与相关指标，具体机制仍需验证。"
+  },
+  "rel-014": {
+    "level": "a",
+    "evidence": [
+      {
+        "id": "ev-0004",
+        "ref_id": "ref-003",
+        "relation_id": "rel-014",
+        "study_type": "meta_analysis",
+        "sample_n": 3817,
+        "population": "40 项研究共 3817 名受试者（社区健康成人及慢性疾病患者）",
+        "design": "系统综述与元分析（8 个英文 + 3 个中文数据库，检索至 2009 年 3 月）",
+        "outcome": "焦虑、抑郁、心境紊乱（情绪结局代理指标）",
+        "effect_size": "焦虑 ES=0.66 (0.29–1.03)；抑郁 0.56 (0.31–0.80)；心境 0.45 (0.20–0.69)",
+        "direction": "positive",
+        "risk_of_bias": "some_concerns",
+        "follow_up": null,
+        "extraction_date": "2027-01-01",
+        "extractor": "Claw · PubMed 摘要核对",
+        "verified": true,
+        "note": "依据 PubMed 摘要（PMID 20492638）核对。情绪维度以焦虑、抑郁与心境紊乱代理，并非直接测量情绪调节过程；不同研究练习方式与质量有差异，不能据此预测个体效果。",
+        "extraction_level": "abstract",
+        "ref_authors_year": "Wang 等 · 2010",
+        "ref_title": "Tai Chi on psychological well-being: systematic review and meta-analysis",
+        "ref_url": "https://pubmed.ncbi.nlm.nih.gov/20492638/"
+      }
+    ],
+    "background_refs": [],
+    "hypothesis_note": null,
+    "caveat": "文献涉及该实践与相关指标，具体机制仍需验证。"
+  },
+  "rel-015": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "心流要求明确注意目标与持续反馈。云手练习中的重心转换提供连续本体感觉线索，预测身体内隐注意与沉浸度高于等时长低强度伸展；动作熟练度会调节挑战—技能匹配。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-016": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "自我效能理论以掌握经验与替代性经验为核心。从跟随教师到独立衔接左右云手是可分级达成的能力里程碑，预测独立完成后再次练习的信心提升；需记录既往运动习惯。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-017": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "社会认同理论认为同步动作与共同节律可增强群体身份。同组同步起势与收势提供可见的一致性线索，预测亲近感高于个体伸展对照；需控制小组原有熟悉程度。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-018": {
+    "level": "-",
+    "evidence": [],
+    "background_refs": [],
+    "hypothesis_note": null,
+    "caveat": "圆点表示所收录资料与选题的关系，不代表疗效强弱。短横线表示暂未收录。"
+  },
+  "rel-019": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "压力与应对理论强调对可控性的判断与唤醒调节。落笔前的调息与停顿构成可自我控制的准备仪式，预测主观紧张与生理唤醒下降；须与等时长硬笔抄写对照以区分书写动作本身。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-020": {
+    "level": "a",
+    "evidence": [
+      {
+        "id": "ev-0005",
+        "ref_id": "ref-004",
+        "relation_id": "rel-020",
+        "study_type": "rct",
+        "sample_n": 90,
+        "population": "中国鼻咽癌患者（接触 287 例，随机 90 例，79 例完成全部结局测量）",
+        "design": "三组随机对照试验：书法书写 / 渐进性肌肉放松与引导意象 / 对照；4 周干预 + 2 周随访",
+        "outcome": "生理唤醒（心率、血压、呼吸频率）、症状困扰量表、简明心境状态量表（POMS-SF）、Karnofsky 功能状态",
+        "effect_size": "心境紊乱改善（摘要未报具体数值）；收缩压 p=.007、呼吸频率 p=.000（时间效应）",
+        "direction": "positive",
+        "risk_of_bias": "some_concerns",
+        "follow_up": "干预后 2 周",
+        "extraction_date": "2027-01-01",
+        "extractor": "Claw · PubMed 摘要核对",
+        "verified": true,
+        "note": "依据 PubMed 摘要（PMID 19945106）核对。单中心、鼻咽癌患者人群，书法组生理效应小于放松训练；摘要未报完整效应量与随机细节，不可外推至一般社区人群或解释为临床疗效。",
+        "extraction_level": "abstract",
+        "ref_authors_year": "Yang 等 · 2010",
+        "ref_title": "The effects of Chinese calligraphy handwriting and relaxation training in Chinese Nasopharyngeal Carcinoma patients: a randomized controlled trial",
+        "ref_url": "https://pubmed.ncbi.nlm.nih.gov/19945106/"
+      }
+    ],
+    "background_refs": [],
+    "hypothesis_note": null,
+    "caveat": "文献涉及该实践与相关指标，具体机制仍需验证。"
+  },
+  "rel-021": {
+    "level": "a",
+    "evidence": [
+      {
+        "id": "ev-0006",
+        "ref_id": "ref-004",
+        "relation_id": "rel-021",
+        "study_type": "rct",
+        "sample_n": 90,
+        "population": "中国鼻咽癌患者（接触 287 例，随机 90 例，79 例完成全部结局测量）",
+        "design": "三组随机对照试验：书法书写 / 渐进性肌肉放松与引导意象 / 对照；4 周干预 + 2 周随访",
+        "outcome": "简明心境状态量表中的注意力/专注维度（concentration）",
+        "effect_size": "专注水平提升 p=.032",
+        "direction": "positive",
+        "risk_of_bias": "some_concerns",
+        "follow_up": "干预后 2 周",
+        "extraction_date": "2027-01-01",
+        "extractor": "Claw · PubMed 摘要核对",
+        "verified": true,
+        "note": "依据 PubMed 摘要（PMID 19945106）核对。专注来自量表单一维度结果，并非心流或行为任务中的注意表现测量；人群限定鼻咽癌患者，尚未在社区书法学习者中重复验证。",
+        "extraction_level": "abstract",
+        "ref_authors_year": "Yang 等 · 2010",
+        "ref_title": "The effects of Chinese calligraphy handwriting and relaxation training in Chinese Nasopharyngeal Carcinoma patients: a randomized controlled trial",
+        "ref_url": "https://pubmed.ncbi.nlm.nih.gov/19945106/"
+      }
+    ],
+    "background_refs": [],
+    "hypothesis_note": null,
+    "caveat": "文献涉及该实践与相关指标，具体机制仍需验证。"
+  },
+  "rel-022": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "自我效能理论中清晰标准与即时反馈强化掌握经验。毛笔临写与范字对照提供可判定的字形目标，预测完成可见相似字形后的效能感提升；需控制书写熟练度与评价焦虑。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-023": {
+    "level": "-",
+    "evidence": [],
+    "background_refs": [],
+    "hypothesis_note": null,
+    "caveat": "圆点表示所收录资料与选题的关系，不代表疗效强弱。短横线表示暂未收录。"
+  },
+  "rel-024": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "叙事认同理论认为文字与家书、题字等家庭物件相连。临写特定字词可能激活家庭记忆与文化归属叙述，预测代际记忆片段增加；需记录字词是否由参与者自选。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-025": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "基于社会联结可缓冲应激反应的理论推演，结合 Pearce 2015（PMID 26587241）仅证实歌唱加快亲近感形成、未测压力特异性指标，本关系由 b 级降为待验证假设。可检验预测为合唱后主观紧张或生理唤醒下降是否强于齐声朗读对照，并须排除社交陪伴与共同活动的替代解释。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-026": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "情绪调节过程模型中的情绪表达与语言重评可由歌词提供现成语汇。借歌词说出情绪降低直接自我披露的门槛，预测情绪表达流畅度或强度变化；须与齐声朗读歌词对照以分离文本内容效应。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-027": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "心流需要持续辨识目标与即时纠错反馈。分声部合唱要求实时监听邻近声部并维持音高，预测注意投入高于齐声朗读；音乐训练年限是关键混淆变量。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-028": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "自我效能理论中逐级掌握与同伴反馈塑造能力判断。从跟唱到独立守住一个声部是可观察的掌握证据，预测再次承担声部任务的信心提升；需记录合唱经验基线。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-029": {
+    "level": "b",
+    "evidence": [
+      {
+        "id": "ev-0008",
+        "ref_id": "ref-005",
+        "relation_id": "rel-029",
+        "study_type": "quasi_experimental",
+        "sample_n": null,
+        "population": "新组建的成人教育歌唱班与非歌唱班（手工艺/创意写作）学员；摘要未报告具体人数",
+        "design": "半自然主义纵向对照研究，追踪 7 个月，于第 1、3、7 个月课前课后测量",
+        "outcome": "组内亲近感变化（closeness）",
+        "effect_size": "摘要未报告数值；第 1 时间点歌唱组亲近感增幅显著高于非歌唱组，第 3 时间点两组趋同",
+        "direction": "positive",
+        "risk_of_bias": "some_concerns",
+        "follow_up": "7 个月（3 个时间点）",
+        "extraction_date": "2027-01-01",
+        "extractor": "Claw · PubMed 摘要核对",
+        "verified": true,
+        "note": "依据 PubMed 摘要（PMID 26587241）核对。研究对象为普通成人歌唱班，非侗族大歌，且非随机分组、摘要未报样本量；仅可借鉴亲近感的测量与追踪设计，具体项目的效果仍需检验。",
+        "extraction_level": "abstract",
+        "ref_authors_year": "Pearce 等 · 2015",
+        "ref_title": "The ice-breaker effect: singing mediates fast social bonding",
+        "ref_url": "https://pubmed.ncbi.nlm.nih.gov/26587241/"
+      }
+    ],
+    "background_refs": [],
+    "hypothesis_note": null,
+    "caveat": "可借用研究方法，具体项目的效果仍需检验。"
+  },
+  "rel-030": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "文化身份与叙事认同理论强调代际传递与地方记忆的嵌入。传承人讲述歌中地方叙事把个体经验接入社区历史，预测家乡与代际叙事提及增加；需关注传承人互动强度差异。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-031": {
+    "level": "-",
+    "evidence": [],
+    "background_refs": [],
+    "hypothesis_note": null,
+    "caveat": "圆点表示所收录资料与选题的关系，不代表疗效强弱。短横线表示暂未收录。"
+  },
+  "rel-032": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "情绪调节过程模型中的认知改变可借角色原型与叙事距离实现。以皮影角色重述冲突提供抽离式再解释空间，预测情绪强度或冲突解释灵活性变化；须与纯朗读剧本对照。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-033": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "心流依赖多通道任务的即时反馈与目标清晰度。操杆与台词同步要求手、眼、言语协调并即时可见效果，预测沉浸度高于分角色朗读；表演经验与任务难度须匹配。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-034": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "自我效能理论中可见的成败反馈直接影响能力判断。独立完成一次出场动作提供明确掌握证据，预测后续操作信心提升；需区分小组协作中同伴代劳的贡献。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-035": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "社会认同理论认为共同目标下的角色互补与互相依赖强化群体身份。幕后分工与即时提示制造共同完成一出戏的体验，预测亲近感高于单纯分角色朗读；需记录成员原有熟悉度。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  },
+  "rel-036": {
+    "level": "c",
+    "evidence": [],
+    "background_refs": [
+      {
+        "id": "ref-006",
+        "authors_year": "Fancourt & Finn · 2019",
+        "title": "What is the evidence on the role of the arts in improving health and well-being? A scoping review",
+        "url": "https://www.who.int/europe/publications/i/item/9789289054553",
+        "scope_note": "世界卫生组织欧洲区域办事处的艺术与健康范围综述。可用于寻找研究方向，未据此推断具体非遗项目的效果。"
+      }
+    ],
+    "hypothesis_note": "文化身份与叙事认同理论认为主动改写地方故事是身份表达与再生产。改编当地流传故事把个人创作接入社区传统，预测地方叙事与文化归属表达增加；需核查故事来源与传承授权。",
+    "caveat": "这是供探索的假设，本站尚未收录该对应关系的实证研究。以下为背景阅读。"
+  }
+}

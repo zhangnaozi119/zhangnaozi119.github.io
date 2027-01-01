@@ -1,0 +1,62 @@
+[
+  {
+    "id": "dim-01",
+    "name": "压力缓解",
+    "theory": "压力与应对理论",
+    "theory_desc": "活动是否改变了参与者对任务压力及可控性的判断？",
+    "candidate_indicator": "当下紧张程度（0–10 自评）",
+    "en_keywords": "stress",
+    "cn_keywords": null,
+    "icon_path": "M12 21C4 21 2 15 2 9Q12 10 12 21Q12 10 22 9Q22 21 12 21M8 10L12 3L16 10"
+  },
+  {
+    "id": "dim-02",
+    "name": "情绪调节",
+    "theory": "情绪调节过程模型",
+    "theory_desc": "注意转移、重新解释和情绪表达，哪一步可能与情绪变化有关？",
+    "candidate_indicator": "当下负性情绪强度（0–10 自评）",
+    "en_keywords": "emotion regulation",
+    "cn_keywords": null,
+    "icon_path": "M12 21L3 12C-1 4 8 1 12 7C16 1 25 4 21 12Z"
+  },
+  {
+    "id": "dim-03",
+    "name": "专注投入",
+    "theory": "心流理论",
+    "theory_desc": "挑战和技能相匹配时，参与者是否更容易沉浸？",
+    "candidate_indicator": "活动中自报走神次数",
+    "en_keywords": "flow attention",
+    "cn_keywords": null,
+    "icon_path": "M9 3H3V9M15 3H21V9M3 15V21H9M21 15V21H15M12 8a4 4 0 1 0 .01 0"
+  },
+  {
+    "id": "dim-04",
+    "name": "自我效能",
+    "theory": "自我效能理论",
+    "theory_desc": "完成一个可见的小目标后，参与者如何判断自己的能力？",
+    "candidate_indicator": "独立完成下一次同类任务的信心（0–10 自评）",
+    "en_keywords": "self efficacy",
+    "cn_keywords": null,
+    "icon_path": "M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 12L21 3M17 3V7H21"
+  },
+  {
+    "id": "dim-05",
+    "name": "社会联结",
+    "theory": "社会认同理论",
+    "theory_desc": "共同任务中是否形成了“我们”的体验？",
+    "candidate_indicator": "对同组成员的亲近感（0–10 自评）",
+    "en_keywords": "social bonding",
+    "cn_keywords": null,
+    "icon_path": "M9 4a4 4 0 1 0 .01 0M2 21Q2 14 9 14Q16 14 16 21M16 4Q22 8 16 12M18 15Q22 16 22 21"
+  },
+  {
+    "id": "dim-06",
+    "name": "文化认同",
+    "theory": "文化身份与叙事认同",
+    "theory_desc": "个人经历如何与社区记忆、地方故事联系起来？",
+    "candidate_indicator": "参与者叙述中主动提及家乡或代际记忆的片段数",
+    "en_keywords": "cultural identity",
+    "cn_keywords": null,
+    "icon_path": "M3 4Q9 3 12 6Q15 3 21 4V20Q15 19 12 22Q9 19 3 20ZM12 6V22"
+  }
+]

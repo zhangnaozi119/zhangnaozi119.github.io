@@ -1,0 +1,72 @@
+.progressCard{display:flex;width:100%;padding:14px 2.7%;background:#fffefa;border:var(--edge);border-radius:20px;box-shadow:0 3px;margin-top:23px;text-align:left;justify-content:space-between;font-size:17px}
+.progressCard>span small{display:block;font-size:14px;font-weight:500;margin-top:6px;color:#505372}
+.progressCard>b{color:#2f49c9;background:#edf1ff;border-radius:30px;padding:9px 18px;font-size:15px}
+.progressCard:hover>b{background:#d5e0ff}
+.week{display:flex;flex:1;justify-content:space-evenly;max-width:550px;text-align:center;gap:4px}
+.week span{font-size:13px;color:#5c607b;display:grid;justify-items:center;gap:5px;font-weight:600}
+.week b{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#f0f0f7;color:#272940;font:700 15px Arial}
+.week b.done{background:#8aeac4;box-shadow:inset 0 0 0 2px #173536}
+#popup[data-kind="journal"]{width:min(92%,550px)}
+#popup .week{margin:17px auto}
+#popup h3{margin-top:24px}
+.totals,.medals{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.totals{background:#242657;color:white;padding:18px 0;border-radius:17px;text-align:center;font-size:14px}
+.totals b{display:block;color:#ffe376;font-size:26px}
+.medals{margin:13px 0}
+.medals div{display:grid;justify-items:center;align-content:center;text-align:center;border:1px solid #ccc;border-radius:15px;padding:12px 3px;background:#f6f6f9;filter:grayscale(1);color:#5f6374}
+.medals .earned{background:#fff6bf;border:2px solid #171722;color:#171722;filter:none}
+.medals b{margin-top:6px;font-size:14px}
+#popup .medals small{font-size:12px}
+.metric{display:grid;grid-template-columns:40px 1fr 45px 46px;gap:8px;align-items:center;border-bottom:1px solid #e5e4ed;padding:9px 0}
+.metric .art{width:37px}
+.graph{display:flex;gap:6px;padding:10px 0;align-items:flex-end;overflow-x:auto}
+.graph span{display:grid;justify-items:center;gap:4px;font-size:13px}
+.graph i{display:block;background:#87afff;border:2px solid #1d2250;border-radius:7px 7px 0 0;width:24px}
+#popup .graph small{font-size:12px;white-space:nowrap}
+.earnedBanner{font-weight:800;padding:8px;background:#fff0aa;border-radius:14px;margin:8px auto}
+.practice{font-size:14px;color:#334ed2;margin:8px}
+.clues{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:24px auto;max-width:460px}
+.clues span{padding:8px 12px;background:#fff0db;font-weight:700;border-radius:10px;border:1px solid #edd3b6}
+.board{display:grid;grid-template-columns:repeat(var(--columns,3),1fr);margin:19px auto;width:min(100%,320px);gap:9px}
+.board>.option,.board>span{width:100%;aspect-ratio:1;display:grid;place-items:center;min-height:0;min-width:0;background:#eef1ff;border-radius:13px;font-size:30px;font-weight:900;border:2px solid #1d2250}
+.board>.option{box-shadow:0 3px #171722}
+.board.digits>span:empty,.board.digits>.option:empty{background:#ebeaf0;border-color:transparent;box-shadow:none}
+.board.digits .lit{background:#76e0bf}
+.board.digits .guide{background:#ffde56}
+.rings{gap:5px;width:min(100%,348px)}
+.rings>.option{background:#eefcf7;border:1px solid #a3c9c4;box-shadow:none;border-radius:18%}
+.rings>.option:hover{background:#bceddb;transform:none;box-shadow:none}
+.rings svg{width:100%;height:100%;min-width:0}
+.rings>.option.right,.rings>.option.right:hover{background:#67e3ac}
+.rings>.option.wrong,.rings>.option.wrong:hover{background:#ff97aa}
+.detect .token{width:76%}
+.detect[style*="2"]{max-width:245px}
+.recall{display:grid;place-items:center;min-height:145px;font-size:24px;font-weight:800;margin:8px auto}
+.recall .token{width:116px;max-width:none}
+.pixels{display:grid;grid-template-columns:repeat(var(--dim),1fr);width:68px;gap:2px;padding:2px;background:#c5cfde;border-radius:5px}
+.pixels i{aspect-ratio:1;background:white;border-radius:3px}
+.pixels .paint{background:#3976e9}
+.recall .pixels{width:130px}
+.recall .paint{background:#182055}
+@media(max-width:680px){
+.progressCard{display:grid;grid-template-columns:1fr auto;padding:13px 4%;gap:12px 0;font-size:15px;margin-top:17px}
+.progressCard>b{grid-column:2;grid-row:1;padding:7px 10px;font-size:14px}
+.week{grid-column:1/-1;justify-content:space-between}
+.week b{width:27px;height:27px;font-size:14px}
+.medals{grid-template-columns:1fr 1fr}
+.board{width:min(100%,290px)}
+.clues{margin:16px auto;gap:5px}
+.clues span{font-size:14px;padding:6px 8px}
+.pixels{width:56px}
+.recall .pixels{width:106px}
+.recall{min-height:110px}
+.stage .problem:not(.sequence){font-size:clamp(27px,7.6vw,44px)}
+}
+@media(max-height:790px){.board{width:min(100%,32svh)}.rings{width:min(100%,38svh)}.stage .matrix{width:min(100%,33svh)}.stage .training{padding-block:11px}.stage .memory{margin:21px 0}}
+.lesson{display:grid;grid-template-columns:28% 1fr;align-items:center;text-align:left;gap:17px;padding:8px 0}
+.lesson img{width:100%}
+.lesson .example,.lesson button{grid-column:1/-1;justify-self:center}
+.lesson p{line-height:1.65;margin-top:8px}
+.example{background:#edf2ff;padding:13px 16px;border-radius:15px;width:100%;text-align:center;line-height:1.65}
+.lesson button:last-child{font-size:14px;color:#525a73;padding:5px}
+@media(max-width:500px){.lesson{gap:12px;grid-template-columns:22% 1fr}.lesson p,.example{font-size:15px}.lesson h3{font-size:17px}}

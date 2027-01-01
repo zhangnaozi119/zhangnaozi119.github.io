@@ -1,0 +1,35 @@
+[
+  {
+    "id": "tool-01",
+    "name": "选题工作台",
+    "type": "proposal_generator",
+    "status": "active",
+    "binds_to": [
+      "relation",
+      "dimension"
+    ],
+    "url": "ich-psychology/index.html#v=3"
+  },
+  {
+    "id": "tool-02",
+    "name": "检索式生成器",
+    "type": "query_builder",
+    "status": "planned",
+    "binds_to": [
+      "relation",
+      "dimension"
+    ],
+    "url": null
+  },
+  {
+    "id": "tool-03",
+    "name": "证据导出与引用",
+    "type": "citation_exporter",
+    "status": "planned",
+    "binds_to": [
+      "evidence",
+      "reference"
+    ],
+    "url": null
+  }
+]
