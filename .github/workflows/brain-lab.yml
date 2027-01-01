@@ -54,7 +54,7 @@ jobs:
             issues.push(e)
           }
           assert(issues.length)
-          fs.writeFileSync('dist/issues.js', 'const editions=' + JSON.stringify(issues) + ';\\n')
+          fs.writeFileSync('dist/issues.js', 'const editions=' + JSON.stringify(issues) + ';\n')
           console.log('validated editions', issues.length)
           EOF
       - name: Collect weekly PubMed candidates
