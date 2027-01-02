@@ -1,19 +1,127 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<!-- zn-site-gate-v1 -->
+<style id="zn-gate-style">
+html.zn-gate-locked body > *{visibility:hidden!important}
+html.zn-gate-locked #zn-gate{visibility:visible!important}
+#zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
+#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
+#zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
+#zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
+#zn-gate .zn-row{display:flex;gap:10px}
+#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
+#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
+#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+#zn-gate button:hover{background:#6f1e2a}
+#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
+#zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
+</style>
+<script id="zn-gate-script">
+(function(){
+  var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  function rotr(x,y){return (x>>>y)|(x<<(32-y));}
+  function sha256s(s){
+    var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
+    var bytes=[],i,c,n=s.length;
+    for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
+    bytes.push(128);
+    while(bytes.length%64!==56)bytes.push(0);
+    bytes.push(0,0,0,0,0,0,0,n*8);
+    for(var p=0;p<bytes.length;p+=64){
+      var w=[];
+      for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
+      for(i=16;i<64;i++){
+        var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
+        var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
+        w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
+      }
+      var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
+      for(i=0;i<64;i++){
+        var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
+        var ch=(E&F)^(~E&G);
+        var t1=(H+S1+ch+K[i]+w[i])>>>0;
+        var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
+        var maj=(A&B)^(A&C)^(B&C);
+        var t2=(S0+maj)>>>0;
+        H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
+      }
+      h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
+      h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
+    }
+    var out='';
+    for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
+    return out;
+  }
+  function store(){
+    try{return window.localStorage;}catch(e){}
+    try{return window.sessionStorage;}catch(e){}
+    return null;
+  }
+  var st=store();
+  var forced=/[?&]lock=1(?:&|$)/.test(location.search);
+  if(!forced && st && st.getItem(KEY)===PASS)return;
+  var root=document.documentElement;
+  root.classList.add('zn-gate-locked');
+  function unlock(){
+    if(st){try{st.setItem(KEY,PASS);}catch(e){}}
+    root.classList.remove('zn-gate-locked');
+    var g=document.getElementById('zn-gate');
+    if(g)g.parentNode.removeChild(g);
+  }
+  function mount(){
+    if(document.getElementById('zn-gate'))return;
+    var g=document.createElement('div');
+    g.id='zn-gate';
+    g.innerHTML='<div class="zn-card">'+
+      '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
+      '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
+      '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
+      '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
+      '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
+      '<button type="submit">\u8fdb\u5165</button></form>'+
+      '<div class="zn-msg" id="zn-gate-msg"></div>'+
+      '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
+      '</div>';
+    (document.body||document.documentElement).appendChild(g);
+    var form=document.getElementById('zn-gate-form');
+    var inp=document.getElementById('zn-gate-input');
+    var msg=document.getElementById('zn-gate-msg');
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(sha256s(inp.value)===PASS){unlock();}
+      else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
+    });
+    try{inp.focus();}catch(e){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
+  else mount();
+})();
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>作品 · 长脑子</title>
-<meta name="description" content="长脑子作品：Word 文档自动排版工具、应急心理服务平台、M5 Air Mouse、儿童语文阅读理解产品与儿童乐园。">
+<title>作品架 · 长脑子</title>
+<meta name="description" content="长脑子作品架：Word 文档自动排版工具、应急心理服务平台、M5 Air Mouse、儿童语文阅读理解产品与儿童乐园。">
 <meta name="theme-color" content="#002FA7">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23002FA7'/><text x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-weight='bold'>脑</text></svg>">
 <link rel="stylesheet" href="../_assets/site.css">
 <script>
 window.PAGE_DICT = {
  "zh": {
-  "page_title": "作品 · 长脑子",
-  "eyebrow": "作品 · WORKS",
-  "h1": "能用、能看、能上手的作品",
+  "page_title": "作品架 · 长脑子",
+  "eyebrow": "作品架 · WORKS",
+  "h1": "作品架：能用、能看、能上手",
   "p": "按访客能获得的内容分栏：在线工具、软件系统、教育产品、硬件作品。每件作品标明状态：已上线、开发中、原型、实验或已归档。",
   "f_all": "全部",
   "f_tool": "在线工具",
@@ -49,9 +157,23 @@ window.PAGE_DICT = {
   "w5_t": "快快长脑子 · 儿童乐园",
   "w5_s": "游戏 · 学习 · 笑话 · 动手玩",
   "w5_d": "给 12 岁小朋友的克莱因蓝脑力乐园：游戏长脑子、学习长脑子、笑话长脑子、动手玩四个栏目。",
-  "w5_l0": "去玩 →",
-  "w5_none": "内测中，暂无公开入口",
-  "st_shipped": "已上线",
+      "w5_l0": "去玩 →",
+      "w5_none": "内测中，暂无公开入口",
+      "w6_t": "脑力研究所 · 今日脑龄挑战",
+      "w6_s": "12 项本地训练 · 融合 / 漫画双主题 · 研究周刊",
+      "w6_d": "无框架、无后端、无需登录的脑力训练与神经科学读物：12 项训练实时计分，配脑科学图鉴、双主题切换和每周 PubMed 研究周刊。训练记录只留在你的浏览器里。",
+      "w6_l0": "开始挑战 →",
+      "w6_l1": "读研究周刊 →",
+      "w6_l2": "源码 →",
+      "w7_t": "表情情绪估计 · 在线工具",
+      "w7_s": "MediaPipe · 面部与姿态关键点 · 浏览器本地推理",
+      "w7_d": "用摄像头实时估计表情与情绪线索，模型与推理全部在浏览器本地运行，画面不上传服务器。已从独立站点完整迁入。",
+      "w7_l0": "打开工具 →",
+      "w8_t": "语心 · 语音抑郁风险筛查（纯前端离线版）",
+      "w8_s": "Web Audio · 声学线索 · PHQ-9 · 本地存储",
+      "w8_d": "结合语速、停顿、音高与能量等声学线索、语音转写文本及 PHQ-9 自评给出风险提示与趋势基线。纯前端版：音频不上传本站服务器；可选浏览器语音识别或端侧离线模型驱动真实转写与认知任务计分。",
+      "w8_l0": "打开工具 →",
+      "st_shipped": "已上线",
   "st_developing": "开发中",
   "st_prototype": "原型",
   "st_experiment": "实验",
@@ -59,9 +181,9 @@ window.PAGE_DICT = {
   "st_published": "已发布"
  },
  "en": {
-  "page_title": "Works · Zhang Naozi",
-  "eyebrow": "WORKS",
-  "h1": "Things you can use, see and try",
+  "page_title": "Works Shelf · Zhang Naozi",
+  "eyebrow": "WORKS SHELF",
+  "h1": "Works Shelf: things you can use, see and try",
   "p": "Grouped by what a visitor gets: tools, software, education products and hardware. Every item is labelled shipped, developing, prototype, experiment or archived.",
   "f_all": "All",
   "f_tool": "Tools",
@@ -97,9 +219,23 @@ window.PAGE_DICT = {
   "w5_t": "Brain Booster — kids' playground",
   "w5_s": "Games · learning · jokes · hands-on",
   "w5_d": "A Klein-blue brain playground for 12-year-olds: games, learning, jokes and hands-on play.",
-  "w5_l0": "Go play →",
-  "w5_none": "In closed beta — no public entry yet",
-  "st_shipped": "Shipped",
+      "w5_l0": "Go play →",
+      "w5_none": "In closed beta — no public entry yet",
+      "w6_t": "Brain Lab — Daily Brain-Age Challenge",
+      "w6_s": "12 local training tasks · fusion / comic themes · research journal",
+      "w6_d": "A framework-free, backend-free brain training and neuroscience reader: 12 scored exercises, a Brain Atlas, two visual themes and a weekly PubMed research journal. Your training history stays in your browser.",
+      "w6_l0": "Start training →",
+      "w6_l1": "Read the journal →",
+      "w6_l2": "Source →",
+      "w7_t": "Facial Expression & Emotion Estimation — online tool",
+      "w7_s": "MediaPipe · face & pose landmarks · on-device inference",
+      "w7_d": "Real-time facial and emotional cues from your camera. Models and inference run entirely in your browser; video never leaves the device. Migrated from its standalone site.",
+      "w7_l0": "Open tool →",
+      "w8_t": "MindVoice · Voice Depression Risk Screening (offline edition)",
+      "w8_s": "Web Audio · acoustic cues · PHQ-9 · local storage",
+      "w8_d": "Risk hints and personal baselines from acoustic cues, transcribed speech and PHQ-9. Pure front-end edition: audio never uploads to our servers; choose browser speech recognition or an on-device model for real transcription and cognitive scoring.",
+      "w8_l0": "Open tool →",
+      "st_shipped": "Shipped",
   "st_developing": "Developing",
   "st_prototype": "Prototype",
   "st_experiment": "Experiment",
@@ -117,7 +253,7 @@ window.PAGE_DICT = {
   <div class="nav-links">
     <a href="../index.html" data-i18n="nav_home">首页</a>
     <a href="../knowledge/index.html" data-i18n="nav_knowledge">知识库</a>
-    <a href="../works/index.html" class="active" data-i18n="nav_works">作品</a>
+    <a href="../works/index.html" class="active" data-i18n="nav_works">作品架</a>
     <a href="../lab/index.html" data-i18n="nav_lab">实验室</a>
     <a href="../insights/index.html" data-i18n="nav_insights">思考</a>
     <a href="../about/index.html" data-i18n="nav_about">关于</a>
@@ -133,16 +269,16 @@ window.PAGE_DICT = {
 </div></nav>
 
 <header class="page-head"><div class="wrap">
-  <span class="eyebrow" data-i18n="eyebrow">作品 · WORKS</span>
-  <h1 data-i18n="h1">能用、能看、能上手的作品</h1>
+  <span class="eyebrow" data-i18n="eyebrow">作品架 · WORKS</span>
+  <h1 data-i18n="h1">作品架：能用、能看、能上手</h1>
   <p data-i18n="p">按访客能获得的内容分栏：在线工具、软件系统、教育产品、硬件作品。每件作品标明状态：已上线、开发中、原型、实验或已归档。</p>
 </div></header>
 <main><section class="section"><div class="wrap">
   <div class="filter-bar" id="filter-bar">
-    <button class="filter on" data-filter="all" data-i18n="f_all">全部<span class="n">5</span></button>
-    <button class="filter" data-filter="tool" data-i18n="f_tool">在线工具<span class="n">1</span></button>
+    <button class="filter on" data-filter="all" data-i18n="f_all">全部<span class="n">8</span></button>
+    <button class="filter" data-filter="tool" data-i18n="f_tool">在线工具<span class="n">3</span></button>
     <button class="filter" data-filter="software" data-i18n="f_software">软件系统<span class="n">1</span></button>
-    <button class="filter" data-filter="education" data-i18n="f_education">教育产品<span class="n">2</span></button>
+    <button class="filter" data-filter="education" data-i18n="f_education">教育产品<span class="n">3</span></button>
     <button class="filter" data-filter="hardware" data-i18n="f_hardware">硬件作品<span class="n">1</span></button>
   </div>
   <div class="works" id="works">
@@ -196,6 +332,36 @@ window.PAGE_DICT = {
       <div class="meta-row" style="margin:0 0 16px"><span class="status shipped" data-i18n="st_shipped">已上线</span></div>
       <div class="links"><a href="../brain/index.html" data-i18n="w5_l0">去玩 →</a></div>
     </article>
+    <article class="work" id="brain-lab" data-cat="education">
+      <div class="top">
+        <div class="ic" style="background:rgba(139,38,53,.10);color:#8B2635">🧪</div>
+        <div><h3 data-i18n="w6_t">脑力研究所 · 今日脑龄挑战</h3><div class="sub" data-i18n="w6_s">12 项本地训练 · 融合 / 漫画双主题 · 研究周刊</div></div>
+      </div>
+      <p data-i18n="w6_d">无框架、无后端、无需登录的脑力训练与神经科学读物：12 项训练实时计分，配脑科学图鉴、双主题切换和每周 PubMed 研究周刊。训练记录只留在你的浏览器里。</p>
+      <div class="chips"><span class="chip">JavaScript</span><span class="chip">CSS</span><span class="chip">Web Audio</span><span class="chip">PubMed 周刊</span></div>
+      <div class="meta-row" style="margin:0 0 16px"><span class="status shipped" data-i18n="st_shipped">已上线</span></div>
+      <div class="links"><a href="./brain-lab/dist/" data-i18n="w6_l0">开始挑战 →</a><a href="./brain-lab/dist/journal.html" data-i18n="w6_l1">读研究周刊 →</a><a href="https://github.com/zhangnaozi119/zhangnaozi119.github.io/tree/main/works/brain-lab" data-i18n="w6_l2">源码 →</a></div>
+    </article>
+    <article class="work" id="sxt-expression" data-cat="tool">
+      <div class="top">
+        <div class="ic" style="background:rgba(23,195,162,.16);color:#0f8a71">🙂</div>
+        <div><h3 data-i18n="w7_t">表情情绪估计 · 在线工具</h3><div class="sub" data-i18n="w7_s">MediaPipe · 面部与姿态关键点 · 浏览器本地推理</div></div>
+      </div>
+      <p data-i18n="w7_d">用摄像头实时估计表情与情绪线索，模型与推理全部在浏览器本地运行，画面不上传服务器。已从独立站点完整迁入。</p>
+      <div class="chips"><span class="chip">MediaPipe</span><span class="chip">Face Landmarker</span><span class="chip">Pose Landmarker</span><span class="chip">WASM</span></div>
+      <div class="meta-row" style="margin:0 0 16px"><span class="status shipped" data-i18n="st_shipped">已上线</span></div>
+      <div class="links"><a href="./sxt/" data-i18n="w7_l0">打开工具 →</a></div>
+    </article>
+    <article class="work" id="yy-mindvoice" data-cat="tool">
+      <div class="top">
+        <div class="ic" style="background:rgba(139,92,246,.14);color:#7048d6">🎙️</div>
+        <div><h3 data-i18n="w8_t">语心 · 语音抑郁风险筛查（纯前端离线版）</h3><div class="sub" data-i18n="w8_s">Web Audio · 声学线索 · PHQ-9 · 本地存储</div></div>
+      </div>
+      <p data-i18n="w8_d">结合语速、停顿、音高与能量等声学线索、语音转写文本及 PHQ-9 自评给出风险提示与趋势基线。纯前端版：音频不上传本站服务器；可选浏览器语音识别或端侧离线模型驱动真实转写与认知任务计分。</p>
+      <div class="chips"><span class="chip">Web Audio</span><span class="chip">语音转写</span><span class="chip">PHQ-9</span><span class="chip">认知评估</span></div>
+      <div class="meta-row" style="margin:0 0 16px"><span class="status shipped" data-i18n="st_shipped">已上线</span></div>
+      <div class="links"><a href="./yy/" data-i18n="w8_l0">打开工具 →</a></div>
+    </article>
   </div>
   <p class="note" data-i18n="legend">状态说明：已上线 = 可以直接用；开发中 = 有可用版本、仍在迭代；原型 = 验证概念；实验 = 探索性尝试；已归档 = 不再维护。</p>
   <div class="cta-row" style="margin-top:26px">
@@ -224,7 +390,7 @@ window.PAGE_DICT = {
     <div><h4>🧠 长脑子</h4><p style="opacity:.7;margin:0" data-i18n="footer_slogan">把想法做成东西，把日子过成作品。</p></div>
     <div><h4 data-i18n="footer_modules">站点栏目</h4><ul>
       <li><a href="../knowledge/index.html" data-i18n="nav_knowledge">知识库</a></li>
-      <li><a href="../works/index.html" data-i18n="nav_works">作品</a></li>
+      <li><a href="../works/index.html" data-i18n="nav_works">作品架</a></li>
       <li><a href="../lab/index.html" data-i18n="nav_lab">实验室</a></li>
       <li><a href="../insights/index.html" data-i18n="nav_insights">思考</a></li>
       <li><a href="../about/index.html" data-i18n="nav_about">关于</a></li>
