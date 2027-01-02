@@ -1,12 +1,13 @@
 /* ===========================================================
-   长脑子 · 个人站点设计系统 v2
-   克莱因蓝主色 + 明暗主题 + 中英双语 + 响应式
+   长脑子 · 个人站点设计系统 v2.1（Phase 1 共享 token 唯一源）
+   一壳双主题：门户克莱因蓝 + 学术深红；共享 token / 三档版心
    =========================================================== */
 :root{
   --klein:#002FA7; --klein-deep:#001B63; --klein-mid:#1E48C8; --klein-light:#4B72F0;
   --klein-pale:#E7EDFC; --klein-mist:#F3F6FF;
   --sun:#FFD400; --coral:#FF5A5F; --mint:#17C3A2; --grape:#8B5CF6;
   --red:#8B2635; --blue:#2E5A88; --sepia:#F4ECD8;
+  --muted:#6B7280;
 
   --ink:#0A1230; --ink-2:#3A4570; --ink-3:#7B85A8;
   --paper:#FFFFFF; --bg:#F5F7FF; --soft:#EEF2FD; --line:#DFE5F7;
@@ -16,6 +17,12 @@
   --r-s:12px; --r-m:20px; --r-l:28px; --r-xl:40px;
   --sans:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
   --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,serif;
+}
+/* 学术域（综述页）：共享 token 唯一源下的双主题色域，不引入门户组件样式 */
+[data-domain="academic"]{
+  --paper:#fff; --ink:#20242B;
+  --serif:"Songti SC","SimSun","Noto Serif SC",Georgia,serif;
+  --sans:"Microsoft YaHei","PingFang SC",Arial,sans-serif;
 }
 [data-theme="dark"]{
   --ink:#EEF2FF; --ink-2:#B8C4E4; --ink-3:#8492BC;
@@ -35,6 +42,10 @@ img{max-width:100%;display:block}
 button{font-family:inherit;cursor:pointer}
 .wrap{max-width:1160px;margin:auto;padding:0 24px}
 .narrow{max-width:860px}
+/* Phase 1 三档版心：阅读 680 / 工具 980 / 门户 1160 */
+.shell-read{max-width:680px;margin:0 auto}
+.shell-tool{max-width:980px;margin:0 auto}
+.shell-portal{max-width:1160px;margin:0 auto}
 
 /* ---------- 导航 ---------- */
 .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
