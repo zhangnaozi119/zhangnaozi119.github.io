@@ -3,6 +3,7 @@ const papers=all.map(a=>[a.title,a.journal,a.year,a.topic,a.image,a.summary,a.ur
 const idsFor=e=>e.articles.map(a=>all.indexOf(a))
 const recent=editions.slice().reverse().flatMap(idsFor)
 const research=recent.filter(i=>all[i].kind==='研究')
+const classics=recent.filter(i=>all[i].kind==='经典')
 const spots=idsFor(latest).slice(0,3)
 const $=s=>document.querySelector(s),main=$('main'),nav={home:'首页',news:'研究进展',topic:'专题策划',classic:'经典回顾',lab:'认知实验',about:'关于周刊'}
 $('nav div').innerHTML=Object.entries(nav).map(([k,v])=>'<a href="#'+k+'">'+v+'</a>').join('')
@@ -51,13 +52,13 @@ function render(){
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(index<0?id:all[index].kind==='经典'?'classic':'news')))
  main.innerHTML=id==='home'?'':'<a class="back" href="#home">‹ 周刊首页</a>'
  if(id==='home'){
- main.innerHTML='<div class="hero"></div><div class="cols"><div>'+section('研究进展','news')+research.slice(0,3).map(row).join('')+'</div><aside>'+section('经典回顾','classic')+item(1)+item(2)+section('认知实验','lab')+lab+'</aside></div>'+section('科学报道')+row(5)+section('往期目录')+editions.slice().reverse().map(e=>'<a class="item" href="#issue/'+e.number+'">第 '+e.number+' 期　'+e.theme+'<small>'+e.date+'</small></a>').join('');rotate(slide)
+ main.innerHTML='<div class="hero"></div><div class="cols"><div>'+section('研究进展','news')+research.slice(0,3).map(row).join('')+'</div><aside>'+section('经典回顾','classic')+classics.slice(0,3).map(item).join('')+section('认知实验','lab')+lab+'</aside></div>'+section('科学报道')+row(5)+section('往期目录')+editions.slice().reverse().map(e=>'<a class="item" href="#issue/'+e.number+'">第 '+e.number+' 期　'+e.theme+'<small>'+e.date+'</small></a>').join('');rotate(slide)
  }else if(index>=0)paper(index)
  else if(id==='lab')experiment()
  else if(id==='issue'){let e=editions.find(e=>e.number===Number(q))||latest;main.innerHTML+=section('第 '+e.number+' 期 · '+e.date)+'<h2>'+e.theme+'</h2><p>'+e.intro+'</p>'+idsFor(e).map(row).join('')}
  else if(id==='about')main.innerHTML+='<article><h1>关于研究周刊</h1><p>脑力研究所旗下独立中文科普栏目，面向希望读懂脑科学、认知神经科学和心理学研究的读者。与中国科学院无隶属或合作关系。</p><h3>第 001 期 · 2027 年 1 月 1 日</h3>创刊号以工作记忆为线索，跨年份选编五篇研究与一篇科学报道。文章旁的年份是原文发表年份。后续各期经编辑审阅后发布。<h3>阅读与体验</h3>每篇解读均附来源。图像为示意，互动任务仅用于理解研究问题。游戏分数不具备诊断意义。收藏保存在当前浏览器中。</article>'
  else {
- let ids={news:research,classic:[1,2],topic:idsFor(latest),saved}[id]||[],label=nav[id]||'我的收藏'
+ let ids={news:research,classic:classics,topic:idsFor(latest),saved}[id]||[],label=nav[id]||'我的收藏'
  if(id==='search'){let term='';try{term=decodeURIComponent(q||'')}catch{}$('input').value=term;ids=papers.map((p,i)=>i).filter(i=>papers[i].join(' ').toLowerCase().includes(term.toLowerCase()));label='搜索结果（'+ids.length+'）'}
  main.innerHTML+=section(label)+(id==='topic'?'<article><h1>'+latest.theme+'</h1>'+latest.intro+'</article>':'')+(ids.map(row).join('')||'<p>'+(id==='saved'?'还没有收藏。在文章末尾点击「收藏文章」即可保存在本浏览器。':'未找到相关内容，试试“记忆”或“睡眠”。')+'</p>')+(id==='topic'?lab:'')
  }
