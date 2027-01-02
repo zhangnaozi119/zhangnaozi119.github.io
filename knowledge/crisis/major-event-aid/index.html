@@ -1,217 +1,111 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
 <!-- zn-site-gate-v1 -->
-
 <style id="zn-gate-style">
-
 html.zn-gate-locked body > *{visibility:hidden!important}
-
 html.zn-gate-locked #zn-gate{visibility:visible!important}
-
 #zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-
-#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
-
-#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
-
+#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #002FA7;border-radius:12px;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
+#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#002FA7;text-transform:uppercase;margin-bottom:12px}
 #zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
-
 #zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
-
 #zn-gate .zn-row{display:flex;gap:10px}
-
-#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
-
-#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
-
-#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
-
-#zn-gate button:hover{background:#6f1e2a}
-
-#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
-
+#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:10px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
+#zn-gate input:focus{border-color:#002FA7;box-shadow:0 0 0 3px rgba(0,47,167,.12)}
+#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:10px;background:#002FA7;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+#zn-gate button:hover{background:#001B63}
+#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#002FA7}
 #zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
-
 </style>
-
 <script id="zn-gate-script">
-
 (function(){
-
   var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
-
     0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-
     0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-
     0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-
     0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-
     0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-
     0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-
     0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-
     0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-
   ];
-
   function rotr(x,y){return (x>>>y)|(x<<(32-y));}
-
   function sha256s(s){
-
     var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
-
     var bytes=[],i,c,n=s.length;
-
     for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
-
     bytes.push(128);
-
     while(bytes.length%64!==56)bytes.push(0);
-
     bytes.push(0,0,0,0,0,0,0,n*8);
-
     for(var p=0;p<bytes.length;p+=64){
-
       var w=[];
-
       for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
-
       for(i=16;i<64;i++){
-
         var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
-
         var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
-
         w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
-
       }
-
       var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
-
       for(i=0;i<64;i++){
-
         var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
-
         var ch=(E&F)^(~E&G);
-
         var t1=(H+S1+ch+K[i]+w[i])>>>0;
-
         var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
-
         var maj=(A&B)^(A&C)^(B&C);
-
         var t2=(S0+maj)>>>0;
-
         H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
-
       }
-
       h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
-
       h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
-
     }
-
     var out='';
-
     for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
-
     return out;
-
   }
-
   function store(){
-
     try{return window.localStorage;}catch(e){}
-
     try{return window.sessionStorage;}catch(e){}
-
     return null;
-
   }
-
   var st=store();
-
   var forced=/[?&]lock=1(?:&|$)/.test(location.search);
-
   if(!forced && st && st.getItem(KEY)===PASS)return;
-
   var root=document.documentElement;
-
   root.classList.add('zn-gate-locked');
-
   function unlock(){
-
     if(st){try{st.setItem(KEY,PASS);}catch(e){}}
-
     root.classList.remove('zn-gate-locked');
-
     var g=document.getElementById('zn-gate');
-
     if(g)g.parentNode.removeChild(g);
-
   }
-
   function mount(){
-
     if(document.getElementById('zn-gate'))return;
-
     var g=document.createElement('div');
-
     g.id='zn-gate';
-
     g.innerHTML='<div class="zn-card">'+
-
       '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
-
       '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
-
       '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
-
       '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
-
       '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
-
       '<button type="submit">\u8fdb\u5165</button></form>'+
-
       '<div class="zn-msg" id="zn-gate-msg"></div>'+
-
       '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
-
       '</div>';
-
     (document.body||document.documentElement).appendChild(g);
-
     var form=document.getElementById('zn-gate-form');
-
     var inp=document.getElementById('zn-gate-input');
-
     var msg=document.getElementById('zn-gate-msg');
-
     form.addEventListener('submit',function(ev){
-
       ev.preventDefault();
-
       if(sha256s(inp.value)===PASS){unlock();}
-
       else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
-
     });
-
     try{inp.focus();}catch(e){}
-
   }
-
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
-
   else mount();
-
 })();
-
 </script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>重大突发事件后心理援助的组织与实施综述 · 知识库 · 长脑子</title>
@@ -536,4 +430,4 @@ th{background:#F2F5FA;color:var(--blue);font-weight:700}tbody tr:nth-child(even)
 <table><caption>表3 WHO 任务转移式可推广心理干预阶梯</caption><thead><tr><th>阶梯（自上而下可扩展性递增）</th><th>代表干预</th><th>实施者</th><th>证据</th></tr></thead><tbody><tr><td>专业治疗层</td><td>TF-CBT / EMDR / 精神科药物</td><td>注册心理治疗师、精神科医师</td><td>强（RCT/Cochrane）</td></tr><tr><td>非专业个案层</td><td>PM+（5次个体）</td><td>非专业工作者 + 督导</td><td>强（Rahman 等, JAMA 2016）</td></tr><tr><td>非专业团体/数字层</td><td>SH+ 团体、Step-by-Step 数字自助</td><td>受训非专业人员</td><td>强（难民 RCT）</td></tr><tr><td>全员底座层</td><td>PFA、自助材料、社会支持</td><td>所有援助者、社区</td><td>国际共识强</td></tr></tbody></table>
 <table><caption>表6 灾后心理援助常用评估工具分层对照</caption><thead><tr><th>工具（中英文/缩写）</th><th>用途与适用</th><th>关键特征/来源</th></tr></thead><tbody><tr><td>事件影响量表修订版（IES-R）</td><td>急性期创伤反应筛查（闯入/回避/高警觉）</td><td>Weiss &amp; Marmar, 1997；22 项</td></tr><tr><td>PTSD 核查表（PCL-5）</td><td>对应 DSM-5 的 PTSD 症状追踪</td><td>Weathers 等, 2013；20 项</td></tr><tr><td>临床用 PTSD 量表（CAPS-5）</td><td>PTSD 诊断金标准（临床访谈）</td><td>Weathers 等, 2013；结构化 30 项</td></tr><tr><td>患者健康问卷（PHQ-9）</td><td>抑郁筛查与严重度</td><td>Kroenke 等, 2001；9 项含自伤条目</td></tr><tr><td>广泛性焦虑量表（GAD-7）</td><td>焦虑筛查</td><td>Spitzer 等, 2006；7 项</td></tr><tr><td>医院焦虑抑郁量表（HADS）</td><td>躯体疾病人群情绪筛查</td><td>Zigmond &amp; Snaith, 1983；14 项</td></tr><tr><td>创伤筛查问卷（TSQ）</td><td>事件后早期 PTSD 风险快速筛查</td><td>Brewin 等, 2002；10 项</td></tr><tr><td>自报问卷（SRQ-20）</td><td>社区非特异性精神痛苦筛查</td><td>WHO, 1994；20 项</td></tr><tr><td>儿童创伤筛查（CRIES / UCLA PTSD-RI）</td><td>儿童青少年创伤反应</td><td>Dyregrov &amp; Yule / Steinberg 等</td></tr><tr><td>效度量表（MMPI-2-RF / CAREI）</td><td>法证情境下诈病与夸大识别</td><td>配合多源信息交叉验证</td></tr></tbody></table>
 <table><caption>表5 国内外典型灾后心理援助案例对比</caption><thead><tr><th>事件</th><th>类型</th><th>组织亮点</th><th>暴露问题</th></tr></thead><tbody><tr><td>汶川地震 2008</td><td>自然灾害</td><td>长期驻站、学校系统干预</td><td>志愿者无序、短期化</td></tr><tr><td>新冠 2020</td><td>公共卫生</td><td>指导原则+热线+线上扩容</td><td>长期随访不足、医护倦怠</td></tr><tr><td>天津港 2015</td><td>事故灾难</td><td>心理-善后-法律耦合</td><td>责任情境下的复杂哀伤</td></tr><tr><td>9·11 2001</td><td>恐怖/安全</td><td>长程专项（退伍救援）</td><td>政治化与服务碎片化</td></tr><tr><td>东日本 2011</td><td>自然+核</td><td>全国动员、核灾专项</td><td>撤离者代际漂泊创伤</td></tr></tbody></table>
-<table><caption>表7 专家审核识别的体系缺口与优先补充方向</caption><thead><tr><th>维度</th><th>现状与缺口</th><th>优先补充方向</th></tr></thead><tbody><tr><td>培训与胜任力体系</td><td>多依赖临时集训，缺常态化认证与师资梯队</td><td>建立 mhGAP 式分层培训、注册督导与演练制度</td></tr><tr><td>监测信息系统</td><td>重“做了没有”轻“数据资产”</td><td>心理援助登记平台、哨点监测与随访数据库</td></tr><tr><td>儿童青少年专项</td><td>4.3 已述原则，缺发展性路径</td><td>学校 SEL、家庭赋能、游戏/表达性治疗路径</td></tr><tr><td>长期随访与康复</td><td>运动式撤离致未闭合创伤</td><td>慢性 PTSD 社区康复、职业回归与档案接续</td></tr><tr><td>国际体系比较</td><td>案例有参照，缺治理架构对照</td><td>美/日/欧/中 MHPSS 治理与筹资对照表</td></tr><tr><td>卫生经济学证据</td><td>成本效益研究匮乏</td><td>符合国情的成本-效用与预算配置研究</td></tr><tr><td>文化适配本土化</td><td>量表与方案多译自西方</td><td>中文常模、孝道/集体文化干预改造</td></tr><tr><td>特殊情境预案</td><td>四类事件差异已述，缺分灾种手册</td><td>核灾/疫情/恐袭/洪涝的差异预案与禁忌</td></tr></tbody></table></div><div class="related"><h2>相关阅读</h2><div class="related-grid"><a href="../institute/pet-therapy/index.html"><b>宠物疗愈研究进展综述</b><span>2026-08-07 · institute</span></a><a href="../trauma/trauma-grief-culture/index.html"><b>心理创伤与哀伤×传统文化融合研究综述</b><span>2026-07-30 · trauma</span></a><a href="../fear-of-uncertainty/index.html"><b>未知之惧：人类对不确定性恐惧的研究综述</b><span>2026-08-03 · 精选</span></a><a href="../neuro/cn-neuro-assess/index.html"><b>中国神经认知评估与训练研究综述</b><span>2026-07-30 · neuro</span></a></div></div><p class="foot">说明：5 条文献中 0 条已核对正文、5 条仅到摘要级；全部论断均绑定可逐字核对的证据，引用前请核对原文。<br><a class="back" href="../../index.html">← 返回知识库</a> · <a class="back" href="../../../index.html">返回首页</a></p></main></div></body></html>
+<table><caption>表7 专家审核识别的体系缺口与优先补充方向</caption><thead><tr><th>维度</th><th>现状与缺口</th><th>优先补充方向</th></tr></thead><tbody><tr><td>培训与胜任力体系</td><td>多依赖临时集训，缺常态化认证与师资梯队</td><td>建立 mhGAP 式分层培训、注册督导与演练制度</td></tr><tr><td>监测信息系统</td><td>重“做了没有”轻“数据资产”</td><td>心理援助登记平台、哨点监测与随访数据库</td></tr><tr><td>儿童青少年专项</td><td>4.3 已述原则，缺发展性路径</td><td>学校 SEL、家庭赋能、游戏/表达性治疗路径</td></tr><tr><td>长期随访与康复</td><td>运动式撤离致未闭合创伤</td><td>慢性 PTSD 社区康复、职业回归与档案接续</td></tr><tr><td>国际体系比较</td><td>案例有参照，缺治理架构对照</td><td>美/日/欧/中 MHPSS 治理与筹资对照表</td></tr><tr><td>卫生经济学证据</td><td>成本效益研究匮乏</td><td>符合国情的成本-效用与预算配置研究</td></tr><tr><td>文化适配本土化</td><td>量表与方案多译自西方</td><td>中文常模、孝道/集体文化干预改造</td></tr><tr><td>特殊情境预案</td><td>四类事件差异已述，缺分灾种手册</td><td>核灾/疫情/恐袭/洪涝的差异预案与禁忌</td></tr></tbody></table></div><div class="related"><h2>相关阅读</h2><div class="related-grid"><a href="../../institute/pet-therapy/index.html"><b>宠物疗愈研究进展综述</b><span>2026-08-07 · institute</span></a><a href="../../trauma/trauma-grief-culture/index.html"><b>心理创伤与哀伤×传统文化融合研究综述</b><span>2026-07-30 · trauma</span></a><a href="../../fear-of-uncertainty/index.html"><b>未知之惧：人类对不确定性恐惧的研究综述</b><span>2026-08-03 · 精选</span></a><a href="../../neuro/cn-neuro-assess/index.html"><b>中国神经认知评估与训练研究综述</b><span>2026-07-30 · neuro</span></a></div></div><p class="foot">说明：5 条文献中 0 条已核对正文、5 条仅到摘要级；全部论断均绑定可逐字核对的证据，引用前请核对原文。<br><a class="back" href="../../index.html">← 返回知识库</a> · <a class="back" href="../../../index.html">返回首页</a></p></main></div></body></html>

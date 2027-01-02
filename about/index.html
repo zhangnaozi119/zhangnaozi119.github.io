@@ -6,16 +6,16 @@
 html.zn-gate-locked body > *{visibility:hidden!important}
 html.zn-gate-locked #zn-gate{visibility:visible!important}
 #zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
-#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
+#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #002FA7;border-radius:12px;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
+#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#002FA7;text-transform:uppercase;margin-bottom:12px}
 #zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
 #zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
 #zn-gate .zn-row{display:flex;gap:10px}
-#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
-#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
-#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
-#zn-gate button:hover{background:#6f1e2a}
-#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
+#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:10px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
+#zn-gate input:focus{border-color:#002FA7;box-shadow:0 0 0 3px rgba(0,47,167,.12)}
+#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:10px;background:#002FA7;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+#zn-gate button:hover{background:#001B63}
+#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#002FA7}
 #zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
 </style>
 <script id="zn-gate-script">
@@ -126,7 +126,7 @@ window.PAGE_DICT = {
   "s1": "我在做什么",
   "s1_p": "三件事，互相喂养。",
   "a1": "写书",
-  "a1_d": "19 本原创书、33 篇公开综述、3 篇陪伴式精读；从《心理学是一种生活方式》到《回到感觉》，把研究写成可以慢慢读的网页。",
+  "a1_d": "24 本原创书、38 篇公开综述、3 篇陪伴式精读；从《心理学是一种生活方式》到《回到感觉》，把研究写成可以慢慢读的网页。",
   "a2": "做产品",
   "a2_d": "Word 文档自动排版、M5 Air Mouse、应急心理服务平台、儿童乐园：把想法做成真正能用的东西。",
   "a3": "陪孩子",
@@ -134,10 +134,10 @@ window.PAGE_DICT = {
   "s2": "时间线",
   "s2_p": "从写书到做产品，再到把站点收拢成四栏。",
   "tl1_y": "2026 · 书库成形",
-  "tl1_h": "19 本原创书上架",
+  "tl1_h": "24 本原创书上架",
   "tl1_d": "从《心理学是一种生活方式》（28 章）到《回到感觉》（21 章），Kindle 式书架，封面与图表内嵌、可离线阅读。",
   "tl2_y": "2026 · 知识库",
-  "tl2_h": "33 篇公开综述",
+  "tl2_h": "38 篇公开综述",
   "tl2_d": "按创伤、危机、儿童、神经、机构等主题分类，另有 17 篇加密专项；图表、对比表与可核查参考文献。",
   "tl3_y": "2026 · 工具与硬件",
   "tl3_h": "排版工具上线，空中鼠标 v0.2.4",
@@ -178,7 +178,7 @@ window.PAGE_DICT = {
   "s1": "What I do",
   "s1_p": "Three things that feed each other.",
   "a1": "Writing",
-  "a1_d": "19 original books, 33 public reviews, 3 close readings — from “Psychology Is a Way of Life” to “Back to Feeling”, research written as pages you can read slowly.",
+  "a1_d": "24 original books, 38 public reviews, 3 close readings — from “Psychology Is a Way of Life” to “Back to Feeling”, research written as pages you can read slowly.",
   "a2": "Building products",
   "a2_d": "Word Typeset, M5 Air Mouse, the emergency psychology platform and a kids' playground: ideas turned into things that work.",
   "a3": "With my kid",
@@ -186,10 +186,10 @@ window.PAGE_DICT = {
   "s2": "Timeline",
   "s2_p": "From writing books to shipping products, then folding the site into four columns.",
   "tl1_y": "2026 · Library",
-  "tl1_h": "19 original books",
+  "tl1_h": "24 original books",
   "tl1_d": "From “Psychology Is a Way of Life” (28 chapters) to “Back to Feeling” (21 chapters) on a Kindle-style shelf, covers and figures embedded, readable offline.",
   "tl2_y": "2026 · Knowledge base",
-  "tl2_h": "33 public reviews",
+  "tl2_h": "38 public reviews",
   "tl2_d": "Grouped by trauma, crisis, children, neuroscience and institutions, plus 17 private items; figures, comparison tables and verifiable references.",
   "tl3_y": "2026 · Tools & hardware",
   "tl3_h": "Typeset tool shipped, Air Mouse v0.2.4",
@@ -257,7 +257,7 @@ window.PAGE_DICT = {
 <section class="section"><div class="wrap">
   <div class="section-head"><h2 data-i18n="s1">我在做什么</h2><p data-i18n="s1_p">三件事，互相喂养。</p></div>
   <div class="g3">
-    <div class="card"><span class="tag">01</span><h3 style="margin:14px 0 8px" data-i18n="a1">写书</h3><p class="muted" style="font-size:13.5px;margin:0" data-i18n="a1_d">19 本原创书、33 篇公开综述、3 篇陪伴式精读；从《心理学是一种生活方式》到《回到感觉》，把研究写成可以慢慢读的网页。</p></div>
+    <div class="card"><span class="tag">01</span><h3 style="margin:14px 0 8px" data-i18n="a1">写书</h3><p class="muted" style="font-size:13.5px;margin:0" data-i18n="a1_d">24 本原创书、38 篇公开综述、3 篇陪伴式精读；从《心理学是一种生活方式》到《回到感觉》，把研究写成可以慢慢读的网页。</p></div>
     <div class="card"><span class="tag">02</span><h3 style="margin:14px 0 8px" data-i18n="a2">做产品</h3><p class="muted" style="font-size:13.5px;margin:0" data-i18n="a2_d">Word 文档自动排版、M5 Air Mouse、应急心理服务平台、儿童乐园：把想法做成真正能用的东西。</p></div>
     <div class="card"><span class="tag">03</span><h3 style="margin:14px 0 8px" data-i18n="a3">陪孩子</h3><p class="muted" style="font-size:13.5px;margin:0" data-i18n="a3_d">游戏、笑话、听力材料、阅读理解——和孩子一起做的儿童内容，也是最好的产品验证场。</p></div>
   </div>
@@ -266,8 +266,8 @@ window.PAGE_DICT = {
 <section class="section" style="background:var(--paper);border-block:1px solid var(--line)"><div class="wrap">
   <div class="section-head"><h2 data-i18n="s2">时间线</h2><p data-i18n="s2_p">从写书到做产品，再到把站点收拢成四栏。</p></div>
   <div class="timeline">
-    <div class="tl"><div class="yr" data-i18n="tl1_y">2026 · 书库成形</div><h3 data-i18n="tl1_h">19 本原创书上架</h3><p data-i18n="tl1_d">从《心理学是一种生活方式》（28 章）到《回到感觉》（21 章），Kindle 式书架，封面与图表内嵌、可离线阅读。</p></div>
-    <div class="tl"><div class="yr" data-i18n="tl2_y">2026 · 知识库</div><h3 data-i18n="tl2_h">33 篇公开综述</h3><p data-i18n="tl2_d">按创伤、危机、儿童、神经、机构等主题分类，另有 17 篇加密专项；图表、对比表与可核查参考文献。</p></div>
+    <div class="tl"><div class="yr" data-i18n="tl1_y">2026 · 书库成形</div><h3 data-i18n="tl1_h">24 本原创书上架</h3><p data-i18n="tl1_d">从《心理学是一种生活方式》（28 章）到《回到感觉》（21 章），Kindle 式书架，封面与图表内嵌、可离线阅读。</p></div>
+    <div class="tl"><div class="yr" data-i18n="tl2_y">2026 · 知识库</div><h3 data-i18n="tl2_h">38 篇公开综述</h3><p data-i18n="tl2_d">按创伤、危机、儿童、神经、机构等主题分类，另有 17 篇加密专项；图表、对比表与可核查参考文献。</p></div>
     <div class="tl"><div class="yr" data-i18n="tl3_y">2026 · 工具与硬件</div><h3 data-i18n="tl3_h">排版工具上线，空中鼠标 v0.2.4</h3><p data-i18n="tl3_d">Word 文档自动排版在浏览器端完成 8 套模板；M5 Air Mouse 迭代到世界坐标系投影与八向轴校准。</p></div>
     <div class="tl"><div class="yr" data-i18n="tl4_y">2026 · 平台与重构</div><h3 data-i18n="tl4_h">心理援助平台内测，站点收拢为四栏</h3><p data-i18n="tl4_d">应急心理服务平台进入内测；主站从七个入口收拢为知识库、作品、实验室、思考与关于，儿童乐园保留独立入口。</p></div>
     <div class="tl"><div class="yr" data-i18n="tl5_y">现在</div><h3 data-i18n="tl5_h">正在做</h3><p data-i18n="tl5_d">多智能体运维、TTS 音频复刻管线、儿童语文阅读产品，以及把跑通的工具做成可复制的产品。</p></div>

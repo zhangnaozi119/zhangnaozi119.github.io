@@ -1,217 +1,111 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
 <!-- zn-site-gate-v1 -->
-
 <style id="zn-gate-style">
-
 html.zn-gate-locked body > *{visibility:hidden!important}
-
 html.zn-gate-locked #zn-gate{visibility:visible!important}
-
 #zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-
-#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
-
-#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
-
+#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #002FA7;border-radius:12px;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
+#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#002FA7;text-transform:uppercase;margin-bottom:12px}
 #zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
-
 #zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
-
 #zn-gate .zn-row{display:flex;gap:10px}
-
-#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
-
-#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
-
-#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
-
-#zn-gate button:hover{background:#6f1e2a}
-
-#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
-
+#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:10px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
+#zn-gate input:focus{border-color:#002FA7;box-shadow:0 0 0 3px rgba(0,47,167,.12)}
+#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:10px;background:#002FA7;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+#zn-gate button:hover{background:#001B63}
+#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#002FA7}
 #zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
-
 </style>
-
 <script id="zn-gate-script">
-
 (function(){
-
   var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
-
     0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-
     0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-
     0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-
     0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-
     0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-
     0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-
     0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-
     0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-
   ];
-
   function rotr(x,y){return (x>>>y)|(x<<(32-y));}
-
   function sha256s(s){
-
     var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
-
     var bytes=[],i,c,n=s.length;
-
     for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
-
     bytes.push(128);
-
     while(bytes.length%64!==56)bytes.push(0);
-
     bytes.push(0,0,0,0,0,0,0,n*8);
-
     for(var p=0;p<bytes.length;p+=64){
-
       var w=[];
-
       for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
-
       for(i=16;i<64;i++){
-
         var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
-
         var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
-
         w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
-
       }
-
       var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
-
       for(i=0;i<64;i++){
-
         var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
-
         var ch=(E&F)^(~E&G);
-
         var t1=(H+S1+ch+K[i]+w[i])>>>0;
-
         var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
-
         var maj=(A&B)^(A&C)^(B&C);
-
         var t2=(S0+maj)>>>0;
-
         H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
-
       }
-
       h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
-
       h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
-
     }
-
     var out='';
-
     for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
-
     return out;
-
   }
-
   function store(){
-
     try{return window.localStorage;}catch(e){}
-
     try{return window.sessionStorage;}catch(e){}
-
     return null;
-
   }
-
   var st=store();
-
   var forced=/[?&]lock=1(?:&|$)/.test(location.search);
-
   if(!forced && st && st.getItem(KEY)===PASS)return;
-
   var root=document.documentElement;
-
   root.classList.add('zn-gate-locked');
-
   function unlock(){
-
     if(st){try{st.setItem(KEY,PASS);}catch(e){}}
-
     root.classList.remove('zn-gate-locked');
-
     var g=document.getElementById('zn-gate');
-
     if(g)g.parentNode.removeChild(g);
-
   }
-
   function mount(){
-
     if(document.getElementById('zn-gate'))return;
-
     var g=document.createElement('div');
-
     g.id='zn-gate';
-
     g.innerHTML='<div class="zn-card">'+
-
       '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
-
       '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
-
       '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
-
       '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
-
       '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
-
       '<button type="submit">\u8fdb\u5165</button></form>'+
-
       '<div class="zn-msg" id="zn-gate-msg"></div>'+
-
       '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
-
       '</div>';
-
     (document.body||document.documentElement).appendChild(g);
-
     var form=document.getElementById('zn-gate-form');
-
     var inp=document.getElementById('zn-gate-input');
-
     var msg=document.getElementById('zn-gate-msg');
-
     form.addEventListener('submit',function(ev){
-
       ev.preventDefault();
-
       if(sha256s(inp.value)===PASS){unlock();}
-
       else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
-
     });
-
     try{inp.focus();}catch(e){}
-
   }
-
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
-
   else mount();
-
 })();
-
 </script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>宠物疗愈研究进展综述 · 知识库 · 长脑子</title>
@@ -481,4 +375,4 @@ th{background:#F2F5FA;color:var(--blue);font-weight:700}tbody tr:nth-child(even)
 <li><b>问题清单</b>：P0 0 项、P1 0 项、P2 0 项；质控结论：建议定稿。</li>
 <li><b>审阅方式</b>：批量结构化升级 · 同一智能体自审（self）；渲染实测：桌面 1280、移动 375、打印 A4 三档通过。</li>
 </ul></div>
-<h2 id="claims">论断与来源</h2><div class="table-wrap"><table class="claims"><caption>论断与来源：编号与正文 [C] 标记双向对应；“证据”列为 evidence.json 行号，对应文末文献</caption><thead><tr><th style="width:62px">编号</th><th>论断</th><th style="width:86px">证据类型</th><th style="width:110px">文献</th></tr></thead><tbody><tr id="c-C1"><td class="cid">C1</td><td>As a common underlying mechanism, the activation of the oxytocin system does not only provide an explanation, but also allows an integrative view of the different effects of HAI.</td><td>直接支持</td><td><a href="#r-R1">R1</a></td></tr><tr id="c-C2"><td class="cid">C2</td><td>Moreover, when we restricted the analyses to studies evaluating cardiovascular mortality, dog ownership conferred a 31% risk reduction for cardiovascular death (relative risk, 0.69; 95% CI, 0.67-0.71; I 2 , 5.1%).</td><td>直接支持</td><td><a href="#r-R2">R2</a></td></tr><tr id="c-C3"><td class="cid">C3</td><td>Further, nasally administered oxytocin increased gazing behavior in dogs, which in turn increased urinary oxytocin concentrations in owners.</td><td>直接支持</td><td><a href="#r-R3">R3</a></td></tr><tr id="c-C4"><td class="cid">C4</td><td>Conclusions Results demonstrate the feasibility and potential efficacy of a new classroom-based Animal-Assisted Activities model, which may provide a relatively simple and cost-effective means of helping educators and families to improve the social functioning of children with ASD.</td><td>直接支持</td><td><a href="#r-R4">R4</a></td></tr><tr id="c-C5"><td class="cid">C5</td><td>No significant effects were found for positive symptoms (SMD = -0.68, 95 % CI: -1.68, 0.32; I 2 = 83.8 %; n = 6) or general symptoms (SMD = -0.08, 95 % CI: -0.86, 0.69; I 2 = 72.5 %; n = 4).</td><td>直接支持</td><td><a href="#r-R5">R5</a></td></tr><tr id="c-C6"><td class="cid">C6</td><td>For many years, they have been a subject of interest in the international scientific community and are at the center of an important discussion regarding their effectiveness and the most appropriate practices for their realization.</td><td>直接支持</td><td><a href="#r-R6">R6</a></td></tr><tr id="c-C7"><td class="cid">C7</td><td>In addition, a sub-analysis based on dog-assisted therapy (g= -0.65; 95%CI -1.21 to -0.08; p = 0.025), a specific type of AAT, showed a modest effect on reducing depressive symptoms.</td><td>直接支持</td><td><a href="#r-R7">R7</a></td></tr><tr id="c-C8"><td class="cid">C8</td><td>Getting a service dog lowered PTSD symptoms between -0.43 and -1.10 and depression with medium effect size of -0.74.</td><td>直接支持</td><td><a href="#r-R8">R8</a></td></tr><tr id="c-C9"><td class="cid">C9</td><td>This meta-analysis shows that AAT can effectively reduce BPSD in patients with dementia.</td><td>直接支持</td><td><a href="#r-R9">R9</a></td></tr><tr id="c-C10"><td class="cid">C10</td><td>The meta-analysis showed that the effect sizes of the AAT group were -1.310 (95% CI [-1.900, -.721]).</td><td>直接支持</td><td><a href="#r-R10">R10</a></td></tr></tbody></table></div><div class="refs"><h2 id="refs">参考文献</h2><p id="r-R1"><span class="rid">R1</span>Beetz Andrea, Uvnäs-Moberg Kerstin, Julius Henri, Kotrschal Kurt. <i>Psychosocial and Psychophysiological Effects of Human-Animal Interactions: The Possible Role of Oxytocin</i>. Frontiers in Psychology 3. <a href="https://doi.org/10.3389/fpsyg.2012.00234">doi:10.3389/fpsyg.2012.00234</a> <a href="https://pubmed.ncbi.nlm.nih.gov/22866043/">PMID 22866043</a>　<span class="acc">摘要</span></p><p id="r-R2"><span class="rid">R2</span>Kramer. <i>Dog Ownership and Survival: A Systematic Review and Meta-Analysis.</i>. . <a href="https://doi.org/10.1161/CIRCOUTCOMES.119.005554">doi:10.1161/CIRCOUTCOMES.119.005554</a> <a href="https://pubmed.ncbi.nlm.nih.gov/31592726/">PMID 31592726</a>　<span class="acc">摘要</span></p><p id="r-R3"><span class="rid">R3</span>Nagasawa. <i>Social evolution. Oxytocin-gaze positive loop and the coevolution of human-dog bonds.</i>. . <a href="https://doi.org/10.1126/science.1261022">doi:10.1126/science.1261022</a> <a href="https://pubmed.ncbi.nlm.nih.gov/25883356/">PMID 25883356</a>　<span class="acc">摘要</span></p><p id="r-R4"><span class="rid">R4</span>O&#x27;Haire. <i>Effects of classroom animal-assisted activities on social functioning in children with autism spectrum disorder.</i>. . <a href="https://doi.org/10.1089/acm.2013.0165">doi:10.1089/acm.2013.0165</a> <a href="https://pubmed.ncbi.nlm.nih.gov/24156772/">PMID 24156772</a>　<span class="acc">摘要</span></p><p id="r-R5"><span class="rid">R5</span>Peraile-Huerta. <i>Animal-assisted therapy in patients with psychotic disorders: A systematic review and meta-analysis.</i>. . <a href="https://doi.org/10.1016/j.ctim.2026.103322">doi:10.1016/j.ctim.2026.103322</a> <a href="https://pubmed.ncbi.nlm.nih.gov/41534566/">PMID 41534566</a>　<span class="acc">摘要</span></p><p id="r-R6"><span class="rid">R6</span>Santaniello Antonio, Dicé Francesca, Claudia Carratú Roberta, Amato Alessia, Fioretti Alessandro, Menna Lucia Francesca. <i>Methodological and Terminological Issues in Animal-Assisted Interventions: An Umbrella Review of Systematic Reviews</i>. Animals 10(5):759. <a href="https://doi.org/10.3390/ani10050759">doi:10.3390/ani10050759</a> <a href="https://pubmed.ncbi.nlm.nih.gov/32349351/">PMID 32349351</a>　<span class="acc">摘要</span></p><p id="r-R7"><span class="rid">R7</span>Villarreal-Zegarra. <i>Effectiveness of animal-assisted therapy and pet-robot interventions in reducing depressive symptoms among older adults: A systematic review and meta-analysis.</i>. . <a href="https://doi.org/10.1016/j.ctim.2024.103023">doi:10.1016/j.ctim.2024.103023</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38232905/">PMID 38232905</a>　<span class="acc">摘要</span></p><p id="r-R8"><span class="rid">R8</span>Hediger Karin, Wagner Julia, Künzi Pascale, Haefeli Anna, Theis Felicitas, Grob Carmina 等. <i>Effectiveness of animal-assisted interventions for children and adults with post-traumatic stress disorder symptoms: a systematic review and meta-analysis</i>. European Journal of Psychotraumatology 12(1). <a href="https://doi.org/10.1080/20008198.2021.1879713">doi:10.1080/20008198.2021.1879713</a> <a href="https://pubmed.ncbi.nlm.nih.gov/34377357/">PMID 34377357</a>　<span class="acc">摘要</span></p><p id="r-R9"><span class="rid">R9</span>Chen. <i>Effects of animal-assisted therapy on patients with dementia: A systematic review and meta-analysis of randomized controlled trials.</i>. . <a href="https://doi.org/10.1016/j.psychres.2022.114619">doi:10.1016/j.psychres.2022.114619</a> <a href="https://pubmed.ncbi.nlm.nih.gov/35623240/">PMID 35623240</a>　<span class="acc">摘要</span></p><p id="r-R10"><span class="rid">R10</span>Chang. <i>Animal-Assisted Therapy as an Intervention for Older Adults: A Systematic Review and Meta-Analysis to Guide Evidence-Based Practice.</i>. . <a href="https://doi.org/10.1111/wvn.12484">doi:10.1111/wvn.12484</a> <a href="https://pubmed.ncbi.nlm.nih.gov/33277977/">PMID 33277977</a>　<span class="acc">摘要</span></p></div><h2 id="legacy">原版资料附录（升级前）</h2><p class="legacy-note">以下内容完整保留自升级前页面，供回溯查阅；未纳入 v2.0 逐句证据台账，不作为新增论断的依据。</p><div class="legacy"></div><div class="related"><h2>相关阅读</h2><div class="related-grid"><a href="../institute/pet-therapy/index.html"><b>宠物疗愈研究进展综述</b><span>2026-08-07 · institute</span></a><a href="../trauma/trauma-grief-culture/index.html"><b>心理创伤与哀伤×传统文化融合研究综述</b><span>2026-07-30 · trauma</span></a><a href="../fear-of-uncertainty/index.html"><b>未知之惧：人类对不确定性恐惧的研究综述</b><span>2026-08-03 · 精选</span></a><a href="../neuro/cn-neuro-assess/index.html"><b>中国神经认知评估与训练研究综述</b><span>2026-07-30 · neuro</span></a></div></div><p class="foot">说明：10 条文献中 0 条已核对正文、10 条仅到摘要级；全部论断均绑定可逐字核对的证据，引用前请核对原文。<br><a class="back" href="../../index.html">← 返回知识库</a> · <a class="back" href="../../../index.html">返回首页</a></p></main></div></body></html>
+<h2 id="claims">论断与来源</h2><div class="table-wrap"><table class="claims"><caption>论断与来源：编号与正文 [C] 标记双向对应；“证据”列为 evidence.json 行号，对应文末文献</caption><thead><tr><th style="width:62px">编号</th><th>论断</th><th style="width:86px">证据类型</th><th style="width:110px">文献</th></tr></thead><tbody><tr id="c-C1"><td class="cid">C1</td><td>As a common underlying mechanism, the activation of the oxytocin system does not only provide an explanation, but also allows an integrative view of the different effects of HAI.</td><td>直接支持</td><td><a href="#r-R1">R1</a></td></tr><tr id="c-C2"><td class="cid">C2</td><td>Moreover, when we restricted the analyses to studies evaluating cardiovascular mortality, dog ownership conferred a 31% risk reduction for cardiovascular death (relative risk, 0.69; 95% CI, 0.67-0.71; I 2 , 5.1%).</td><td>直接支持</td><td><a href="#r-R2">R2</a></td></tr><tr id="c-C3"><td class="cid">C3</td><td>Further, nasally administered oxytocin increased gazing behavior in dogs, which in turn increased urinary oxytocin concentrations in owners.</td><td>直接支持</td><td><a href="#r-R3">R3</a></td></tr><tr id="c-C4"><td class="cid">C4</td><td>Conclusions Results demonstrate the feasibility and potential efficacy of a new classroom-based Animal-Assisted Activities model, which may provide a relatively simple and cost-effective means of helping educators and families to improve the social functioning of children with ASD.</td><td>直接支持</td><td><a href="#r-R4">R4</a></td></tr><tr id="c-C5"><td class="cid">C5</td><td>No significant effects were found for positive symptoms (SMD = -0.68, 95 % CI: -1.68, 0.32; I 2 = 83.8 %; n = 6) or general symptoms (SMD = -0.08, 95 % CI: -0.86, 0.69; I 2 = 72.5 %; n = 4).</td><td>直接支持</td><td><a href="#r-R5">R5</a></td></tr><tr id="c-C6"><td class="cid">C6</td><td>For many years, they have been a subject of interest in the international scientific community and are at the center of an important discussion regarding their effectiveness and the most appropriate practices for their realization.</td><td>直接支持</td><td><a href="#r-R6">R6</a></td></tr><tr id="c-C7"><td class="cid">C7</td><td>In addition, a sub-analysis based on dog-assisted therapy (g= -0.65; 95%CI -1.21 to -0.08; p = 0.025), a specific type of AAT, showed a modest effect on reducing depressive symptoms.</td><td>直接支持</td><td><a href="#r-R7">R7</a></td></tr><tr id="c-C8"><td class="cid">C8</td><td>Getting a service dog lowered PTSD symptoms between -0.43 and -1.10 and depression with medium effect size of -0.74.</td><td>直接支持</td><td><a href="#r-R8">R8</a></td></tr><tr id="c-C9"><td class="cid">C9</td><td>This meta-analysis shows that AAT can effectively reduce BPSD in patients with dementia.</td><td>直接支持</td><td><a href="#r-R9">R9</a></td></tr><tr id="c-C10"><td class="cid">C10</td><td>The meta-analysis showed that the effect sizes of the AAT group were -1.310 (95% CI [-1.900, -.721]).</td><td>直接支持</td><td><a href="#r-R10">R10</a></td></tr></tbody></table></div><div class="refs"><h2 id="refs">参考文献</h2><p id="r-R1"><span class="rid">R1</span>Beetz Andrea, Uvnäs-Moberg Kerstin, Julius Henri, Kotrschal Kurt. <i>Psychosocial and Psychophysiological Effects of Human-Animal Interactions: The Possible Role of Oxytocin</i>. Frontiers in Psychology 3. <a href="https://doi.org/10.3389/fpsyg.2012.00234">doi:10.3389/fpsyg.2012.00234</a> <a href="https://pubmed.ncbi.nlm.nih.gov/22866043/">PMID 22866043</a>　<span class="acc">摘要</span></p><p id="r-R2"><span class="rid">R2</span>Kramer. <i>Dog Ownership and Survival: A Systematic Review and Meta-Analysis.</i>. . <a href="https://doi.org/10.1161/CIRCOUTCOMES.119.005554">doi:10.1161/CIRCOUTCOMES.119.005554</a> <a href="https://pubmed.ncbi.nlm.nih.gov/31592726/">PMID 31592726</a>　<span class="acc">摘要</span></p><p id="r-R3"><span class="rid">R3</span>Nagasawa. <i>Social evolution. Oxytocin-gaze positive loop and the coevolution of human-dog bonds.</i>. . <a href="https://doi.org/10.1126/science.1261022">doi:10.1126/science.1261022</a> <a href="https://pubmed.ncbi.nlm.nih.gov/25883356/">PMID 25883356</a>　<span class="acc">摘要</span></p><p id="r-R4"><span class="rid">R4</span>O&#x27;Haire. <i>Effects of classroom animal-assisted activities on social functioning in children with autism spectrum disorder.</i>. . <a href="https://doi.org/10.1089/acm.2013.0165">doi:10.1089/acm.2013.0165</a> <a href="https://pubmed.ncbi.nlm.nih.gov/24156772/">PMID 24156772</a>　<span class="acc">摘要</span></p><p id="r-R5"><span class="rid">R5</span>Peraile-Huerta. <i>Animal-assisted therapy in patients with psychotic disorders: A systematic review and meta-analysis.</i>. . <a href="https://doi.org/10.1016/j.ctim.2026.103322">doi:10.1016/j.ctim.2026.103322</a> <a href="https://pubmed.ncbi.nlm.nih.gov/41534566/">PMID 41534566</a>　<span class="acc">摘要</span></p><p id="r-R6"><span class="rid">R6</span>Santaniello Antonio, Dicé Francesca, Claudia Carratú Roberta, Amato Alessia, Fioretti Alessandro, Menna Lucia Francesca. <i>Methodological and Terminological Issues in Animal-Assisted Interventions: An Umbrella Review of Systematic Reviews</i>. Animals 10(5):759. <a href="https://doi.org/10.3390/ani10050759">doi:10.3390/ani10050759</a> <a href="https://pubmed.ncbi.nlm.nih.gov/32349351/">PMID 32349351</a>　<span class="acc">摘要</span></p><p id="r-R7"><span class="rid">R7</span>Villarreal-Zegarra. <i>Effectiveness of animal-assisted therapy and pet-robot interventions in reducing depressive symptoms among older adults: A systematic review and meta-analysis.</i>. . <a href="https://doi.org/10.1016/j.ctim.2024.103023">doi:10.1016/j.ctim.2024.103023</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38232905/">PMID 38232905</a>　<span class="acc">摘要</span></p><p id="r-R8"><span class="rid">R8</span>Hediger Karin, Wagner Julia, Künzi Pascale, Haefeli Anna, Theis Felicitas, Grob Carmina 等. <i>Effectiveness of animal-assisted interventions for children and adults with post-traumatic stress disorder symptoms: a systematic review and meta-analysis</i>. European Journal of Psychotraumatology 12(1). <a href="https://doi.org/10.1080/20008198.2021.1879713">doi:10.1080/20008198.2021.1879713</a> <a href="https://pubmed.ncbi.nlm.nih.gov/34377357/">PMID 34377357</a>　<span class="acc">摘要</span></p><p id="r-R9"><span class="rid">R9</span>Chen. <i>Effects of animal-assisted therapy on patients with dementia: A systematic review and meta-analysis of randomized controlled trials.</i>. . <a href="https://doi.org/10.1016/j.psychres.2022.114619">doi:10.1016/j.psychres.2022.114619</a> <a href="https://pubmed.ncbi.nlm.nih.gov/35623240/">PMID 35623240</a>　<span class="acc">摘要</span></p><p id="r-R10"><span class="rid">R10</span>Chang. <i>Animal-Assisted Therapy as an Intervention for Older Adults: A Systematic Review and Meta-Analysis to Guide Evidence-Based Practice.</i>. . <a href="https://doi.org/10.1111/wvn.12484">doi:10.1111/wvn.12484</a> <a href="https://pubmed.ncbi.nlm.nih.gov/33277977/">PMID 33277977</a>　<span class="acc">摘要</span></p></div><h2 id="legacy">原版资料附录（升级前）</h2><p class="legacy-note">以下内容完整保留自升级前页面，供回溯查阅；未纳入 v2.0 逐句证据台账，不作为新增论断的依据。</p><div class="legacy"></div><div class="related"><h2>相关阅读</h2><div class="related-grid"><a href="../../institute/pet-therapy/index.html"><b>宠物疗愈研究进展综述</b><span>2026-08-07 · institute</span></a><a href="../../trauma/trauma-grief-culture/index.html"><b>心理创伤与哀伤×传统文化融合研究综述</b><span>2026-07-30 · trauma</span></a><a href="../../fear-of-uncertainty/index.html"><b>未知之惧：人类对不确定性恐惧的研究综述</b><span>2026-08-03 · 精选</span></a><a href="../../neuro/cn-neuro-assess/index.html"><b>中国神经认知评估与训练研究综述</b><span>2026-07-30 · neuro</span></a></div></div><p class="foot">说明：10 条文献中 0 条已核对正文、10 条仅到摘要级；全部论断均绑定可逐字核对的证据，引用前请核对原文。<br><a class="back" href="../../index.html">← 返回知识库</a> · <a class="back" href="../../../index.html">返回首页</a></p></main></div></body></html>

@@ -1,217 +1,111 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
 <!-- zn-site-gate-v1 -->
-
 <style id="zn-gate-style">
-
 html.zn-gate-locked body > *{visibility:hidden!important}
-
 html.zn-gate-locked #zn-gate{visibility:visible!important}
-
 #zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-
-#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
-
-#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
-
+#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #002FA7;border-radius:12px;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
+#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#002FA7;text-transform:uppercase;margin-bottom:12px}
 #zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
-
 #zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
-
 #zn-gate .zn-row{display:flex;gap:10px}
-
-#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
-
-#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
-
-#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
-
-#zn-gate button:hover{background:#6f1e2a}
-
-#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
-
+#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:10px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
+#zn-gate input:focus{border-color:#002FA7;box-shadow:0 0 0 3px rgba(0,47,167,.12)}
+#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:10px;background:#002FA7;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+#zn-gate button:hover{background:#001B63}
+#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#002FA7}
 #zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
-
 </style>
-
 <script id="zn-gate-script">
-
 (function(){
-
   var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
-
     0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-
     0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-
     0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-
     0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-
     0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-
     0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-
     0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-
     0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-
   ];
-
   function rotr(x,y){return (x>>>y)|(x<<(32-y));}
-
   function sha256s(s){
-
     var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
-
     var bytes=[],i,c,n=s.length;
-
     for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
-
     bytes.push(128);
-
     while(bytes.length%64!==56)bytes.push(0);
-
     bytes.push(0,0,0,0,0,0,0,n*8);
-
     for(var p=0;p<bytes.length;p+=64){
-
       var w=[];
-
       for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
-
       for(i=16;i<64;i++){
-
         var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
-
         var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
-
         w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
-
       }
-
       var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
-
       for(i=0;i<64;i++){
-
         var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
-
         var ch=(E&F)^(~E&G);
-
         var t1=(H+S1+ch+K[i]+w[i])>>>0;
-
         var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
-
         var maj=(A&B)^(A&C)^(B&C);
-
         var t2=(S0+maj)>>>0;
-
         H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
-
       }
-
       h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
-
       h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
-
     }
-
     var out='';
-
     for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
-
     return out;
-
   }
-
   function store(){
-
     try{return window.localStorage;}catch(e){}
-
     try{return window.sessionStorage;}catch(e){}
-
     return null;
-
   }
-
   var st=store();
-
   var forced=/[?&]lock=1(?:&|$)/.test(location.search);
-
   if(!forced && st && st.getItem(KEY)===PASS)return;
-
   var root=document.documentElement;
-
   root.classList.add('zn-gate-locked');
-
   function unlock(){
-
     if(st){try{st.setItem(KEY,PASS);}catch(e){}}
-
     root.classList.remove('zn-gate-locked');
-
     var g=document.getElementById('zn-gate');
-
     if(g)g.parentNode.removeChild(g);
-
   }
-
   function mount(){
-
     if(document.getElementById('zn-gate'))return;
-
     var g=document.createElement('div');
-
     g.id='zn-gate';
-
     g.innerHTML='<div class="zn-card">'+
-
       '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
-
       '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
-
       '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
-
       '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
-
       '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
-
       '<button type="submit">\u8fdb\u5165</button></form>'+
-
       '<div class="zn-msg" id="zn-gate-msg"></div>'+
-
       '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
-
       '</div>';
-
     (document.body||document.documentElement).appendChild(g);
-
     var form=document.getElementById('zn-gate-form');
-
     var inp=document.getElementById('zn-gate-input');
-
     var msg=document.getElementById('zn-gate-msg');
-
     form.addEventListener('submit',function(ev){
-
       ev.preventDefault();
-
       if(sha256s(inp.value)===PASS){unlock();}
-
       else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
-
     });
-
     try{inp.focus();}catch(e){}
-
   }
-
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
-
   else mount();
-
 })();
-
 </script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>民族的、文化的、非物质文化遗产的疗愈形式与内容 · 知识库 · 长脑子</title>
@@ -495,4 +389,4 @@ th{background:#F2F5FA;color:var(--blue);font-weight:700}tbody tr:nth-child(even)
 <table><thead><tr><th>优先级</th><th>议题</th><th>推荐设计</th><th>关键问题</th></tr></thead><tbody><tr><td>高</td><td>文化等值性测量工具</td><td>多群组验证性因子分析 + 地方痛苦习语访谈</td><td>量表分数变化是否对应本地人理解的"好起来"</td></tr><tr><td>高</td><td>主动对照与成分拆解</td><td>形式相同/意义不同 vs 意义相同/形式不同</td><td>四元耦合中哪一成分承担主要效应</td></tr><tr><td>高</td><td>长期随访与阴性登记</td><td>前瞻队列 + 预注册 + 不良事件登记</td><td>6–12 个月功能与社会资本是否维持</td></tr><tr><td>中</td><td>仪式作为"事件性容器"</td><td>灾后自然实验 + 匹配对照</td><td>仪式恢复时点是否预测社群恢复轨迹</td></tr><tr><td>中</td><td>双师模式成本效果</td><td>阶梯楔形整群随机 + 成本测算</td><td>传承人参与是否提升留存与安全性</td></tr><tr><td>中</td><td>数字化与非现场参与</td><td>线上/线下对照</td><td>线上集体欢腾能否替代共在[14]</td></tr><tr><td>低</td><td>传承人认证与知识产权</td><td>政策文本比较 + 案例研究</td><td>如何避免"速成认证"反噬</td></tr></tbody></table>
 <table><thead><tr><th>元素</th><th>文化层级</th><th>主导机制</th><th>证据等级</th><th>适用层级</th><th>主要风险</th><th>代表文献</th></tr></thead><tbody><tr><td>萨满 lʊs 仪式/虚病</td><td>民族·民间信仰</td><td>归因外化、控制感重建</td><td>B（民族志）</td><td>L1–L2</td><td>延迟就医、解释权垄断</td><td>[68][69]</td></tr><tr><td>傩戏/仪式剧</td><td>地域·信仰·表演</td><td>角色外化、叙事命名、收束</td><td>B-/C</td><td>L1–L2</td><td>去语境化、表演化</td><td>[70][71][72]</td></tr><tr><td>安代舞</td><td>民族·非遗·乐舞</td><td>动作补缺、集体共振、宣泄</td><td>C+/B-</td><td>L1–L2</td><td>自选择偏倚、过度宣称</td><td>[73][74][75]</td></tr><tr><td>侗族大歌</td><td>民族·非遗·合唱</td><td>多声同步、皮质醇调节</td><td>B（准实验）</td><td>L1–L2</td><td>课程化后意义抽空</td><td>[76]</td></tr><tr><td>民族声景</td><td>地域·音乐</td><td>节律夹带、文化熟悉感</td><td>C</td><td>L1</td><td>项目报告缺乏对照</td><td>[77][78]</td></tr><tr><td>茶道/茶艺</td><td>雅文化·日常</td><td>注意聚焦、仪式感、社交</td><td>C+/B-</td><td>L1–L2</td><td>样本小、无对照</td><td>[79][80][81][82]</td></tr><tr><td>书法</td><td>雅文化·视觉艺术</td><td>心流、正念、反刍下降</td><td>B+/B</td><td>L1–L3</td><td>主动对照与随访不足</td><td>[83][84][85][86][87]</td></tr><tr><td>坛城/施身法</td><td>宗教·意象修习</td><td>自我慈悲、不确定性耐受</td><td>B</td><td>L2–L3</td><td>世俗化剥离、灵性 bypass</td><td>[88][89][90]</td></tr><tr><td>节气/情志养生</td><td>中医·时间化</td><td>顺时调摄、身体技术</td><td>C</td><td>L1</td><td>类比替代实证</td><td>[91][92][93][94]</td></tr><tr><td>手工艺/刺绣</td><td>民间技艺·生活</td><td>心流、可携带成果、身份</td><td>B/B-</td><td>L1–L2</td><td>计件化、价值榨取</td><td>[95][96]</td></tr><tr><td>笑疗法/相声</td><td>曲艺·生理</td><td>内啡肽、呼吸、群体同步</td><td>B+（生理）/C（内容）</td><td>L1–L2</td><td>技术化笑与文化脱节</td><td>[97][98][99][15][111]</td></tr><tr><td>汉服圈层</td><td>青年·服饰</td><td>可见归属、身份锚点</td><td>B-/C+</td><td>L1</td><td>正统性审查、排他</td><td>[100][101][102][104][105]</td></tr><tr><td>二次元/ACG</td><td>青年·数字</td><td>心理安全、社会资本；亦致回避</td><td>B/C+ 双向</td><td>L1（限条件）</td><td>网络欺凌、自伤正常化、成瘾</td><td>[106][107][108][109][110]</td></tr><tr><td>剧本杀</td><td>青年·角色扮演</td><td>叙事重构、共同经历</td><td>C</td><td>L1（需边界）</td><td>情绪打开未收束</td><td>[111][112]</td></tr><tr><td>数字祈福/线上祭扫</td><td>数字·仪式微型化</td><td>注意聚焦、最低连续性</td><td>C（推论）</td><td>L1</td><td>替代线下、加固回避</td><td>本文推论</td></tr><tr><td>动物陪伴/AAT</td><td>生活·伴侣动物</td><td>非评判在场、动机激发</td><td>B-/C</td><td>L1–L2</td><td>安全、福利、过度承诺</td><td>[113][114][115]</td></tr><tr><td>传统戏曲（痴呆）</td><td>曲艺·音乐</td><td>熟悉旋律、结构化团体</td><td>B（小样本对照）</td><td>L2–L3</td><td>样本小、需偏好匹配</td><td>[116]</td></tr></tbody></table>
 <table><thead><tr><th>民族</th><th>生态/生计</th><th>核心疗愈形式</th><th>病因/失衡模型</th><th>带领者</th><th>主要机制落点</th><th>证据等级</th><th>转化要点</th></tr></thead><tbody><tr><td>藏族</td><td>高原牧农</td><td>藏医禅修、观想、tonglen</td><td>隆/赤巴/培根三因失衡</td><td>喇嘛、藏医</td><td>内感受+意义+认同连续</td><td>C（试点/RCT 雏形）</td><td>保留宇宙观框架，勿抽成通用正念</td></tr><tr><td>彝族</td><td>山地农耕</td><td>毕摩仪式、火把节祭经</td><td>鬼神侵扰、祖先失安</td><td>毕摩</td><td>外化归责+集体宣泄+认知重评</td><td>B/C（民族志）</td><td>借鉴"外化—重构—社区见证"三段结构</td></tr><tr><td>纳西族</td><td>高原河谷</td><td>东巴仪轨、象形文书</td><td>人与自然关系失和</td><td>东巴</td><td>叙事重构+认同连续</td><td>B/C（理论+民族志）</td><td>警惕文字可复制导致的去语境化</td></tr><tr><td>蒙古族</td><td>草原游牧</td><td>长调、安代舞、蒙医灸疗、MMBIT</td><td>气血失衡、心身互动</td><td>歌手、蒙医</td><td>呼吸夹带+社会资本+群体叙事</td><td>B/C（预初+横断面）</td><td>MMBIT 不得替代常规肿瘤治疗</td></tr><tr><td>哈萨克族</td><td>草原游牧</td><td>kui、aitys、tartys</td><td>"状态"（küi）失衡</td><td>阿肯、巴克斯</td><td>公众见证表达+情绪外化</td><td>C（民族志）</td><td>把"被见证的精准表达"设计进团体</td></tr><tr><td>维吾尔族</td><td>绿洲丝路</td><td>十二木卡姆、麦西来甫、hälqä-sohbät</td><td>四体液气质失衡</td><td>木卡姆艺人、苏菲</td><td>节律夹带+内啡肽+改变状态</td><td>B/C（民族志）</td><td>承认"有效成分"因立场而异</td></tr><tr><td>回族</td><td>西北绿洲/农耕</td><td>花儿、伊斯兰礼拜</td><td>气质/信仰—行为失谐</td><td>歌师、阿訇</td><td>情绪外化+掌控感+跨群体联结</td><td>C（理论+民族志）</td><td>信仰整合须由共同体定义边界</td></tr><tr><td>壮族</td><td>稻作丘陵</td><td>歌圩、三月三、抛绣球</td><td>气血/火路不畅、情志郁结</td><td>歌师、众人</td><td>情绪表达+社会支持+节律</td><td>C（民俗医学）</td><td>制度化低门槛表达场域</td></tr><tr><td>苗族</td><td>山地稻作</td><td>芦笙场、鼓藏节、祭祀芦笙舞</td><td>祖先/自然精灵关系</td><td>芦笙师、鼓藏头</td><td>群体同步+跨族群关系重构</td><td>B/C（民族志）</td><td>从"情感同步"升级为"关系重构"</td></tr><tr><td>侗族</td><td>山地稻作</td><td>侗族大歌（无指挥复声）</td><td>群体和谐失序</td><td>歌班</td><td>内部协商式同步+社会联结</td><td>B（准实验+追踪）</td><td>同步须由群体生成，非外部节拍器</td></tr><tr><td>土家族</td><td>武陵山地</td><td>摆手舞、毛古斯、梯玛歌</td><td>祖先/土王未安、恐惧</td><td>梯玛、舞众</td><td>本体锚定+催眠动力学+宣泄</td><td>B/C（国际框架+准实验）</td><td>可迁移到学校体育课而保留节律</td></tr><tr><td>傣族</td><td>河谷平坝</td><td>南传禅修、傣医四塔</td><td>四塔偏盛偏衰</td><td>比丘、傣医</td><td>呼吸+慈心+解释重构</td><td>B/C（N=1322 相关研究）</td><td>成瘾阶段需转介意志/行为干预</td></tr><tr><td>布农族（中国台湾地区高山族）</td><td>山田/狩猎</td><td>pasibutbut 八部合音</td><td>天神—农事秩序</td><td>祭司、成年男子</td><td>纯节律夹带+泛音+集体意图</td><td>C（民族音乐学）</td><td>无语义样本，适合机制分离实验</td></tr></tbody></table>
-<table><thead><tr><th>表面同形</th><th>民族 A 的落点</th><th>民族 B 的落点</th><th>差异来源</th><th>实践含义</th></tr></thead><tbody><tr><td>冥想/禅修</td><td>藏传：高唤醒、相位警觉、观想本尊</td><td>南传：放松反应、持续警觉、呼吸系</td><td>象征系统的情绪赋值不同[135]</td><td>不可合并为"东方冥想"单一变量</td></tr><tr><td>围圈共舞</td><td>蒙古安代：草原分散居住的"补缺"</td><td>维吾尔麦西来甫：绿洲社区的公共节庆</td><td>聚居密度与社交稀缺性不同</td><td>同一空间形式的疗愈功能由生态决定</td></tr><tr><td>歌唱疗愈</td><td>蒙古长调：拖腔延长调息，缓解焦虑</td><td>哈萨克 aitys：竞争对唱，公众见证宣泄</td><td>"声音—语言"权重不同</td><td>前者重呼吸，后者重语义与见证</td></tr><tr><td>仪式驱遣</td><td>彝族毕摩：外化鬼神、火净化</td><td>纳西东巴：赎罪还债、人和解</td><td>病因归因"敌对"vs"失和"</td><td>操作脚本不能互换</td></tr></tbody></table></div><div class="related"><h2>相关阅读</h2><div class="related-grid"><a href="../institute/pet-therapy/index.html"><b>宠物疗愈研究进展综述</b><span>2026-08-07 · institute</span></a><a href="../trauma/trauma-grief-culture/index.html"><b>心理创伤与哀伤×传统文化融合研究综述</b><span>2026-07-30 · trauma</span></a><a href="../fear-of-uncertainty/index.html"><b>未知之惧：人类对不确定性恐惧的研究综述</b><span>2026-08-03 · 精选</span></a><a href="../neuro/cn-neuro-assess/index.html"><b>中国神经认知评估与训练研究综述</b><span>2026-07-30 · neuro</span></a></div></div><p class="foot">说明：12 条文献中 0 条已核对正文、12 条仅到摘要级；全部论断均绑定可逐字核对的证据，引用前请核对原文。<br><a class="back" href="../../index.html">← 返回知识库</a> · <a class="back" href="../../../index.html">返回首页</a></p></main></div></body></html>
+<table><thead><tr><th>表面同形</th><th>民族 A 的落点</th><th>民族 B 的落点</th><th>差异来源</th><th>实践含义</th></tr></thead><tbody><tr><td>冥想/禅修</td><td>藏传：高唤醒、相位警觉、观想本尊</td><td>南传：放松反应、持续警觉、呼吸系</td><td>象征系统的情绪赋值不同[135]</td><td>不可合并为"东方冥想"单一变量</td></tr><tr><td>围圈共舞</td><td>蒙古安代：草原分散居住的"补缺"</td><td>维吾尔麦西来甫：绿洲社区的公共节庆</td><td>聚居密度与社交稀缺性不同</td><td>同一空间形式的疗愈功能由生态决定</td></tr><tr><td>歌唱疗愈</td><td>蒙古长调：拖腔延长调息，缓解焦虑</td><td>哈萨克 aitys：竞争对唱，公众见证宣泄</td><td>"声音—语言"权重不同</td><td>前者重呼吸，后者重语义与见证</td></tr><tr><td>仪式驱遣</td><td>彝族毕摩：外化鬼神、火净化</td><td>纳西东巴：赎罪还债、人和解</td><td>病因归因"敌对"vs"失和"</td><td>操作脚本不能互换</td></tr></tbody></table></div><div class="related"><h2>相关阅读</h2><div class="related-grid"><a href="../../institute/pet-therapy/index.html"><b>宠物疗愈研究进展综述</b><span>2026-08-07 · institute</span></a><a href="../../trauma/trauma-grief-culture/index.html"><b>心理创伤与哀伤×传统文化融合研究综述</b><span>2026-07-30 · trauma</span></a><a href="../../fear-of-uncertainty/index.html"><b>未知之惧：人类对不确定性恐惧的研究综述</b><span>2026-08-03 · 精选</span></a><a href="../../neuro/cn-neuro-assess/index.html"><b>中国神经认知评估与训练研究综述</b><span>2026-07-30 · neuro</span></a></div></div><p class="foot">说明：12 条文献中 0 条已核对正文、12 条仅到摘要级；全部论断均绑定可逐字核对的证据，引用前请核对原文。<br><a class="back" href="../../index.html">← 返回知识库</a> · <a class="back" href="../../../index.html">返回首页</a></p></main></div></body></html>

@@ -8,16 +8,16 @@
 html.zn-gate-locked body > *{visibility:hidden!important}
 html.zn-gate-locked #zn-gate{visibility:visible!important}
 #zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
-#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
+#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #002FA7;border-radius:12px;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
+#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#002FA7;text-transform:uppercase;margin-bottom:12px}
 #zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
 #zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
 #zn-gate .zn-row{display:flex;gap:10px}
-#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
-#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
-#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
-#zn-gate button:hover{background:#6f1e2a}
-#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
+#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:10px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
+#zn-gate input:focus{border-color:#002FA7;box-shadow:0 0 0 3px rgba(0,47,167,.12)}
+#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:10px;background:#002FA7;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+#zn-gate button:hover{background:#001B63}
+#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#002FA7}
 #zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
 </style>
 <script id="zn-gate-script">
@@ -116,7 +116,7 @@ html.zn-gate-locked #zn-gate{visibility:visible!important}
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Word 自动排版工作台 · 在线版 · 长脑子</title>
+<title>Word 自动排版工作台 · 在线工具 · 长脑子</title>
 
 <meta name="description" content="浏览器端 Word 自动排版：8 套模板（公文/论文/报告/通知），上传 docx 直接排版下载，无需安装。">
 
@@ -309,9 +309,9 @@ select,input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line
 
   <h2 data-i18n="s3">完整版 · 本地工作台</h2>
 
-  <p class="muted" style="font-size:13px" data-i18n="s3d">在线版实现核心排版（字体/字号/加粗/对齐/缩进/行距/页边距）。完整版额外支持 .doc→.docx 转换、页码与目录域、文件夹监视模式与自定义模板编辑，下载解压后运行启动器即可（需本机已安装 Python）。</p>
+  <p class="muted" style="font-size:13px" data-i18n="s3d">在线版实现核心排版（字体/字号/加粗/对齐/缩进/行距/页边距）。完整版额外支持 .doc→.docx 转换、页码与目录域、文件夹监视模式与自定义模板编辑，完整版源码见 GitHub（需本机已安装 Python）。</p>
 
-  <div style="margin-top:14px"><a class="btn btn-primary" href="../../agents/word-typeset/word-typeset-toolkit.zip" download data-i18n="gh">下载完整工具包（.zip） ↓</a> <a class="btn" href="https://github.com/zhangnaozi119/word-typeset" target="_blank" rel="noopener" data-i18n="gh2">查看源码 →</a></div>
+  <div style="margin-top:14px"><a class="btn btn-primary" href="https://github.com/zhangnaozi119/word-typeset" target="_blank" rel="noopener" data-i18n="gh2">查看完整版源码 →</a></div>
 
   <div style="margin-top:12px" id="tplList"></div>
 
@@ -363,11 +363,12 @@ window.CFG = {"default": "long_notice", "templates": [{"key": "long_notice", "na
 
   var I18N={
 
-    zh:{eyebrow:'在线工具 · Word',h1:'Word 自动排版工作台',lead:'上传 Word 文档，选择模板，浏览器内直接完成排版并下载新版。8 套规范：公文、论文、报告、通知——无需安装、文件不上传服务器。',s1:'① 选择排版规范',l_tpl:'模板',l_scope:'处理范围',opt_cover:'保留封面与原样式',opt_num:'自动编号跟随正文',opt_report:'显示段落角色预览',s2:'② 上传并排版',drop1:'拖入 Word 文件或点击选择',drop2:'支持 .docx（.doc 需先另存为 .docx）',s3:'完整版 · 本地工作台',s3d:'在线版实现核心排版（字体/字号/加粗/对齐/缩进/行距/页边距）。完整版额外支持 .doc→.docx 转换、页码与目录域、文件夹监视模式与自定义模板编辑，下载解压后运行启动器即可（需本机已安装 Python）。',gh:'下载完整工具包（.zip） ↓',gh2:'查看源码 →',foot:'长脑子 · 软件模块 · 所有处理均在本机浏览器完成',ready:'就绪 · 等待文件',reading:'读取文档…',classifying:'识别段落角色…',styling:'写入样式…',packing:'打包文档…',done:'排版完成',fail:'排版失败',dl:'下载排版结果',err_empty:'文件是空的（0 字节），请确认文件已完整保存后重试。',err_ole:'这是旧版 .doc 或受密码保护的 Word 文档，浏览器无法直接读取。请在 WPS / Word 中「另存为 .docx」（若已加密请先去掉密码）再上传。',err_notzip:'这个文件的扩展名虽是 .docx，但内容不是 Word 文档（可能是改名后的其它文件）。请用 Word / WPS 打开后重新另存为 .docx。',err_nodoc:'这个压缩包里没有 word/document.xml，不是 Word 文档（可能是 .xlsx / .pptx 改了后缀）。请确认文件类型。',err_corrupt:'文件已损坏或不完整，无法解析。请重新下载/导出该文档后再试。',roles:'段落角色分布',tplinfo:'依据',desc:'说明',src_top:'查看在线工具的源码 →'},
+    zh:{eyebrow:'在线工具 · Word',h1:'Word 自动排版工作台',lead:'上传 Word 文档，选择模板，浏览器内直接完成排版并下载新版。8 套规范：公文、论文、报告、通知——无需安装、文件不上传服务器。',s1:'① 选择排版规范',l_tpl:'模板',l_scope:'处理范围',opt_cover:'保留封面与原样式',opt_num:'自动编号跟随正文',opt_report:'显示段落角色预览',s2:'② 上传并排版',drop1:'拖入 Word 文件或点击选择',drop2:'支持 .docx（.doc 需先另存为 .docx）',s3:'完整版 · 本地工作台',s3d:'在线版实现核心排版（字体/字号/加粗/对齐/缩进/行距/页边距）。完整版额外支持 .doc→.docx 转换、页码与目录域、文件夹监视模式与自定义模板编辑，完整版源码见 GitHub（需本机已安装 Python）。',gh:'查看完整版源码 →',gh2:'查看完整版源码 →',foot:'长脑子 · 软件模块 · 所有处理均在本机浏览器完成',ready:'就绪 · 等待文件',reading:'读取文档…',classifying:'识别段落角色…',styling:'写入样式…',packing:'打包文档…',done:'排版完成',fail:'排版失败',dl:'下载排版结果',err_empty:'文件是空的（0 字节），请确认文件已完整保存后重试。',err_ole:'这是旧版 .doc 或受密码保护的 Word 文档，浏览器无法直接读取。请在 WPS / Word 中「另存为 .docx」（若已加密请先去掉密码）再上传。',err_notzip:'这个文件的扩展名虽是 .docx，但内容不是 Word 文档（可能是改名后的其它文件）。请用 Word / WPS 打开后重新另存为 .docx。',err_nodoc:'这个压缩包里没有 word/document.xml，不是 Word 文档（可能是 .xlsx / .pptx 改了后缀）。请确认文件类型。',err_corrupt:'文件已损坏或不完整，无法解析。请重新下载/导出该文档后再试。',roles:'段落角色分布',tplinfo:'依据',desc:'说明',src_top:'查看在线工具的源码 →'},
 
     en:{eyebrow:'Online tool · Word',h1:'Word Auto Typeset',lead:'Upload a Word document, pick a template, and typeset it right in your browser. Eight standards: official documents, theses, reports, notices — no install, no server upload.',s1:'① Pick a standard',l_tpl:'Template',l_scope:'Scope',opt_cover:'Keep cover and original styles',opt_num:'Auto numbering follows body',opt_report:'Show paragraph role preview',s2:'② Upload & typeset',drop1:'Drop a Word file or click to select',drop2:'Supports .docx (save .doc as .docx first)',s3:'Full version · Local workbench',s3d:'The online version covers core typesetting (font, size, bold, alignment, indent, line spacing, margins). The full version adds .doc→.docx conversion, page numbers and TOC fields, folder-watch mode and editable templates — download, unzip and run the launcher (Python required).',gh:'Download full toolkit (.zip) ↓',gh2:'View source →',foot:'Zhang Naozi · Software · All processing stays in your browser',ready:'Ready · waiting for a file',reading:'Reading document…',classifying:'Classifying paragraphs…',styling:'Writing styles…',packing:'Packing document…',done:'Typeset complete',fail:'Typeset failed',dl:'Download result',err_empty:'The file is empty (0 bytes). Make sure it was saved completely and try again.',err_ole:'This is a legacy .doc or a password-protected Word file, which the browser cannot read directly. Open it in Word / WPS and "Save As .docx" (remove the password first), then upload again.',err_notzip:'The file ends with .docx but is not a Word document (likely another file type renamed). Open it in Word / WPS and re-save as .docx.',err_nodoc:'This archive has no word/document.xml, so it is not a Word document (maybe an .xlsx / .pptx with a changed extension).',err_corrupt:'The file is corrupted or incomplete and cannot be parsed. Re-export the document and try again.',roles:'Paragraph role distribution',tplinfo:'Based on',desc:'Description',src_top:'View the source of this online tool →'}
 
-  };
+  }
+    window.PAGE_DICT = I18N;;
 
   function lang(){ try{return document.documentElement.getAttribute('lang')==='en'?'en':'zh';}catch(e){return 'zh';} }
 

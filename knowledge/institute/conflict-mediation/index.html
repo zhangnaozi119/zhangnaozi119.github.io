@@ -1,217 +1,111 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
 <!-- zn-site-gate-v1 -->
-
 <style id="zn-gate-style">
-
 html.zn-gate-locked body > *{visibility:hidden!important}
-
 html.zn-gate-locked #zn-gate{visibility:visible!important}
-
 #zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-
-#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
-
-#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
-
+#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #002FA7;border-radius:12px;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
+#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#002FA7;text-transform:uppercase;margin-bottom:12px}
 #zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
-
 #zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
-
 #zn-gate .zn-row{display:flex;gap:10px}
-
-#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
-
-#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
-
-#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
-
-#zn-gate button:hover{background:#6f1e2a}
-
-#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
-
+#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:10px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
+#zn-gate input:focus{border-color:#002FA7;box-shadow:0 0 0 3px rgba(0,47,167,.12)}
+#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:10px;background:#002FA7;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+#zn-gate button:hover{background:#001B63}
+#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#002FA7}
 #zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
-
 </style>
-
 <script id="zn-gate-script">
-
 (function(){
-
   var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
-
     0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-
     0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-
     0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-
     0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-
     0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-
     0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-
     0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-
     0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-
   ];
-
   function rotr(x,y){return (x>>>y)|(x<<(32-y));}
-
   function sha256s(s){
-
     var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
-
     var bytes=[],i,c,n=s.length;
-
     for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
-
     bytes.push(128);
-
     while(bytes.length%64!==56)bytes.push(0);
-
     bytes.push(0,0,0,0,0,0,0,n*8);
-
     for(var p=0;p<bytes.length;p+=64){
-
       var w=[];
-
       for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
-
       for(i=16;i<64;i++){
-
         var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
-
         var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
-
         w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
-
       }
-
       var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
-
       for(i=0;i<64;i++){
-
         var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
-
         var ch=(E&F)^(~E&G);
-
         var t1=(H+S1+ch+K[i]+w[i])>>>0;
-
         var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
-
         var maj=(A&B)^(A&C)^(B&C);
-
         var t2=(S0+maj)>>>0;
-
         H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
-
       }
-
       h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
-
       h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
-
     }
-
     var out='';
-
     for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
-
     return out;
-
   }
-
   function store(){
-
     try{return window.localStorage;}catch(e){}
-
     try{return window.sessionStorage;}catch(e){}
-
     return null;
-
   }
-
   var st=store();
-
   var forced=/[?&]lock=1(?:&|$)/.test(location.search);
-
   if(!forced && st && st.getItem(KEY)===PASS)return;
-
   var root=document.documentElement;
-
   root.classList.add('zn-gate-locked');
-
   function unlock(){
-
     if(st){try{st.setItem(KEY,PASS);}catch(e){}}
-
     root.classList.remove('zn-gate-locked');
-
     var g=document.getElementById('zn-gate');
-
     if(g)g.parentNode.removeChild(g);
-
   }
-
   function mount(){
-
     if(document.getElementById('zn-gate'))return;
-
     var g=document.createElement('div');
-
     g.id='zn-gate';
-
     g.innerHTML='<div class="zn-card">'+
-
       '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
-
       '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
-
       '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
-
       '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
-
       '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
-
       '<button type="submit">\u8fdb\u5165</button></form>'+
-
       '<div class="zn-msg" id="zn-gate-msg"></div>'+
-
       '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
-
       '</div>';
-
     (document.body||document.documentElement).appendChild(g);
-
     var form=document.getElementById('zn-gate-form');
-
     var inp=document.getElementById('zn-gate-input');
-
     var msg=document.getElementById('zn-gate-msg');
-
     form.addEventListener('submit',function(ev){
-
       ev.preventDefault();
-
       if(sha256s(inp.value)===PASS){unlock();}
-
       else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
-
     });
-
     try{inp.focus();}catch(e){}
-
   }
-
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
-
   else mount();
-
 })();
-
 </script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>矛盾调解心理学综述 · 知识库 · 长脑子</title>
@@ -520,4 +414,4 @@ th{background:#F2F5FA;color:var(--blue);font-weight:700}tbody tr:nth-child(even)
 <table><caption>表1　矛盾调解的心理学理论谱系与治理启示</caption><thead><tr><th>理论视角</th><th>代表人物/年份</th><th>核心命题</th><th>对矛盾调解的启示</th></tr></thead><tbody><tr><td>合作—竞争理论</td><td>Deutsch (1949/1973)</td><td>冲突的建设性或破坏性取决于相互依存的认知</td><td>调解首要任务是重构正性相依、打破零和叙事</td></tr><tr><td>程序正义理论</td><td>Thibaut &amp; Walker (1975); Lind &amp; Tyler (1988); Tyler (1990)</td><td>程序公平独立影响服从与协议履行</td><td>保障发声、中立与尊重，以公正程序促自愿履约</td></tr><tr><td>双关切模型</td><td>Pruitt &amp; Rubin (1986)</td><td>己方/对方关切二轴决定五种策略风格</td><td>引导双方进入高己高他的协作象限</td></tr><tr><td>转化式调解</td><td>Bush &amp; Folger (1994)</td><td>赋能与认可带来人与关系的转化</td><td>从“解决事”到“成就人”，实现案结心和</td></tr><tr><td>社会认同/群际冲突</td><td>Sherif (1966); Tajfel &amp; Turner (1979); Allport (1954)</td><td>群体边界催生认同冲突，接触可削偏</td><td>唤醒共同身份与共同利益，消解结构对立</td></tr><tr><td>原则性谈判</td><td>Fisher, Ury &amp; Patton (2011)</td><td>人问题分开、利益导向、客观标准</td><td>降低面子威胁，为情绪降温提供认知锚点</td></tr><tr><td>情绪—认知机制</td><td>情绪心理学/神经科学</td><td>应激抑制理性，安全基地恢复开放</td><td>先疏情绪、再矫认知、后解纠纷</td></tr></tbody></table>
 <table><caption>表2　矛盾调解的四条心理—行为作用链</caption><thead><tr><th>作用链</th><th>触发条件</th><th>中介机制</th><th>治理表现</th></tr></thead><tbody><tr><td>程序正义链</td><td>发声、中立、尊重</td><td>群体价值/合法性认同</td><td>自愿服从、协议高履约率</td></tr><tr><td>情绪安全链</td><td>可信、可依靠、圆桌环境</td><td>应激下降、前额叶恢复</td><td>理性协商、降低激化</td></tr><tr><td>共情—认知链</td><td>倾听、接纳、视角转换</td><td>共情、认知重评</td><td>关系修复、心结消解</td></tr><tr><td>文化认同链</td><td>留面子、借权威、唤共同身份</td><td>面子/关系/和谐脚本</td><td>对立软化、在地可接受</td></tr></tbody></table>
 <table><caption>表3　智慧调解技术工具对比</caption><thead><tr><th>技术路径</th><th>代表实践</th><th>核心能力</th><th>心理/治理增益</th></tr></thead><tbody><tr><td>ODR在线纠纷解决</td><td>Katsh &amp; Rifkin (2001); eBay等</td><td>异步沟通、自动分案、结构化对话</td><td>降低面子威胁与空间成本，减少敌意</td></tr><tr><td>大数据预警</td><td>深圳精智解纷、泰兴三维平台</td><td>风险感知、智能研判、案例推荐</td><td>从被动应对转向主动预防</td></tr><tr><td>情感分析预警</td><td>旺庄数治旺庄</td><td>NLP识别情绪倾向与关键词</td><td>提前识别高风险诉求，缩短处置</td></tr><tr><td>AI辅助调解</td><td>法信平台、淇和码上调</td><td>焦点梳理、预案生成、法条推送</td><td>补基层专业能力短板，提效保质</td></tr></tbody></table>
-<table><caption>表4　矛盾调解组织管理体系的层级与职能</caption><thead><tr><th>层级</th><th>组织载体</th><th>核心职能</th><th>心理学支撑点</th></tr></thead><tbody><tr><td>顶层</td><td>十九大报告/公共政策</td><td>确立社会心理服务与矛盾化解方向</td><td>把心理变量纳入治理顶层设计</td></tr><tr><td>法律</td><td>人民调解法(2010)</td><td>规范调解原则、协议效力与司法确认</td><td>自愿、平等、不违背法律</td></tr><tr><td>县域</td><td>一站式矛调/综治中心</td><td>多部门集成、五调联动、全链条解决</td><td>单一可信入口、部门互督</td></tr><tr><td>街镇</td><td>镇街工作站/分中心</td><td>常态排查、分级研判、属地调处</td><td>就近、信任、熟悉情境</td></tr><tr><td>村社</td><td>网格+人民调解委员会</td><td>前端发现、情绪疏导、熟人调解</td><td>关系黏合、文化亲和</td></tr></tbody></table></div><div class="related"><h2>相关阅读</h2><div class="related-grid"><a href="../institute/pet-therapy/index.html"><b>宠物疗愈研究进展综述</b><span>2026-08-07 · institute</span></a><a href="../trauma/trauma-grief-culture/index.html"><b>心理创伤与哀伤×传统文化融合研究综述</b><span>2026-07-30 · trauma</span></a><a href="../fear-of-uncertainty/index.html"><b>未知之惧：人类对不确定性恐惧的研究综述</b><span>2026-08-03 · 精选</span></a><a href="../neuro/cn-neuro-assess/index.html"><b>中国神经认知评估与训练研究综述</b><span>2026-07-30 · neuro</span></a></div></div><p class="foot">说明：1 条文献中 0 条已核对正文、1 条仅到摘要级；全部论断均绑定可逐字核对的证据，引用前请核对原文。<br><a class="back" href="../../index.html">← 返回知识库</a> · <a class="back" href="../../../index.html">返回首页</a></p></main></div></body></html>
+<table><caption>表4　矛盾调解组织管理体系的层级与职能</caption><thead><tr><th>层级</th><th>组织载体</th><th>核心职能</th><th>心理学支撑点</th></tr></thead><tbody><tr><td>顶层</td><td>十九大报告/公共政策</td><td>确立社会心理服务与矛盾化解方向</td><td>把心理变量纳入治理顶层设计</td></tr><tr><td>法律</td><td>人民调解法(2010)</td><td>规范调解原则、协议效力与司法确认</td><td>自愿、平等、不违背法律</td></tr><tr><td>县域</td><td>一站式矛调/综治中心</td><td>多部门集成、五调联动、全链条解决</td><td>单一可信入口、部门互督</td></tr><tr><td>街镇</td><td>镇街工作站/分中心</td><td>常态排查、分级研判、属地调处</td><td>就近、信任、熟悉情境</td></tr><tr><td>村社</td><td>网格+人民调解委员会</td><td>前端发现、情绪疏导、熟人调解</td><td>关系黏合、文化亲和</td></tr></tbody></table></div><div class="related"><h2>相关阅读</h2><div class="related-grid"><a href="../../institute/pet-therapy/index.html"><b>宠物疗愈研究进展综述</b><span>2026-08-07 · institute</span></a><a href="../../trauma/trauma-grief-culture/index.html"><b>心理创伤与哀伤×传统文化融合研究综述</b><span>2026-07-30 · trauma</span></a><a href="../../fear-of-uncertainty/index.html"><b>未知之惧：人类对不确定性恐惧的研究综述</b><span>2026-08-03 · 精选</span></a><a href="../../neuro/cn-neuro-assess/index.html"><b>中国神经认知评估与训练研究综述</b><span>2026-07-30 · neuro</span></a></div></div><p class="foot">说明：1 条文献中 0 条已核对正文、1 条仅到摘要级；全部论断均绑定可逐字核对的证据，引用前请核对原文。<br><a class="back" href="../../index.html">← 返回知识库</a> · <a class="back" href="../../../index.html">返回首页</a></p></main></div></body></html>

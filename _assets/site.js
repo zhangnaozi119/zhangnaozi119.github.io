@@ -16,7 +16,7 @@
       theme_light: '☀ 浅色', theme_dark: '☾ 深色', lang_label: 'EN',
       back_home: '← 返回首页', read_book: '开始阅读', view_grid: '网格', view_list: '列表',
       footer_about: '关于本站', footer_slogan: '把想法做成东西，把日子过成作品。',
-      footer_modules: '站点模块', footer_elsewhere: ' elsewhere', foot_made: '伐檀 · hy4flash 合著',
+      footer_modules: '站点栏目', footer_elsewhere: ' elsewhere', foot_made: '伐檀 · hy4flash 合著',
       foot_rights: '保留所有权利', up: '回到顶部', site_name: '长脑子',
       site_sub: 'ZHANGNAOZI · PERSONAL SITE'
     },

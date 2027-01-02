@@ -1,217 +1,111 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
 <!-- zn-site-gate-v1 -->
-
 <style id="zn-gate-style">
-
 html.zn-gate-locked body > *{visibility:hidden!important}
-
 html.zn-gate-locked #zn-gate{visibility:visible!important}
-
 #zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-
-#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
-
-#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
-
+#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #002FA7;border-radius:12px;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
+#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#002FA7;text-transform:uppercase;margin-bottom:12px}
 #zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
-
 #zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
-
 #zn-gate .zn-row{display:flex;gap:10px}
-
-#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
-
-#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
-
-#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
-
-#zn-gate button:hover{background:#6f1e2a}
-
-#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
-
+#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:10px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
+#zn-gate input:focus{border-color:#002FA7;box-shadow:0 0 0 3px rgba(0,47,167,.12)}
+#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:10px;background:#002FA7;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+#zn-gate button:hover{background:#001B63}
+#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#002FA7}
 #zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
-
 </style>
-
 <script id="zn-gate-script">
-
 (function(){
-
   var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
-
     0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-
     0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-
     0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-
     0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-
     0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-
     0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-
     0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-
     0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-
   ];
-
   function rotr(x,y){return (x>>>y)|(x<<(32-y));}
-
   function sha256s(s){
-
     var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
-
     var bytes=[],i,c,n=s.length;
-
     for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
-
     bytes.push(128);
-
     while(bytes.length%64!==56)bytes.push(0);
-
     bytes.push(0,0,0,0,0,0,0,n*8);
-
     for(var p=0;p<bytes.length;p+=64){
-
       var w=[];
-
       for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
-
       for(i=16;i<64;i++){
-
         var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
-
         var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
-
         w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
-
       }
-
       var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
-
       for(i=0;i<64;i++){
-
         var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
-
         var ch=(E&F)^(~E&G);
-
         var t1=(H+S1+ch+K[i]+w[i])>>>0;
-
         var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
-
         var maj=(A&B)^(A&C)^(B&C);
-
         var t2=(S0+maj)>>>0;
-
         H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
-
       }
-
       h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
-
       h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
-
     }
-
     var out='';
-
     for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
-
     return out;
-
   }
-
   function store(){
-
     try{return window.localStorage;}catch(e){}
-
     try{return window.sessionStorage;}catch(e){}
-
     return null;
-
   }
-
   var st=store();
-
   var forced=/[?&]lock=1(?:&|$)/.test(location.search);
-
   if(!forced && st && st.getItem(KEY)===PASS)return;
-
   var root=document.documentElement;
-
   root.classList.add('zn-gate-locked');
-
   function unlock(){
-
     if(st){try{st.setItem(KEY,PASS);}catch(e){}}
-
     root.classList.remove('zn-gate-locked');
-
     var g=document.getElementById('zn-gate');
-
     if(g)g.parentNode.removeChild(g);
-
   }
-
   function mount(){
-
     if(document.getElementById('zn-gate'))return;
-
     var g=document.createElement('div');
-
     g.id='zn-gate';
-
     g.innerHTML='<div class="zn-card">'+
-
       '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
-
       '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
-
       '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
-
       '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
-
       '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
-
       '<button type="submit">\u8fdb\u5165</button></form>'+
-
       '<div class="zn-msg" id="zn-gate-msg"></div>'+
-
       '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
-
       '</div>';
-
     (document.body||document.documentElement).appendChild(g);
-
     var form=document.getElementById('zn-gate-form');
-
     var inp=document.getElementById('zn-gate-input');
-
     var msg=document.getElementById('zn-gate-msg');
-
     form.addEventListener('submit',function(ev){
-
       ev.preventDefault();
-
       if(sha256s(inp.value)===PASS){unlock();}
-
       else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
-
     });
-
     try{inp.focus();}catch(e){}
-
   }
-
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
-
   else mount();
-
 })();
-
 </script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>上火的科学原理综述 · 知识库 · 长脑子</title>
@@ -483,4 +377,4 @@ th{background:#F2F5FA;color:var(--blue);font-weight:700}tbody tr:nth-child(even)
 </ul></div>
 <h2 id="claims">论断与来源</h2><div class="table-wrap"><table class="claims"><caption>论断与来源：编号与正文 [C] 标记双向对应；“证据”列为 evidence.json 行号，对应文末文献</caption><thead><tr><th style="width:62px">编号</th><th>论断</th><th style="width:86px">证据类型</th><th style="width:110px">文献</th></tr></thead><tbody><tr id="c-C1"><td class="cid">C1</td><td>Its prevalence in the general population ranges between 5% and 20%, depending on the method and group studied.</td><td>直接支持</td><td><a href="#r-R1">R1</a></td></tr><tr id="c-C2"><td class="cid">C2</td><td>There has been a resurgence of interest in recent years in the systemic effects of oral infections such as periodontal diseases.</td><td>直接支持</td><td><a href="#r-R2">R2</a></td></tr><tr id="c-C3"><td class="cid">C3</td><td>The BOP, GI, PI, and OHI-s scores decreased by 0.081, 0.204, 0.186, and 0.172 times in the second week, respectively, resulting from the interaction of time and the intervention, which considerably diminished these indices.</td><td>直接支持</td><td><a href="#r-R3">R3</a></td></tr><tr id="c-C4"><td class="cid">C4</td><td>Ethanol consumption and poor oral hygiene are risk factors for oral and oesophageal cancers.</td><td>直接支持</td><td><a href="#r-R4">R4</a></td></tr><tr id="c-C5"><td class="cid">C5</td><td>Peroxide (1mM) increased IL-8 and TNF-α gene expression levels significantly allowing 1 h recovery time without affecting the cellular distribution of junction proteins, TER and cell survival rate.</td><td>直接支持</td><td><a href="#r-R5">R5</a></td></tr><tr id="c-C6"><td class="cid">C6</td><td>Recent evidence shows that lower subjective social status and perceived purpose in life are associated with sensitization of inflammatory stress responses to repeated stress exposure.</td><td>直接支持</td><td><a href="#r-R6">R6</a></td></tr><tr id="c-C7"><td class="cid">C7</td><td>Both human and animal studies have shown the sympathetic and neuroendocrine responses to psychosocial stress significantly impacts cancer, in part, through regulation of inflammatory mediators.</td><td>直接支持</td><td><a href="#r-R7">R7</a></td></tr><tr id="c-C8"><td class="cid">C8</td><td>The interactions between these three groups are presented within the framework of bone resorption pathophysiology such as tumor associated osteolysis.</td><td>直接支持</td><td><a href="#r-R8">R8</a></td></tr><tr id="c-C9"><td class="cid">C9</td><td>Phytochemical studies reveal that these botanicals contain diverse bioactive compounds, including flavonoids, terpenoids, and phenylpropanoids, which exhibit antimicrobial, anti-inflammatory, and antioxidant properties, among other effects.</td><td>直接支持</td><td><a href="#r-R9">R9</a></td></tr><tr id="c-C10"><td class="cid">C10</td><td>The cloned capsaicin receptor is also activated by increases in temperature in the noxious range, suggesting that it functions as a transducer of painful thermal stimuli in vivo.</td><td>直接支持</td><td><a href="#r-R10">R10</a></td></tr><tr id="c-C11"><td class="cid">C11</td><td>Although a large number of available treatments and strategies, the prevalence of cardiovascular diseases continues to grow worldwide.</td><td>直接支持</td><td><a href="#r-R11">R11</a></td></tr></tbody></table></div><div class="refs"><h2 id="refs">参考文献</h2><p id="r-R1"><span class="rid">R1</span>Slebioda. <i>Recurrent aphthous stomatitis: genetic aspects of etiology.</i>. . <a href="https://doi.org/10.5114/pdia.2013.34158">doi:10.5114/pdia.2013.34158</a> <a href="https://pubmed.ncbi.nlm.nih.gov/24278055/">PMID 24278055</a>　<span class="acc">摘要</span></p><p id="r-R2"><span class="rid">R2</span>Scannapieco. <i>Periodontal inflammation: from gingivitis to systemic disease?</i>. . <a href="https://doi.org/10.5772/37923">doi:10.5772/37923</a> <a href="https://pubmed.ncbi.nlm.nih.gov/15645883/">PMID 15645883</a>　<span class="acc">摘要</span></p><p id="r-R3"><span class="rid">R3</span>Modiri. <i>A tangible prospect for the treatment of gingivitis using a potentially probiotic strain Lactobacillus plantarum MK06 isolated from traditional dairy products: a triple blind randomized clinical trial.</i>. . <a href="https://doi.org/10.1186/s12903-023-03494-x">doi:10.1186/s12903-023-03494-x</a> <a href="https://pubmed.ncbi.nlm.nih.gov/37974136/">PMID 37974136</a>　<span class="acc">摘要</span></p><p id="r-R4"><span class="rid">R4</span>Pavlova. <i>Multiple alcohol dehydrogenases but no functional acetaldehyde dehydrogenase causing excessive acetaldehyde production from ethanol by oral streptococci.</i>. . <a href="https://doi.org/10.1099/mic.0.066258-0">doi:10.1099/mic.0.066258-0</a> <a href="https://pubmed.ncbi.nlm.nih.gov/23637459/">PMID 23637459</a>　<span class="acc">摘要</span></p><p id="r-R5"><span class="rid">R5</span>Paszti-Gere. <i>Acute oxidative stress affects IL-8 and TNF-α expression in IPEC-J2 porcine epithelial cells.</i>. . <a href="https://doi.org/10.1007/s10753-011-9403-8">doi:10.1007/s10753-011-9403-8</a> <a href="https://pubmed.ncbi.nlm.nih.gov/22083491/">PMID 22083491</a>　<span class="acc">摘要</span></p><p id="r-R6"><span class="rid">R6</span>Rohleder. <i>Stimulation of systemic low-grade inflammation by psychosocial stress.</i>. . <a href="https://doi.org/10.1097/psy.0000000000000049">doi:10.1097/psy.0000000000000049</a> <a href="https://pubmed.ncbi.nlm.nih.gov/24608036/">PMID 24608036</a>　<span class="acc">摘要</span></p><p id="r-R7"><span class="rid">R7</span>Powell N.D., Tarr A.J., Sheridan J.F.. <i>Psychosocial stress and inflammation in cancer</i>. Brain, Behavior, and Immunity 30:S41-S47. <a href="https://doi.org/10.1016/j.bbi.2012.06.015">doi:10.1016/j.bbi.2012.06.015</a> <a href="https://pubmed.ncbi.nlm.nih.gov/22790082/">PMID 22790082</a>　<span class="acc">摘要</span></p><p id="r-R8"><span class="rid">R8</span>Kwan. <i>IL-6, RANKL, TNF-alpha/IL-1: interrelations in bone resorption pathophysiology.</i>. . <a href="https://doi.org/10.1016/j.cytogfr.2003.10.005">doi:10.1016/j.cytogfr.2003.10.005</a> <a href="https://pubmed.ncbi.nlm.nih.gov/14746813/">PMID 14746813</a>　<span class="acc">摘要</span></p><p id="r-R9"><span class="rid">R9</span>Liang. <i>Exploring the antimicrobial, anti-inflammatory, antioxidant, and immunomodulatory properties of &lt;i&gt;Chrysanthemum morifolium&lt;/i&gt; and &lt;i&gt;Chrysanthemum indicum&lt;/i&gt;: a narrow review.</i>. . <a href="https://doi.org/10.3389/fphar.2025.1538311">doi:10.3389/fphar.2025.1538311</a> <a href="https://pubmed.ncbi.nlm.nih.gov/40176916/">PMID 40176916</a>　<span class="acc">摘要</span></p><p id="r-R10"><span class="rid">R10</span>Caterina. <i>The capsaicin receptor: a heat-activated ion channel in the pain pathway.</i>. . <a href="https://doi.org/10.1038/39807">doi:10.1038/39807</a> <a href="https://pubmed.ncbi.nlm.nih.gov/9349813/">PMID 9349813</a>　<span class="acc">摘要</span></p><p id="r-R11"><span class="rid">R11</span>Mocayar. <i>Hypertension linked to allostatic load: from psychosocial stress to inflammation and mitochondrial dysfunction.</i>. . <a href="https://doi.org/10.1080/10253890.2018.1542683">doi:10.1080/10253890.2018.1542683</a> <a href="https://pubmed.ncbi.nlm.nih.gov/30547701/">PMID 30547701</a>　<span class="acc">摘要</span></p></div><h2 id="legacy">原版资料附录（升级前）</h2><p class="legacy-note">以下内容完整保留自升级前页面，供回溯查阅；未纳入 v2.0 逐句证据台账，不作为新增论断的依据。</p><div class="legacy"><ol class="refs"><li>Caterina MJ, Schumacher MA, Tominaga M, Rosen TA, Levine JD, Julius D. The capsaicin receptor: a heat-activated ion channel in the pain pathway. Nature. 1997;389(6653):816-824. DOI: 10.1038/39807.</li><li>Tominaga M, Caterina MJ, Malmberg AB, et al. The cloned capsaicin receptor integrates multiple pain-producing stimuli. Neuron. 1998;21(3):531-543. DOI: 10.1016/s0896-6273(00)80564-4.</li><li>Helliwell RJA, McLatchie LM, Clarke CA, Winter J. Capsaicin sensitivity is associated with the expression of the vanilloid (capsaicin) receptor (VR1) mRNA in adult rat sensory ganglia. Neuroscience Letters. 1998. DOI: 10.1016/s0304-3940(98)00475-3.</li><li>Dedov VN, Roufogalis BD. Mitochondrial calcium accumulation following activation of vanilloid (VR1) receptors by capsaicin in dorsal root ganglion neurons. Neuroscience. 1999. DOI: 10.1016/s0306-4522(99)00423-6.</li><li>Rohleder N. Stimulation of Systemic Low-Grade Inflammation by Psychosocial Stress. Psychosomatic Medicine. 2014. DOI: 10.1097/psy.0000000000000049.</li><li>Yin GH, Godbout R, Sheridan JF. Interleukin-1 beta in psychosocial stress. In: Stress: Immunology and Inflammation. 2024. DOI: 10.1016/b978-0-12-817558-3.00007-x.</li><li>Powell ND, Tarr AJ, Sheridan JF. Psychosocial stress and inflammation in cancer. Brain, Behavior, and Immunity. 2013. DOI: 10.1016/j.bbi.2012.06.015.</li><li>Mullington JM. Immune Function During Sleep and Sleep Deprivation. In: The Neuroscience of Sleep. 2009. DOI: 10.1016/b978-0-12-375073-0.50034-8.</li><li>Ślebioda Z, Szponar E, Kowalska A. Recurrent aphthous stomatitis: genetic aspects of etiology. Advances in Dermatology and Allergology. 2013. DOI: 10.5114/pdia.2013.34158.</li><li>Modiri H, Heidari M, Shahmohammadi M, et al. A tangible prospect for the treatment of gingivitis using a potentially probiotic strain Lactobacillus plantarum MK06 isolated from traditional dairy products: a triple blind randomized clinical trial. BMC Oral Health. 2023. DOI: 10.1186/s12903-023-03494-x.</li><li>Panagakos F, Scannapieco FA. Periodontal Inflammation: From Gingivitis to Systemic Disease? In: Gingival Diseases - Their Aetiology, Prevention and Treatment. DOI: 10.5772/37923.</li><li>Pavlova SI, Jin LL, Gasparovich SR, et al. Multiple alcohol dehydrogenases but no functional acetaldehyde dehydrogenase causing excessive acetaldehyde production from ethanol by oral streptococci. Microbiology. 2013. DOI: 10.1099/mic.0.066258-0.</li><li>O'Donnell MM, Ross RP, Arendt EK. Designing New Foods or Food Ingredients Targeting the Gut Microbiota to Reduce FODMAP-Induced Irritable Bowel Syndrome (IBS). In: Comprehensive Gut Microbiota. 2022. DOI: 10.1016/b978-0-12-819265-8.00093-0.</li><li>Sakhaei R, Mohsenpour M. Low Glycemic Load or Index Diet in Association with Acne Vulgaris: A Systematic Review and Meta-analysis. Critical Comments in Biomedicine. DOI: 10.18502/ccb.v1i1.2869.</li><li>Paszti-Gere E, Csibrik-Nemeth E, Szeker K, et al. Acute Oxidative Stress Affects IL-8 and TNF-α Expression in IPEC-J2 Porcine Epithelial Cells. Inflammation. 2012. DOI: 10.1007/s10753-011-9403-8.</li><li>Steeve KT, Marc P, Sandrine T. IL-6, RANKL, TNF-alpha/IL-1: interrelations in bone resorption pathophysiology. Cytokine &amp; Growth Factor Reviews. 2004. DOI: 10.1016/j.cytogfr.2003.10.005.</li><li>Tripathi A, Bandyopadhyay P, Hajare SN, et al. Determination of Tolerable Dose of Litchi Fruit Considering Reported Hypoglycin A And MCPG Contents through Biochemical and Histopathological Evaluations in Mice. Current Science. 2019. DOI: 10.18520/cs/v117/i8/1292-1299.</li><li>Liang J, Liu H, Wang X, et al. Exploring the antimicrobial, anti-inflammatory, antioxidant, and immunomodulatory properties of Chrysanthemum morifolium and Chrysanthemum indicum: a narrow review. Frontiers in Pharmacology. 2025. DOI: 10.3389/fphar.2025.1538311.</li><li>Mocayar Marón FJ, Ferder L, Saraví FD. Hypertension linked to allostatic load: from psychosocial stress to inflammation and mitochondrial dysfunction. Stress. 2019. DOI: 10.1080/10253890.2018.1542683.</li><li>Davis A, Aslam H, Jacka FN. Inflammatory potential of diet in mental disorders and psychosocial stress. In: Diet, Inflammation, and Health. 2022. DOI: 10.1016/b978-0-12-822130-3.00010-7.</li><li>Zahid T, Khan S. Myrrh and Chlorhexidine Mouthwashes Comparison For Plaque, Gingivitis And Inflammation Reduction: A 3-Arm Randomized Controlled Trial. Annals of Dental Specialty. 2022. DOI: 10.51847/ajwgutvunv.</li></ol>
 <table><thead><tr><th>类别</th><th>典型因素</th><th>主要作用通路</th><th>常见“上火”表现</th></tr></thead><tbody><tr><td>饮食</td><td>辛辣食物、煎炸食品、荔枝/榴莲/龙眼等高糖水果、坚果、酒精</td><td>TRPV1 激活、高糖高脂代谢应激、乙醛蓄积</td><td>口腔溃疡、咽喉肿痛、痤疮加重、便秘</td></tr><tr><td>饮食</td><td>高 FODMAP 食物 (洋葱、豆类、苹果、西瓜)、含糖醇食品</td><td>肠道菌群发酵、产气、短链脂肪酸失衡</td><td>腹胀、口臭、肛门灼痛</td></tr><tr><td>饮食</td><td>高 GI 高碳水饮食、乳清蛋白过量</td><td>餐后血糖/胰岛素/IGF-1 升高、TLR4-NF-κB 激活</td><td>痤疮、皮肤油腻、口腔溃疡</td></tr><tr><td>行为</td><td>睡眠剥夺、熬夜、轮班</td><td>IL-6/TNF-α升高、NK 细胞活性下降、皮质醇节律紊乱</td><td>口腔溃疡、咽喉肿痛、情绪波动</td></tr><tr><td>行为</td><td>吸烟、过量饮酒</td><td>口腔菌群失调、乙醛毒性、氧化应激</td><td>口腔异味、牙龈肿痛、咳嗽痰黄</td></tr><tr><td>心理</td><td>持续愤怒、焦虑、抑郁、过度劳累</td><td>HPA 轴慢性激活、糖皮质激素抵抗、IL-6 系统性升高</td><td>心烦失眠、目赤肿痛、口苦、消化不良</td></tr><tr><td>生理</td><td>女性月经期、妊娠、围绝经期</td><td>性激素波动、黏膜血流与免疫状态改变</td><td>口腔溃疡、痤疮、便秘或腹泻交替</td></tr><tr><td>生理</td><td>急性感染 (感冒、咽炎、胃肠炎)、口腔菌群失调</td><td>PAMP-TLR 激活、IL-1β/IL-6/TNF-α级联</td><td>咽喉肿痛、牙龈肿痛、发热、口疮</td></tr></tbody></table>
-<table><thead><tr><th>干预类别</th><th>具体措施</th><th>作用机制</th><th>证据支持</th></tr></thead><tbody><tr><td>饮食调整</td><td>减少辛辣、高糖、高脂、酒精摄入；增加全谷物、Omega-3、深色蔬菜</td><td>降低 TRPV1 过度激活、降低餐后血糖与 IGF-1、补充抗氧化营养素</td><td>队列研究、RCT、Sakhaei M 2023 meta 分析</td></tr><tr><td>生活方式</td><td>规律睡眠 (7–9 小时)、减压、适度运动、戒烟限酒</td><td>恢复 NEI 网络稳态、降低系统性炎症</td><td>Rohleder 2014 综述、Powell 2013 综述、Mullington 2009 综述</td></tr><tr><td>传统清热法</td><td>菊花茶、金银花茶、罗汉果茶、凉茶、夏桑菊冲剂</td><td>黄酮类与有机酸 (绿原酸、木犀草素) 抑制 NF-κB、抗氧化</td><td>Liang 2025 Frontiers in Pharmacology 综述 [DOI: 10.3389/fphar.2025.1538311]</td></tr><tr><td>中成药</td><td>牛黄解毒片、黄连上清丸、三黄片</td><td>黄芩苷、小檗碱等抑制 COX-2、IL-1β、TNF-α</td><td>中药药理研究、RCT 数量有限</td></tr><tr><td>局部对症</td><td>氯己定含漱液、西吡氯铵含片、西瓜霜喷剂、康复新液</td><td>局部抗炎、抗菌、黏膜保护</td><td>Zahid 2022 三臂 RCT [DOI: 10.51847/ajwgutvunv]</td></tr><tr><td>微生态调节</td><td>益生菌 (Lactobacillus plantarum、Bifidobacterium)、益生元</td><td>恢复菌群平衡、降低口腔与肠道致病菌丰度</td><td>Modiri 2023 BMC Oral Health RCT [DOI: 10.1186/s12903-023-03494-x]</td></tr><tr><td>营养补充</td><td>复合维生素 B、锌、铁、叶酸、维生素 D</td><td>纠正微量元素缺乏、降低 RAS 与黏膜炎症复发</td><td>Ślebioda 2013 综述</td></tr><tr><td>睡眠-情绪干预</td><td>CBT-I、正念冥想、渐进性肌肉放松</td><td>恢复 HPA 轴节律、降低交感神经张力</td><td>Davis 2022 综述 [DOI: 10.1016/b978-0-12-822130-3.00010-7]</td></tr></tbody></table></div><div class="related"><h2>相关阅读</h2><div class="related-grid"><a href="../institute/pet-therapy/index.html"><b>宠物疗愈研究进展综述</b><span>2026-08-07 · institute</span></a><a href="../trauma/trauma-grief-culture/index.html"><b>心理创伤与哀伤×传统文化融合研究综述</b><span>2026-07-30 · trauma</span></a><a href="../fear-of-uncertainty/index.html"><b>未知之惧：人类对不确定性恐惧的研究综述</b><span>2026-08-03 · 精选</span></a><a href="../neuro/cn-neuro-assess/index.html"><b>中国神经认知评估与训练研究综述</b><span>2026-07-30 · neuro</span></a></div></div><p class="foot">说明：11 条文献中 0 条已核对正文、11 条仅到摘要级；全部论断均绑定可逐字核对的证据，引用前请核对原文。<br><a class="back" href="../../index.html">← 返回知识库</a> · <a class="back" href="../../../index.html">返回首页</a></p></main></div></body></html>
+<table><thead><tr><th>干预类别</th><th>具体措施</th><th>作用机制</th><th>证据支持</th></tr></thead><tbody><tr><td>饮食调整</td><td>减少辛辣、高糖、高脂、酒精摄入；增加全谷物、Omega-3、深色蔬菜</td><td>降低 TRPV1 过度激活、降低餐后血糖与 IGF-1、补充抗氧化营养素</td><td>队列研究、RCT、Sakhaei M 2023 meta 分析</td></tr><tr><td>生活方式</td><td>规律睡眠 (7–9 小时)、减压、适度运动、戒烟限酒</td><td>恢复 NEI 网络稳态、降低系统性炎症</td><td>Rohleder 2014 综述、Powell 2013 综述、Mullington 2009 综述</td></tr><tr><td>传统清热法</td><td>菊花茶、金银花茶、罗汉果茶、凉茶、夏桑菊冲剂</td><td>黄酮类与有机酸 (绿原酸、木犀草素) 抑制 NF-κB、抗氧化</td><td>Liang 2025 Frontiers in Pharmacology 综述 [DOI: 10.3389/fphar.2025.1538311]</td></tr><tr><td>中成药</td><td>牛黄解毒片、黄连上清丸、三黄片</td><td>黄芩苷、小檗碱等抑制 COX-2、IL-1β、TNF-α</td><td>中药药理研究、RCT 数量有限</td></tr><tr><td>局部对症</td><td>氯己定含漱液、西吡氯铵含片、西瓜霜喷剂、康复新液</td><td>局部抗炎、抗菌、黏膜保护</td><td>Zahid 2022 三臂 RCT [DOI: 10.51847/ajwgutvunv]</td></tr><tr><td>微生态调节</td><td>益生菌 (Lactobacillus plantarum、Bifidobacterium)、益生元</td><td>恢复菌群平衡、降低口腔与肠道致病菌丰度</td><td>Modiri 2023 BMC Oral Health RCT [DOI: 10.1186/s12903-023-03494-x]</td></tr><tr><td>营养补充</td><td>复合维生素 B、锌、铁、叶酸、维生素 D</td><td>纠正微量元素缺乏、降低 RAS 与黏膜炎症复发</td><td>Ślebioda 2013 综述</td></tr><tr><td>睡眠-情绪干预</td><td>CBT-I、正念冥想、渐进性肌肉放松</td><td>恢复 HPA 轴节律、降低交感神经张力</td><td>Davis 2022 综述 [DOI: 10.1016/b978-0-12-822130-3.00010-7]</td></tr></tbody></table></div><div class="related"><h2>相关阅读</h2><div class="related-grid"><a href="../../institute/pet-therapy/index.html"><b>宠物疗愈研究进展综述</b><span>2026-08-07 · institute</span></a><a href="../../trauma/trauma-grief-culture/index.html"><b>心理创伤与哀伤×传统文化融合研究综述</b><span>2026-07-30 · trauma</span></a><a href="../../fear-of-uncertainty/index.html"><b>未知之惧：人类对不确定性恐惧的研究综述</b><span>2026-08-03 · 精选</span></a><a href="../../neuro/cn-neuro-assess/index.html"><b>中国神经认知评估与训练研究综述</b><span>2026-07-30 · neuro</span></a></div></div><p class="foot">说明：11 条文献中 0 条已核对正文、11 条仅到摘要级；全部论断均绑定可逐字核对的证据，引用前请核对原文。<br><a class="back" href="../../index.html">← 返回知识库</a> · <a class="back" href="../../../index.html">返回首页</a></p></main></div></body></html>

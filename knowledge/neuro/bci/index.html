@@ -1,217 +1,111 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head>
 <!-- zn-site-gate-v1 -->
-
 <style id="zn-gate-style">
-
 html.zn-gate-locked body > *{visibility:hidden!important}
-
 html.zn-gate-locked #zn-gate{visibility:visible!important}
-
 #zn-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#F5F7FF;padding:24px;visibility:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-
-#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #8B2635;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
-
-#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#8B2635;text-transform:uppercase;margin-bottom:12px}
-
+#zn-gate .zn-card{width:min(420px,100%);background:#fff;border:1px solid #DFE5F7;border-top:4px solid #002FA7;border-radius:12px;box-shadow:0 18px 48px rgba(0,27,99,.10);padding:36px 34px 30px;box-sizing:border-box}
+#zn-gate .zn-kicker{font-size:11px;letter-spacing:.22em;color:#002FA7;text-transform:uppercase;margin-bottom:12px}
 #zn-gate h1{font-family:Georgia,"Songti SC","SimSun",serif;font-size:26px;font-weight:600;color:#20242B;margin:0 0 10px;letter-spacing:.02em}
-
 #zn-gate p{font-size:14px;line-height:1.7;color:#6B7280;margin:0 0 24px}
-
 #zn-gate .zn-row{display:flex;gap:10px}
-
-#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:2px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
-
-#zn-gate input:focus{border-color:#8B2635;box-shadow:0 0 0 3px rgba(139,38,53,.10)}
-
-#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:2px;background:#8B2635;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
-
-#zn-gate button:hover{background:#6f1e2a}
-
-#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#8B2635}
-
+#zn-gate input{flex:1;min-width:0;height:46px;border:1px solid #CFD7EE;border-radius:10px;padding:0 14px;font-size:18px;letter-spacing:.35em;outline:none;color:#20242B;background:#fff;box-sizing:border-box}
+#zn-gate input:focus{border-color:#002FA7;box-shadow:0 0 0 3px rgba(0,47,167,.12)}
+#zn-gate button{height:46px;padding:0 22px;border:0;border-radius:10px;background:#002FA7;color:#fff;font-size:14px;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+#zn-gate button:hover{background:#001B63}
+#zn-gate .zn-msg{min-height:20px;margin-top:12px;font-size:13px;color:#002FA7}
 #zn-gate .zn-foot{margin-top:18px;padding-top:14px;border-top:1px solid #EEF1FA;font-size:11px;color:#9AA3B2;line-height:1.6}
-
 </style>
-
 <script id="zn-gate-script">
-
 (function(){
-
   var PASS='d4458781cf4f969f67ac4a4f2b90c03eb6de87538664d15f7a6e15f3b34e3e24', KEY='zn_site_gate_v1', K=[
-
     0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-
     0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-
     0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-
     0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-
     0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-
     0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-
     0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-
     0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-
   ];
-
   function rotr(x,y){return (x>>>y)|(x<<(32-y));}
-
   function sha256s(s){
-
     var h=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
-
     var bytes=[],i,c,n=s.length;
-
     for(i=0;i<n;i++){c=s.charCodeAt(i);bytes.push(c&255);}
-
     bytes.push(128);
-
     while(bytes.length%64!==56)bytes.push(0);
-
     bytes.push(0,0,0,0,0,0,0,n*8);
-
     for(var p=0;p<bytes.length;p+=64){
-
       var w=[];
-
       for(i=0;i<16;i++)w[i]=(bytes[p+i*4]<<24)|(bytes[p+i*4+1]<<16)|(bytes[p+i*4+2]<<8)|bytes[p+i*4+3];
-
       for(i=16;i<64;i++){
-
         var s0=rotr(w[i-15],7)^rotr(w[i-15],18)^(w[i-15]>>>3);
-
         var s1=rotr(w[i-2],17)^rotr(w[i-2],19)^(w[i-2]>>>10);
-
         w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;
-
       }
-
       var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
-
       for(i=0;i<64;i++){
-
         var S1=rotr(E,6)^rotr(E,11)^rotr(E,25);
-
         var ch=(E&F)^(~E&G);
-
         var t1=(H+S1+ch+K[i]+w[i])>>>0;
-
         var S0=rotr(A,2)^rotr(A,13)^rotr(A,22);
-
         var maj=(A&B)^(A&C)^(B&C);
-
         var t2=(S0+maj)>>>0;
-
         H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0;
-
       }
-
       h[0]=(h[0]+A)>>>0;h[1]=(h[1]+B)>>>0;h[2]=(h[2]+C)>>>0;h[3]=(h[3]+D)>>>0;
-
       h[4]=(h[4]+E)>>>0;h[5]=(h[5]+F)>>>0;h[6]=(h[6]+G)>>>0;h[7]=(h[7]+H)>>>0;
-
     }
-
     var out='';
-
     for(i=0;i<8;i++)out+=('00000000'+h[i].toString(16)).slice(-8);
-
     return out;
-
   }
-
   function store(){
-
     try{return window.localStorage;}catch(e){}
-
     try{return window.sessionStorage;}catch(e){}
-
     return null;
-
   }
-
   var st=store();
-
   var forced=/[?&]lock=1(?:&|$)/.test(location.search);
-
   if(!forced && st && st.getItem(KEY)===PASS)return;
-
   var root=document.documentElement;
-
   root.classList.add('zn-gate-locked');
-
   function unlock(){
-
     if(st){try{st.setItem(KEY,PASS);}catch(e){}}
-
     root.classList.remove('zn-gate-locked');
-
     var g=document.getElementById('zn-gate');
-
     if(g)g.parentNode.removeChild(g);
-
   }
-
   function mount(){
-
     if(document.getElementById('zn-gate'))return;
-
     var g=document.createElement('div');
-
     g.id='zn-gate';
-
     g.innerHTML='<div class="zn-card">'+
-
       '<div class="zn-kicker">ZHANGNAOZI \u00b7 PRIVATE ACCESS</div>'+
-
       '<h1>\u957f\u8111\u5b50 \u00b7 \u8bbf\u95ee\u9a8c\u8bc1</h1>'+
-
       '<p>\u8fd9\u662f\u79c1\u4eba\u7ad9\u70b9\uff0c\u8bf7\u8f93\u5165\u8bbf\u95ee\u53e3\u4ee4\u540e\u7ee7\u7eed\u9605\u8bfb\u3002<br>\u63d0\u793a\uff1a\u53e3\u4ee4\u4e3a\u7ad9\u957f\u624b\u673a\u53f7\u540e 4 \u4f4d\u3002</p>'+
-
       '<form class="zn-row" id="zn-gate-form" autocomplete="off">'+
-
       '<input id="zn-gate-input" type="password" inputmode="numeric" maxlength="4" placeholder="\u8bf7\u8f93\u5165\u53e3\u4ee4" autocomplete="off" autofocus>'+
-
       '<button type="submit">\u8fdb\u5165</button></form>'+
-
       '<div class="zn-msg" id="zn-gate-msg"></div>'+
-
       '<div class="zn-foot">\u53e3\u4ee4\u9a8c\u8bc1\u4ec5\u5728\u672c\u673a\u6d4f\u89c8\u5668\u4fdd\u5b58\uff0c\u5207\u6362\u8bbe\u5907\u9700\u91cd\u65b0\u8f93\u5165\u3002<br>\u5982\u9700\u91cd\u65b0\u9501\u5b9a\uff0c\u5728\u7f51\u5740\u540e\u52a0 ?lock=1 \u8bbf\u95ee\u3002</div>'+
-
       '</div>';
-
     (document.body||document.documentElement).appendChild(g);
-
     var form=document.getElementById('zn-gate-form');
-
     var inp=document.getElementById('zn-gate-input');
-
     var msg=document.getElementById('zn-gate-msg');
-
     form.addEventListener('submit',function(ev){
-
       ev.preventDefault();
-
       if(sha256s(inp.value)===PASS){unlock();}
-
       else{msg.textContent='\u53e3\u4ee4\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5';inp.value='';inp.focus();}
-
     });
-
     try{inp.focus();}catch(e){}
-
   }
-
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);
-
   else mount();
-
 })();
-
 </script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>脑机接口综述 · 知识库 · 长脑子</title>
@@ -482,4 +376,4 @@ th{background:#F2F5FA;color:var(--blue);font-weight:700}tbody tr:nth-child(even)
 <li><b>审阅方式</b>：批量结构化升级 · 同一智能体自审（self）；渲染实测：桌面 1280、移动 375、打印 A4 三档通过。</li>
 </ul></div>
 <h2 id="claims">论断与来源</h2><div class="table-wrap"><table class="claims"><caption>论断与来源：编号与正文 [C] 标记双向对应；“证据”列为 evidence.json 行号，对应文末文献</caption><thead><tr><th style="width:62px">编号</th><th>论断</th><th style="width:86px">证据类型</th><th style="width:110px">文献</th></tr></thead><tbody><tr id="c-C1"><td class="cid">C1</td><td>By reaching these milestones, future BMIs will be able to drive and control revolutionary prostheses that feel and act like the human arm.</td><td>直接支持</td><td><a href="#r-R1">R1</a></td></tr><tr id="c-C2"><td class="cid">C2</td><td>These early results suggest that NMPs based upon intracortical neuronal ensemble spiking activity could provide a valuable new neurotechnology to restore independence for humans with paralysis.</td><td>直接支持</td><td><a href="#r-R2">R2</a></td></tr><tr id="c-C3"><td class="cid">C3</td><td>One of the study participants, implanted with the sensor 5 years earlier, also used a robotic arm to drink coffee from a bottle.</td><td>直接支持</td><td><a href="#r-R3">R3</a></td></tr><tr id="c-C4"><td class="cid">C4</td><td>Critical questions include how long implanted microelectrodes will record useful neural signals, how reliably those signals can be acquired and decoded, and how effectively they can be used to control various assistive technologies such as computers and robotic assistive devices, or to enable functional electrical stimulation of paralyzed muscles.</td><td>直接支持</td><td><a href="#r-R4">R4</a></td></tr><tr id="c-C5"><td class="cid">C5</td><td>These methods, which can be extended to a variety of neurally controlled applications, advance the potential for intracortical BCIs to help restore independent communication and assistive device control for people with paralysis.</td><td>直接支持</td><td><a href="#r-R5">R5</a></td></tr><tr id="c-C6"><td class="cid">C6</td><td>This high level of performance demonstrates the potential utility of iBCIs as powerful assistive communication devices for people with limited motor function.Clinical Trial No: NCT00912041.</td><td>直接支持</td><td><a href="#r-R6">R6</a></td></tr><tr id="c-C7"><td class="cid">C7</td><td>Here we present a CRISPR/Cas9 gene-editing system that combines Cas9 ribonucleoproteins and adeno-associated viral vector delivery of a homologous donor to achieve homologous recombination at the HBB gene in haematopoietic stem cells.</td><td>直接支持</td><td><a href="#r-R7">R7</a></td></tr><tr id="c-C8"><td class="cid">C8</td><td>(Funded by the Government of the Netherlands and the European Union; ClinicalTrials.gov number, NCT02224469 .).</td><td>直接支持</td><td><a href="#r-R8">R8</a></td></tr><tr id="c-C9"><td class="cid">C9</td><td>To our knowledge, these typing speeds exceed those reported for any other BCI, and are comparable to typical smartphone typing speeds of individuals in the age group of our participant (115 characters per minute) 8 .</td><td>直接支持</td><td><a href="#r-R9">R9</a></td></tr><tr id="c-C10"><td class="cid">C10</td><td>Our participant&#x27;s attempted speech was decoded at 62 words per minute, which is 3.4 times as fast as the previous record 8 and begins to approach the speed of natural conversation (160 words per minute 9 ).</td><td>直接支持</td><td><a href="#r-R10">R10</a></td></tr><tr id="c-C11"><td class="cid">C11</td><td>This enabled a person with tetraplegia to substantially improve performance with a robotic limb; trial times on a clinical upper-limb assessment were reduced by half, from a median time of 20.9 to 10.2 seconds.</td><td>直接支持</td><td><a href="#r-R11">R11</a></td></tr><tr id="c-C12"><td class="cid">C12</td><td>Using this algorithm, we demonstrate repeatable high performance for years after implantation in two monkeys, thereby increasing the clinical viability of neural prostheses.</td><td>直接支持</td><td><a href="#r-R12">R12</a></td></tr></tbody></table></div><div class="refs"><h2 id="refs">参考文献</h2><p id="r-R1"><span class="rid">R1</span>Lebedev. <i>Brain-machine interfaces: past, present and future.</i>. . <a href="https://doi.org/10.1016/j.tins.2006.07.004">doi:10.1016/j.tins.2006.07.004</a> <a href="https://pubmed.ncbi.nlm.nih.gov/16859758/">PMID 16859758</a>　<span class="acc">摘要</span></p><p id="r-R2"><span class="rid">R2</span>Hochberg. <i>Neuronal ensemble control of prosthetic devices by a human with tetraplegia.</i>. . <a href="https://doi.org/10.1038/nature04970">doi:10.1038/nature04970</a> <a href="https://pubmed.ncbi.nlm.nih.gov/16838014/">PMID 16838014</a>　<span class="acc">摘要</span></p><p id="r-R3"><span class="rid">R3</span>Hochberg Leigh R., Bacher Daniel, Jarosiewicz Beata, Masse Nicolas Y., Simeral John D., Vogel Joern 等. <i>Reach and grasp by people with tetraplegia using a neurally controlled robotic arm</i>. Nature 485(7398):372-375. <a href="https://doi.org/10.1038/nature11076">doi:10.1038/nature11076</a> <a href="https://pubmed.ncbi.nlm.nih.gov/22596161/">PMID 22596161</a>　<span class="acc">摘要</span></p><p id="r-R4"><span class="rid">R4</span>Simeral. <i>Neural control of cursor trajectory and click by a human with tetraplegia 1000 days after implant of an intracortical microelectrode array.</i>. . <a href="https://doi.org/10.1088/1741-2560/8/2/025027">doi:10.1088/1741-2560/8/2/025027</a> <a href="https://pubmed.ncbi.nlm.nih.gov/21436513/">PMID 21436513</a>　<span class="acc">摘要</span></p><p id="r-R5"><span class="rid">R5</span>Jarosiewicz Beata, Sarma Anish A., Bacher Daniel, Masse Nicolas Y., Simeral John D., Sorice Brittany 等. <i>Virtual typing by people with tetraplegia using a self-calibrating intracortical brain-computer interface</i>. Science Translational Medicine 7(313). <a href="https://doi.org/10.1126/scitranslmed.aac7328">doi:10.1126/scitranslmed.aac7328</a> <a href="https://pubmed.ncbi.nlm.nih.gov/26560357/">PMID 26560357</a>　<span class="acc">摘要</span></p><p id="r-R6"><span class="rid">R6</span>Pandarinath. <i>High performance communication by people with paralysis using an intracortical brain-computer interface.</i>. . <a href="https://doi.org/10.7554/eLife.18554">doi:10.7554/eLife.18554</a> <a href="https://pubmed.ncbi.nlm.nih.gov/28220753/">PMID 28220753</a>　<span class="acc">摘要</span></p><p id="r-R7"><span class="rid">R7</span>Dever Daniel P., Bak Rasmus O., Reinisch Andreas, Camarena Joab, Washington Gabriel, Nicolas Carmencita E. 等. <i>CRISPR/Cas9 β-globin gene targeting in human haematopoietic stem cells</i>. Nature 539(7629):384-389. <a href="https://doi.org/10.1038/nature20134">doi:10.1038/nature20134</a> <a href="https://pubmed.ncbi.nlm.nih.gov/27820943/">PMID 27820943</a>　<span class="acc">摘要</span></p><p id="r-R8"><span class="rid">R8</span>Vansteensel Mariska J., Pels Elmar G.M., Bleichner Martin G., Branco Mariana P., Denison Timothy, Freudenburg Zachary V. 等. <i>Fully Implanted Brain–Computer Interface in a Locked-In Patient with ALS</i>. New England Journal of Medicine 375(21):2060-2066. <a href="https://doi.org/10.1056/NEJMoa1608085">doi:10.1056/NEJMoa1608085</a> <a href="https://pubmed.ncbi.nlm.nih.gov/27959736/">PMID 27959736</a>　<span class="acc">摘要</span></p><p id="r-R9"><span class="rid">R9</span>Willett. <i>High-performance brain-to-text communication via handwriting.</i>. . <a href="https://doi.org/10.1038/s41586-021-03506-2">doi:10.1038/s41586-021-03506-2</a> <a href="https://pubmed.ncbi.nlm.nih.gov/33981047/">PMID 33981047</a>　<span class="acc">摘要</span></p><p id="r-R10"><span class="rid">R10</span>Willett Francis R., Kunz Erin M., Fan Chaofei, Avansino Donald T., Wilson Guy H., Choi Eun Young 等. <i>A high-performance speech neuroprosthesis</i>. Nature 620(7976):1031-1036. <a href="https://doi.org/10.1038/s41586-023-06377-x">doi:10.1038/s41586-023-06377-x</a> <a href="https://pubmed.ncbi.nlm.nih.gov/37612500/">PMID 37612500</a>　<span class="acc">摘要</span></p><p id="r-R11"><span class="rid">R11</span>Flesher Sharlene N., Downey John E., Weiss Jeffrey M., Hughes Christopher L., Herrera Angelica J., Tyler-Kabara Elizabeth C. 等. <i>A brain-computer interface that evokes tactile sensations improves robotic arm control</i>. Science 372(6544):831-836. <a href="https://doi.org/10.1126/science.abd0380">doi:10.1126/science.abd0380</a> <a href="https://pubmed.ncbi.nlm.nih.gov/34016775/">PMID 34016775</a>　<span class="acc">摘要</span></p><p id="r-R12"><span class="rid">R12</span>Gilja Vikash, Nuyujukian Paul, Chestek Cindy A, Cunningham John P, Yu Byron M, Fan Joline M 等. <i>A high-performance neural prosthesis enabled by control algorithm design</i>. Nature Neuroscience 15(12):1752-1757. <a href="https://doi.org/10.1038/nn.3265">doi:10.1038/nn.3265</a> <a href="https://pubmed.ncbi.nlm.nih.gov/23160043/">PMID 23160043</a>　<span class="acc">摘要</span></p></div><h2 id="legacy">原版资料附录（升级前）</h2><p class="legacy-note">以下内容完整保留自升级前页面，供回溯查阅；未纳入 v2.0 逐句证据台账，不作为新增论断的依据。</p><div class="legacy"><ol class="reflist ref"><li>1. Wolpaw JR, Birbaumer N, McFarland DJ, Pfurtscheller G, Vaughan TM. Brain-computer interfaces for communication and control. Clinical Neurophysiology. 2002;113(6):767-791. DOI:10.1016/S1388-2457(02)00057-3</li><li>2. Birbaumer N, Ghanayim N, Hinterberger T, et al. A spelling device for the paralysed. Nature. 1999;398(6725):297-298. DOI:10.1038/18581</li><li>3. Lebedev MA, Nicolelis MA. Brain-machine interfaces: past, present and future. Trends in Neurosciences. 2006;29(9):536-546. DOI:10.1016/j.tins.2006.07.004</li><li>4. Hochberg LR, Serruya MD, Friehs GM, et al. Neuronal ensemble control of prosthetic devices by a human with tetraplegia. Nature. 2006;442(7099):164-171. DOI:10.1038/nature04970</li><li>5. Hochberg LR, Bacher D, Jarosiewicz B, et al. Reach and grasp by people with tetraplegia using a neurally controlled robotic arm. Nature. 2012;485(7398):372-375. DOI:10.1038/nature11076</li><li>6. Collinger JL, Wodlinger B, Downey JE, et al. High-performance neuroprosthetic control by an individual with tetraplegia. The Lancet. 2013;381(9866):557-564. DOI:10.1016/S0140-6736(12)61816-9</li><li>7. Simeral JD, Kim SP, Black MJ, Donoghue JP, Hochberg LR. Neural control of cursor trajectory in a human with tetraplegia. Journal of Neural Engineering. 2011;8(2):025027. DOI:10.1088/1741-2560/8/2/025027</li><li>8. Jarosiewicz B, Sarma AA, Bacher D, et al. Virtual typing by people with tetraplegia using a self-calibrating intracortical brain-computer interface. Science Translational Medicine. 2015;7(313):313ra179. DOI:10.1126/scitranslmed.aac7328</li><li>9. Pandarinath C, Nuyujukian P, Blabe CH, et al. High performance communication by people with paralysis using an intracortical brain-computer interface. eLife. 2017;6:e18554. DOI:10.7554/eLife.18554</li><li>10. Ajiboye AB, Willett FR, Young DR, et al. Restoration of reaching and grasping in a person with tetraplegia through a brain-computer interface with functional electrical stimulation. The Lancet. 2017;389(10081):1821-1830. DOI:10.1016/S0140-6736(17)30601-3</li><li>11. Bouton CE, Shaikhouni A, Annetta NV, et al. Restoring cortical control of functional movement in a human with quadriplegia. Nature. 2016;539(7629):284-288. DOI:10.1038/nature20134</li><li>12. Vansteensel MJ, Pels EGM, Bleichner MG, et al. Fully implanted brain-computer interface in a locked-in patient. New England Journal of Medicine. 2016;375(21):2060-2066. DOI:10.1056/NEJMoa1608085</li><li>13. Willett FR, Avansino DT, Hochberg LR, Henderson JM, Shenoy KV. High-performance brain-to-text communication via handwriting. Nature. 2021;593(7858):249-254. DOI:10.1038/s41586-021-03506-2</li><li>14. Metzger SL, Liu JR, Littlejohn KT, et al. A high-performance speech neuroprosthesis. Nature. 2023;620(7976):1031-1036. DOI:10.1038/s41586-023-06377-x</li><li>15. Flesher LA, Downey JE, Weiss JM, et al. A brain-computer interface that senses touch. Science. 2021;372(6544):831-836. DOI:10.1126/science.abd0380</li><li>16. Benabid AL, Costecalde T, Eliseyev A, et al. An exoskeleton controlled by an epidural wireless brain-machine interface in a tetraplegic patient. The Lancet Neurology. 2019;18(12):1112-1122. DOI:10.1016/S1474-4422(19)30321-7</li><li>17. Oxley TJ, Opie NL, John SE, et al. Minimally invasive endovascular stent-electrode array for high-fidelity recording. Nature Biotechnology. 2016;34(3):320-327. DOI:10.1038/nbt.3429</li><li>18. Oxley TJ, Yoo PE, Rind GS, et al. First-in-human implant of a permanently implantable, endovascular brain-computer interface. Journal of NeuroInterventional Surgery. 2020;12(5):492-496. DOI:10.1136/neurintsurg-2019-015302</li><li>19. Gilja V, Pandarinath C, Blabe CH, et al. Clinical translation of a high-performance intracortical brain-computer interface. Journal of Medical Internet Research. 2015;17(12):e289. DOI:10.2196/jmir.4894</li><li>20. Gilja V, Nuyujukian P, Chestek CA, et al. A high-performance neural prosthesis enabled by control algorithm design. Nature Neuroscience. 2012;15(12):1752-1757. DOI:10.1038/nn.3265</li><li>21. Nicolas-Alonso LF, Gomez-Gil J. Brain computer interfaces, a review. Sensors. 2012;12(2):1211-1279. DOI:10.3390/s120201211</li><li>22. Lotte F, Bougrain L, Cichocki A, et al. A review of classification algorithms for EEG-based brain-computer interfaces. Journal of Neural Engineering. 2018;15(3):031005. DOI:10.1088/1741-2552/aab2f2</li><li>23. Abiri R, Borhani S, Sellers EW, Jiang Y, Zhao X. A comprehensive review of EEG-based brain-computer interface paradigms. Journal of Neural Engineering. 2019;16(1):011001. DOI:10.1088/1741-2552/aaf12e</li><li>24. Guger C, Allison BZ, Großwindhuber G, et al. How many people are able to operate an EEG-based brain-computer interface? Neuroscience Letters. 2009;462(1):94-98. DOI:10.1016/j.neulet.2009.06.045</li><li>25. Shih JJ, Krusienski DJ, Wolpaw JR. Brain-computer interfaces in medicine. Mayo Clinic Proceedings. 2012;87(3):268-279. DOI:10.1016/j.mayocp.2011.12.008</li><li>26. Kringelbach ML, Jenkinson N, Owen SL, Aziz TZ. Translational principles of deep brain stimulation. Nature Reviews Neuroscience. 2007;8(8):623-635. DOI:10.1038/nrn2196</li><li>27. Lozano AM, Lipsman N, Bergman H, et al. Deep brain stimulation: current challenges and future directions. Nature Reviews Neurology. 2019;15(3):148-163. DOI:10.1038/s41582-018-0128-2</li><li>28. Morrell MJ; RNS System in Epilepsy Study Group. Responsive cortical stimulation for the treatment of medically intractable partial epilepsy. Neurology. 2011;77(13):1295-1304. DOI:10.1212/WNL.0b013e3182302056</li><li>29. The Vagus Nerve Stimulation Study Group. A randomized controlled trial of chronic vagus nerve stimulation for treatment of medically intractable seizures. Neurology. 1995;45(2):224-230. DOI:10.1212/WNL.45.2.224</li><li>30. Musk E, Neuralink. An integrated brain-machine interface platform with thousands of channels. 2019. (Neuralink 公司技术白皮书；详见公司公开披露与监管文件，撰写环境无法实时核验其期刊 DOI，建议以一手来源复核)</li><li>31. 洪波, 等. 微创植入式脑机接口的临床转化进展（清华 NEO 项目）. 相关结果于 2023–2025 年陆续披露（详见项目公开报告与同行评议发表）。</li><li>32. 脑虎科技 (NeuroXess)、强脑科技 (BrainCo)、博睿康. 中国高通量柔性电极与植入式 BCI 转化进展（企业披露与学术合作报告）.</li></ol>
-<table><tr><th>产品 / 平台</th><th>类型</th><th>侵入程度</th><th>通道数</th><th>信号模态</th><th>代表性能</th><th>监管 / 临床状态</th></tr><tr><td>Utah 阵列 (Blackrock)</td><td>研究/临床</td><td>侵入式</td><td>100</td><td>spikes/LFP</td><td>BrainGate 光标/机械臂控制</td><td>FDA HDE (2021)</td></tr><tr><td>Neuralink N1</td><td>植入式</td><td>侵入式</td><td>1024</td><td>spikes/LFP</td><td>意念光标、游戏（公司披露）</td><td>PRIME 人体试验 (2024起)</td></tr><tr><td>Synchron Stentrode</td><td>植入式</td><td>部分侵入（血管）</td><td>16</td><td>ECoG 类</td><td>意念邮件/购物</td><td>FDA 突破性设备；COMMAND 试验</td></tr><tr><td>Precision Layer 7</td><td>植入式</td><td>部分侵入（表面）</td><td>最高 4096(规划)</td><td>ECoG 类</td><td>短期体外获批</td><td>FDA 短期使用批准 (2024)</td></tr><tr><td>Paradromics Connexus</td><td>植入式</td><td>侵入式</td><td>1600+(规划)</td><td>spikes/LFP</td><td>高保真语音/运动</td><td>计划人体试验 (2025前后)</td></tr><tr><td>清华 NEO</td><td>植入式</td><td>微创</td><td>数百级</td><td>ECoG/皮层</td><td>意念光标/物体操控</td><td>人体植入 (2023起)</td></tr><tr><td>Emotiv EPOC X</td><td>头戴</td><td>非侵入</td><td>14</td><td>EEG</td><td>专注力/简单控制</td><td>商用</td></tr><tr><td>Muse (InteraXon)</td><td>头带</td><td>非侵入</td><td>4–7</td><td>EEG</td><td>冥想反馈</td><td>商用</td></tr><tr><td>Neurable Enten</td><td>耳机</td><td>非侵入</td><td>多通道</td><td>EEG</td><td>注意力/状态</td><td>商用 (2023)</td></tr><tr><td>NextSense</td><td>耳塞</td><td>非侵入</td><td>少通道</td><td>EarEEG</td><td>脑状态监测</td><td>研发/早期商用</td></tr><tr><td>NeuroPace RNS</td><td>植入式</td><td>侵入式</td><td>2–4 触点</td><td>皮层 ECoG</td><td>癫痫闭环抑制</td><td>FDA 批准 (2013)</td></tr><tr><td>Medtronic Percept PC</td><td>植入式</td><td>侵入式</td><td>4 触点</td><td>LFP(感知)</td><td>帕金森等 DBS</td><td>FDA 批准</td></tr><tr><td>BrainsWay Deep TMS</td><td>头盔</td><td>非侵入</td><td>—</td><td>磁场</td><td>抑郁/OCD</td><td>FDA 批准</td></tr></table></div><div class="related"><h2>相关阅读</h2><div class="related-grid"><a href="../institute/pet-therapy/index.html"><b>宠物疗愈研究进展综述</b><span>2026-08-07 · institute</span></a><a href="../trauma/trauma-grief-culture/index.html"><b>心理创伤与哀伤×传统文化融合研究综述</b><span>2026-07-30 · trauma</span></a><a href="../fear-of-uncertainty/index.html"><b>未知之惧：人类对不确定性恐惧的研究综述</b><span>2026-08-03 · 精选</span></a><a href="../neuro/cn-neuro-assess/index.html"><b>中国神经认知评估与训练研究综述</b><span>2026-07-30 · neuro</span></a></div></div><p class="foot">说明：12 条文献中 0 条已核对正文、12 条仅到摘要级；全部论断均绑定可逐字核对的证据，引用前请核对原文。<br><a class="back" href="../../index.html">← 返回知识库</a> · <a class="back" href="../../../index.html">返回首页</a></p></main></div></body></html>
+<table><tr><th>产品 / 平台</th><th>类型</th><th>侵入程度</th><th>通道数</th><th>信号模态</th><th>代表性能</th><th>监管 / 临床状态</th></tr><tr><td>Utah 阵列 (Blackrock)</td><td>研究/临床</td><td>侵入式</td><td>100</td><td>spikes/LFP</td><td>BrainGate 光标/机械臂控制</td><td>FDA HDE (2021)</td></tr><tr><td>Neuralink N1</td><td>植入式</td><td>侵入式</td><td>1024</td><td>spikes/LFP</td><td>意念光标、游戏（公司披露）</td><td>PRIME 人体试验 (2024起)</td></tr><tr><td>Synchron Stentrode</td><td>植入式</td><td>部分侵入（血管）</td><td>16</td><td>ECoG 类</td><td>意念邮件/购物</td><td>FDA 突破性设备；COMMAND 试验</td></tr><tr><td>Precision Layer 7</td><td>植入式</td><td>部分侵入（表面）</td><td>最高 4096(规划)</td><td>ECoG 类</td><td>短期体外获批</td><td>FDA 短期使用批准 (2024)</td></tr><tr><td>Paradromics Connexus</td><td>植入式</td><td>侵入式</td><td>1600+(规划)</td><td>spikes/LFP</td><td>高保真语音/运动</td><td>计划人体试验 (2025前后)</td></tr><tr><td>清华 NEO</td><td>植入式</td><td>微创</td><td>数百级</td><td>ECoG/皮层</td><td>意念光标/物体操控</td><td>人体植入 (2023起)</td></tr><tr><td>Emotiv EPOC X</td><td>头戴</td><td>非侵入</td><td>14</td><td>EEG</td><td>专注力/简单控制</td><td>商用</td></tr><tr><td>Muse (InteraXon)</td><td>头带</td><td>非侵入</td><td>4–7</td><td>EEG</td><td>冥想反馈</td><td>商用</td></tr><tr><td>Neurable Enten</td><td>耳机</td><td>非侵入</td><td>多通道</td><td>EEG</td><td>注意力/状态</td><td>商用 (2023)</td></tr><tr><td>NextSense</td><td>耳塞</td><td>非侵入</td><td>少通道</td><td>EarEEG</td><td>脑状态监测</td><td>研发/早期商用</td></tr><tr><td>NeuroPace RNS</td><td>植入式</td><td>侵入式</td><td>2–4 触点</td><td>皮层 ECoG</td><td>癫痫闭环抑制</td><td>FDA 批准 (2013)</td></tr><tr><td>Medtronic Percept PC</td><td>植入式</td><td>侵入式</td><td>4 触点</td><td>LFP(感知)</td><td>帕金森等 DBS</td><td>FDA 批准</td></tr><tr><td>BrainsWay Deep TMS</td><td>头盔</td><td>非侵入</td><td>—</td><td>磁场</td><td>抑郁/OCD</td><td>FDA 批准</td></tr></table></div><div class="related"><h2>相关阅读</h2><div class="related-grid"><a href="../../institute/pet-therapy/index.html"><b>宠物疗愈研究进展综述</b><span>2026-08-07 · institute</span></a><a href="../../trauma/trauma-grief-culture/index.html"><b>心理创伤与哀伤×传统文化融合研究综述</b><span>2026-07-30 · trauma</span></a><a href="../../fear-of-uncertainty/index.html"><b>未知之惧：人类对不确定性恐惧的研究综述</b><span>2026-08-03 · 精选</span></a><a href="../../neuro/cn-neuro-assess/index.html"><b>中国神经认知评估与训练研究综述</b><span>2026-07-30 · neuro</span></a></div></div><p class="foot">说明：12 条文献中 0 条已核对正文、12 条仅到摘要级；全部论断均绑定可逐字核对的证据，引用前请核对原文。<br><a class="back" href="../../index.html">← 返回知识库</a> · <a class="back" href="../../../index.html">返回首页</a></p></main></div></body></html>
